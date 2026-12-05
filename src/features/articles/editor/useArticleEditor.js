@@ -2,10 +2,11 @@ import { useCallback, useRef, useState } from 'react'
 import { useBeforeUnload, useBlocker } from 'react-router-dom'
 import { useEditor } from '@tiptap/react'
 import { StarterKit } from '@tiptap/starter-kit'
+import { Subjectivity } from './subjectivity.js'
 import { Citation } from './citation.js'
 import { articleBodyPlaceholder, articleDraft, draftsDiffer } from './writerModel.js'
 
-export function useArticleEditor(article) {
+export function useArticleEditor(article, articleId) {
   const [draft, setDraft] = useState(() => articleDraft(article))
   const [baseline, setBaseline] = useState(draft)
   const saved = useRef(draft)
@@ -13,6 +14,7 @@ export function useArticleEditor(article) {
   const editor = useEditor({
     content: draft.body,
     extensions: [
+      Subjectivity.configure({ articleId }),
       StarterKit.configure({
         heading: { levels: [2, 3] },
         code: false, codeBlock: false, horizontalRule: false, link: false, orderedList: false, strike: false,

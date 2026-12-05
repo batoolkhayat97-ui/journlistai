@@ -62,5 +62,10 @@
   .article-prose h3 { @apply mt-5 mb-2 text-xl font-bold; }
   .article-prose ul { @apply my-4 list-disc ps-6; }
   .article-prose li > p { @apply mb-1; }
+  .subjectivity-range { @apply relative; box-decoration-break: clone; }
+  .subjectivity-range:is(:hover, :focus-visible)::after {
+    content: attr(data-analysis-detail);
+    @apply pointer-events-none absolute start-0 top-full z-10 w-max max-w-56 rounded-lg bg-inverse-surface p-2 text-label text-white shadow-card;
+  }
   .article-prose blockquote { @apply my-4 border-s-4 border-mint ps-4 text-muted italic; }
 }

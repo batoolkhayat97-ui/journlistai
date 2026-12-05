@@ -14,6 +14,8 @@ import ArticleExportDialog from './ArticleExportDialog.jsx'
 import CitationPanel from './CitationPanel.jsx'
 import EditorHeader from './EditorHeader.jsx'
 import EditorSourcesPanel from './EditorSourcesPanel.jsx'
+import TranscriptPanel from './TranscriptPanel.jsx'
+import SubjectivityLegend from './SubjectivityLegend.jsx'
 import ReferenceForm from './ReferenceForm.jsx'
 import { removeReferenceMarkers } from './citation.js'
 import { upsertReference } from './referenceModel.js'
@@ -37,13 +39,14 @@ function ConfirmEditAction({ title, message, action, onClose, onConfirm }) {
 
 function ActiveWriter({ article }) {
   const [id] = useState(() => article?.id ?? crypto.randomUUID())
-  const { editor, draft, change, markSaved, dirty, blocker } = useArticleEditor(article)
+  const { editor, draft, change, markSaved, dirty, blocker } = useArticleEditor(article, id)
   const sources = useSelector(selectSourceRecords)
   const counts = useSelector(selectSourceCounts)
   const dispatch = useDispatch()
   const navigate = useNavigate()
   const location = useLocation()
   const [notice, setNotice] = useState(() => location.state?.editorNotice ?? null)
+  const [highlighting, setHighlighting] = useState(false)
   const [dialog, setDialog] = useState(null)
   const status = article?.status ?? 'draft'
 
@@ -101,16 +104,36 @@ function ActiveWriter({ article }) {
     <EditorWorkspaceLayout
       header={<EditorHeader title={draft.title} status={status} dirty={dirty} words={countWords(draft.body)}
         referenceCount={draft.references.length} notice={notice} onSave={() => save()} onPublish={openPublish}
-        onExport={() => setDialog({ kind: 'export' })} />}
-      sources={<EditorSourcesPanel sources={sources} counts={counts} onUse={(source) => setDialog({ kind: 'reference', source })} />}
-      assistant={<AIAssistantPanel editor={editor} articleId={id} draft={draft} sources={sources} />}>
-      <ArticleEditor editor={editor} draft={draft} change={change}>
-        <CitationPanel references={draft.references} sources={sources}
+        onExport={() => setDialog({ kind: 'export' })} onSources={() => setDialog({ kind: 'sources' })}
+        highlighting={highlighting} onToggleHighlight={() => setHighlighting((value) => !value)}
+        onAnalysis={(title) => setDialog({ kind: 'analysis', title })} />}
+      transcript={<TranscriptPanel editor={editor} articleId={id} />}
+      assistant={<AIAssistantPanel editor={editor} articleId={id} draft={draft} sources={sources} onHeadline={(title) => change('title', title)} />}>
+      <ArticleEditor editor={editor} draft={draft} change={change}
+        onHeadlineAnalysis={() => setDialog({ kind: 'analysis', title: 'Headline Attractiveness' })}
+        legend={highlighting && <SubjectivityLegend editor={editor} articleId={id} />}>
+        <details className="rounded-xl bg-panel p-3 shadow-card">
+          <summary className="cursor-pointer px-2 py-1 text-detail font-semibold">References and Citations ({draft.references.length})</summary>
+          <CitationPanel references={draft.references} sources={sources}
           onAdd={() => setDialog({ kind: 'reference' })}
           onEdit={(reference) => setDialog({ kind: 'reference', reference })}
           onRemove={(reference) => setDialog({ kind: 'remove', reference })}
           onInsert={insertCitation} />
+        </details>
       </ArticleEditor>
+      {dialog?.kind === 'sources' && <Dialog drawer lockScroll titleId="editor-sources-title" onClose={closeDialog}>
+        <div className="flex justify-end p-3 pb-0">
+          <Button autoFocus onClick={closeDialog}>Close Sources</Button>
+        </div>
+        <EditorSourcesPanel sources={sources} counts={counts} onUse={(source) => setDialog({ kind: 'reference', source })} />
+      </Dialog>}
+      {dialog?.kind === 'analysis' && <Dialog titleId="article-analysis-title" onClose={closeDialog}>
+        <div className="space-y-3 p-5">
+          <h2 id="article-analysis-title" className="text-lg font-bold">{dialog.title}</h2>
+          <p>Article analysis requires a backend connection.</p>
+          <Button autoFocus onClick={closeDialog}>Close</Button>
+        </div>
+      </Dialog>}
       {dialog?.kind === 'reference' && <ReferenceForm sources={sources} reference={dialog.reference} source={dialog.source}
         onSave={(values) => {
           change('references', upsertReference(draft.references, values, dialog.reference))

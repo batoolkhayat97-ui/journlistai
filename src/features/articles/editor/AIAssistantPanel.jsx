@@ -7,9 +7,14 @@ import { requestDemoSuggestion } from './mockWriterService.js'
 import { applySuggestion, captureSelection } from './suggestionSelection.js'
 import { eligibleTrustedSources, isBannedDomain, referenceAddress } from './referenceModel.js'
 
-const analysisTools = ['Plagiarism detection', 'Headline attractiveness', 'Neutral and respectful tone']
+const quickPrompts = [
+  ['Make lead punchier', 'rewrite'],
+  ['Reduce opinion', 'neutral'],
+  ['Rewrite for clarity', 'rewrite'],
+  ['Improve headline', 'headline'],
+]
 
-export default function AIAssistantPanel({ editor, articleId, draft, sources }) {
+export default function AIAssistantPanel({ editor, articleId, draft, sources, onHeadline }) {
   const [prompt, setPrompt] = useState('')
   const [messages, setMessages] = useState([])
   const [loading, setLoading] = useState(false)
@@ -42,7 +47,7 @@ export default function AIAssistantPanel({ editor, articleId, draft, sources }) 
     try {
       const suggestion = await requestDemoSuggestion(request, { signal: signalOwner.signal })
       if (pending.current !== signalOwner) return
-      const message = { id: regenerateId ?? crypto.randomUUID(), role: 'assistant', text: suggestion, selection, prompt: text, mode }
+      const message = { id: regenerateId ?? crypto.randomUUID(), role: 'assistant', text: suggestion, selection, originalTitle: draft.title, prompt: text, mode }
       setMessages((items) => regenerateId ? items.map((item) => item.id === regenerateId && !item.status ? message : item) : [...items, message])
     } catch (error) {
       if (pending.current === signalOwner) setFeedback({ text: error.message, error: true })
@@ -60,17 +65,23 @@ export default function AIAssistantPanel({ editor, articleId, draft, sources }) 
   }
 
   return (
-    <section aria-labelledby="assistant-title" className="space-y-3 rounded-xl bg-panel p-4 shadow-card">
+    <section aria-labelledby="assistant-title" className="flex min-h-0 flex-col gap-3 rounded-xl bg-panel p-4 shadow-card lg:max-h-[calc(100dvh-var(--article-header-height)-2rem)] lg:overflow-y-auto">
       <h2 id="assistant-title" className="flex items-center gap-2 text-lg font-bold"><Icon className="text-primary">auto_awesome</Icon> AI Assistant</h2>
       <p className="text-detail text-muted">Local demo. Suggestions are editable examples.</p>
       {selectedText && <p className="rounded-lg bg-lavender/50 p-2 text-label">Selected text <span className="line-clamp-3 wrap-anywhere" dir="auto">{selectedText}</span></p>}
+      <p className="rounded-lg bg-surface-low p-2 text-label text-muted">Analysis feedback · Not Analyzed</p>
       <ol aria-label="Conversation" aria-live="polite" className="max-h-112 space-y-2 overflow-auto">
         {messages.map((message) => (
           <ChatMessage key={message.id} message={message} loading={loading}
             onAccept={() => {
-              const error = applySuggestion(editor, message.selection, message.text)
+              const error = message.mode === 'headline'
+                ? (draft.title !== message.originalTitle ? 'The headline changed. Regenerate the suggestion for the current headline.' : '')
+                : applySuggestion(editor, message.selection, message.text)
               if (error) setFeedback({ text: error, error: true })
-              else finish(message.id, 'Suggestion applied.')
+              else {
+                if (message.mode === 'headline') onHeadline(message.text)
+                finish(message.id, 'Suggestion applied.')
+              }
             }}
             onCopy={async () => {
               try {
@@ -89,7 +100,10 @@ export default function AIAssistantPanel({ editor, articleId, draft, sources }) 
       {feedback && <p role={feedback.error ? 'alert' : 'status'} className={feedback.error ? 'text-detail text-error' : 'text-detail text-primary'}>{feedback.text}</p>}
       <div className="flex flex-wrap gap-1">
         <Button className="px-2! py-1!" disabled={loading || !editor} onClick={() => send('Start a writing demo', 'write')}>AI writing</Button>
-        <Button className="px-2! py-1!" disabled={loading || !selectedText} onClick={() => send('Rewrite for clarity', 'rewrite')}>Rewrite for clarity</Button>
+        {quickPrompts.map(([label, mode]) => (
+          <Button key={label} className="px-2! py-1!" disabled={loading || !editor || (mode === 'headline' ? !draft.title.trim() : !selectedText)}
+            onClick={() => send(label, mode)}>{label}</Button>
+        ))}
       </div>
       <form className="space-y-2 rounded-xl bg-surface-low p-2" onSubmit={(event) => {
         event.preventDefault()
@@ -100,10 +114,6 @@ export default function AIAssistantPanel({ editor, articleId, draft, sources }) 
         <textarea aria-label="Message to AI Assistant" dir="auto" rows={3} value={prompt} onChange={(event) => setPrompt(event.target.value)} placeholder="Write a message…" className="w-full rounded-lg bg-panel p-2 text-detail" />
         <div className="flex justify-end"><Button type="submit" variant="primary" disabled={loading || !prompt.trim() || !editor}>Send <Icon>arrow_upward</Icon></Button></div>
       </form>
-      <div className="space-y-1 border-t border-surface-mid pt-2">
-        {analysisTools.map((label) => <Button key={label} disabled className="me-1 mb-1 px-2! py-1! text-start">{label}</Button>)}
-        <p className="text-label text-muted">Analysis requires a backend connection.</p>
-      </div>
     </section>
   )
 }

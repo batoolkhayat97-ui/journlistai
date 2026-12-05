@@ -14,6 +14,12 @@ export function articleDraft(article) {
   }
 }
 
+export function textDocument(text) {
+  return { type: 'doc', content: text.split(/\r?\n/).map((line) => ({
+    type: 'paragraph', ...(line ? { content: [{ type: 'text', text: line }] } : {}),
+  })) }
+}
+
 export function bodyText(node) {
   if (node.type === 'text') return node.text
   if (node.type === 'hardBreak') return '\n'
