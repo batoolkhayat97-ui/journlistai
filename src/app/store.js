@@ -1,10 +1,10 @@
 import { combineSlices, configureStore, createListenerMiddleware } from '@reduxjs/toolkit'
-import { personalSaved, profileSlice } from '../features/profile/profileSlice.js'
+import { personalSaved, profileSlice } from '../features/profile/models/profileSlice.js'
 
-import { articlesSlice } from '../features/articles/articlesSlice.js'
-import { sourcesSlice } from '../features/sources/sourcesSlice.js'
+import { articlesSlice } from '../features/articles/models/articlesSlice.js'
+import { sourcesSlice } from '../features/sources/models/sourcesSlice.js'
 
-import { journalistsSlice } from '../features/journalists/journalistsSlice.js'
+import { journalistsSlice } from '../features/journalists/models/journalistsSlice.js'
 
 const profileListener = createListenerMiddleware()
 

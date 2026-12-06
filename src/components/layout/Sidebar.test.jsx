@@ -1,7 +1,7 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
-import { findMockJournalist } from '../../features/journalists/mockJournalists.js'
+import { findMockJournalist } from '../../features/journalists/models/mockJournalists.js'
 import Sidebar from './Sidebar.jsx'
 
 function renderSidebar(path) {

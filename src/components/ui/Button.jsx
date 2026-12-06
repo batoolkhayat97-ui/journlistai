@@ -8,7 +8,11 @@ const buttonVariants = {
 
 export function Button({ children, variant = 'secondary', type = 'button', className = '', ...props }) {
   return (
-    <button type={type} className={`inline-flex items-center justify-center gap-2 rounded-xl disabled:opacity-60 font-semibold transition-colors active:scale-95 ${variant === 'inverse' ? 'text-base' : 'text-detail'} ${buttonVariants[variant]} ${className}`} {...props}>
+    <button
+      type={type}
+      className={`inline-flex items-center justify-center gap-2 rounded-xl disabled:opacity-60 font-semibold transition-colors active:scale-95 ${variant === 'inverse' ? 'text-base' : 'text-detail'} ${buttonVariants[variant]} ${className}`}
+      {...props}
+    >
       {children}
     </button>
   )

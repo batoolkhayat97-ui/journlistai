@@ -20,14 +20,18 @@ export default function Dialog({ drawer = false, wide = false, lockScroll = fals
       : 'inset-0 m-auto max-h-[85dvh] w-[calc(100%-2rem)] max-w-md rounded-xl'
 
   return (
-    <dialog ref={dialog} aria-labelledby={titleId} data-lock-scroll={lockScroll || undefined}
+    <dialog
+      ref={dialog}
+      aria-labelledby={titleId}
+      data-lock-scroll={lockScroll || undefined}
       onClose={(event) => {
         if (!event.currentTarget.open) onClose()
       }}
       onClick={(event) => {
         if (event.target === event.currentTarget) event.currentTarget.close()
       }}
-      className={`fixed overflow-y-auto bg-panel text-ink shadow-lg backdrop:bg-ink/40 backdrop:backdrop-blur-xs ${placement}`}>
+      className={`fixed overflow-y-auto bg-panel text-ink shadow-lg backdrop:bg-ink/40 backdrop:backdrop-blur-xs ${placement}`}
+    >
       {children}
     </dialog>
   )

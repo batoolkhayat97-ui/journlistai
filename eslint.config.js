@@ -5,7 +5,8 @@ import reactRefresh from 'eslint-plugin-react-refresh'
 import globals from 'globals'
 
 export default defineConfig([
-  globalIgnores(['dist']),
+  globalIgnores(['dist', 'coverage', 'test-results', 'playwright-report']),
+  { files: ['e2e/**/*.js'], languageOptions: { globals: { ...globals.browser, ...globals.node } } },
   js.configs.recommended,
   {
     files: ['src/**/*.{js,jsx}'],
@@ -13,9 +14,6 @@ export default defineConfig([
     languageOptions: {
       globals: globals.browser,
       parserOptions: { ecmaFeatures: { jsx: true } },
-    },
-    rules: {
-      'no-unused-vars': ['error', { varsIgnorePattern: '^[A-Z]' }],
     },
   },
 ])

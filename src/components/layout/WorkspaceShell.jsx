@@ -1,3 +1,5 @@
+import SkipToContent from './SkipToContent.jsx'
+import { useTranslation } from 'react-i18next'
 import { useEffect, useRef, useState } from 'react'
 import { useSelector } from 'react-redux'
 import { Outlet, useLocation } from 'react-router-dom'
@@ -5,6 +7,7 @@ import Header from './Header.jsx'
 import Sidebar from './Sidebar.jsx'
 
 export default function WorkspaceShell({ showWorkspaceTools = true }) {
+  const { t } = useTranslation('common')
   const { personal, professional } = useSelector((state) => state.profile)
   const [openLocation, setOpenLocation] = useState(null)
   const location = useLocation()
@@ -30,14 +33,35 @@ export default function WorkspaceShell({ showWorkspaceTools = true }) {
 
   return (
     <>
+      <SkipToContent />
       {!menuOpen && <Sidebar />}
-      <dialog id="mobile-navigation" ref={mobileDialog} aria-label="Workspace navigation" onClose={closeMenu} className="fixed inset-0 size-full max-h-none max-w-none bg-transparent backdrop:bg-ink/30 lg:hidden">
-        <button type="button" tabIndex={-1} aria-label="Dismiss navigation" onClick={closeMenu} className="absolute inset-0 size-full" />
+      <dialog
+        id="mobile-navigation"
+        ref={mobileDialog}
+        aria-label={t('workspaceNavigation')}
+        onClose={closeMenu}
+        className="fixed inset-0 size-full max-h-none max-w-none bg-transparent backdrop:bg-ink/30 lg:hidden"
+      >
+        <button
+          type="button"
+          tabIndex={-1}
+          aria-label={t('dismissNavigation')}
+          onClick={closeMenu}
+          className="absolute inset-0 size-full"
+        />
         {menuOpen && <Sidebar open onClose={closeMenu} />}
       </dialog>
-      <Header personal={personal} title={professional.title} showWorkspaceTools={showWorkspaceTools}
-        menuButton={menuButton} menuOpen={menuOpen} onMenuOpen={() => setOpenLocation(location)} />
-      <main className="min-h-screen overflow-hidden px-4 pt-16 sm:px-8 lg:ms-72"><Outlet /></main>
+      <Header
+        personal={personal}
+        title={professional.title}
+        showWorkspaceTools={showWorkspaceTools}
+        menuButton={menuButton}
+        menuOpen={menuOpen}
+        onMenuOpen={() => setOpenLocation(location)}
+      />
+      <main id="main-content" tabIndex={-1} className="min-h-screen overflow-hidden px-4 pt-16 sm:px-8 lg:ms-72">
+        <Outlet />
+      </main>
     </>
   )
 }

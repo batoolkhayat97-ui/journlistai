@@ -5,4 +5,3 @@ export default function AppLayout() {
   const fullWidth = useMatches().some(({ handle }) => handle?.fullWidth)
   return fullWidth ? <Outlet /> : <WorkspaceShell />
 }
-

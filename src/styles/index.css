@@ -1,11 +1,13 @@
-@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
-@import url('https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=swap');
-@import "tailwindcss";
+@import '@fontsource-variable/plus-jakarta-sans';
+@import '@fontsource-variable/jetbrains-mono';
+@import '@fontsource-variable/noto-sans-arabic';
+@import '@material-symbols/font-400/outlined.css';
+@import 'tailwindcss';
 @source "../features/auth";
 
 @theme {
-  --font-sans: 'Plus Jakarta Sans', sans-serif;
-  --font-mono: 'JetBrains Mono', monospace;
+  --font-sans: 'Plus Jakarta Sans Variable', sans-serif;
+  --font-mono: 'JetBrains Mono Variable', monospace;
   --color-surface: #fbf9f6;
   --color-panel: #fff;
   --color-surface-low: #f5f3f0;
@@ -43,29 +45,72 @@
 }
 
 @layer base {
-  body { @apply bg-surface font-sans text-body text-ink; }
-  html:has(dialog[data-lock-scroll][open]) { overflow: hidden; }
-  button:enabled { cursor: pointer; }
-  :focus-visible { @apply outline-2 outline-offset-2 outline-primary; }
+  body {
+    @apply bg-surface font-sans text-body text-ink;
+  }
+  html[lang='ar'] body {
+    font-family: 'Noto Sans Arabic Variable', sans-serif;
+  }
+  html:has(dialog[data-lock-scroll][open]) {
+    overflow: hidden;
+  }
+  button:enabled {
+    cursor: pointer;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-primary;
+  }
 }
 
 .material-symbols-outlined {
+  direction: ltr;
   font-size: inherit;
-  font-variation-settings: 'FILL' 0, 'wght' 400, 'opsz' 24;
+  font-variation-settings:
+    'FILL' 0,
+    'wght' 400,
+    'opsz' 24;
 }
 
 @layer components {
-  .article-prose { @apply text-base leading-relaxed wrap-anywhere; }
-  .article-prose[contenteditable] { @apply min-h-88 rounded-lg p-3 focus:outline-none; }
-  .article-prose p { @apply mb-4; }
-  .article-prose h2 { @apply mt-6 mb-3 text-2xl font-bold tracking-tight; }
-  .article-prose h3 { @apply mt-5 mb-2 text-xl font-bold; }
-  .article-prose ul { @apply my-4 list-disc ps-6; }
-  .article-prose li > p { @apply mb-1; }
-  .subjectivity-range { @apply relative; box-decoration-break: clone; }
+  .article-prose {
+    @apply text-base leading-relaxed wrap-anywhere;
+  }
+  .article-prose[contenteditable] {
+    @apply min-h-88 rounded-lg p-3 focus:outline-none;
+  }
+  .article-prose p {
+    @apply mb-4;
+  }
+  .article-prose h2 {
+    @apply mt-6 mb-3 text-2xl font-bold tracking-tight;
+  }
+  .article-prose h3 {
+    @apply mt-5 mb-2 text-xl font-bold;
+  }
+  .article-prose ul {
+    @apply my-4 list-disc ps-6;
+  }
+  .article-prose li > p {
+    @apply mb-1;
+  }
+  .subjectivity-objective {
+    @apply bg-green-100;
+  }
+  .subjectivity-mixed {
+    @apply bg-amber-100;
+  }
+  .subjectivity-subjective {
+    @apply bg-red-100;
+  }
+  .subjectivity-range {
+    @apply relative;
+    box-decoration-break: clone;
+  }
   .subjectivity-range:is(:hover, :focus-visible)::after {
     content: attr(data-analysis-detail);
     @apply pointer-events-none absolute start-0 top-full z-10 w-max max-w-56 rounded-lg bg-inverse-surface p-2 text-label text-white shadow-card;
   }
-  .article-prose blockquote { @apply my-4 border-s-4 border-mint ps-4 text-muted italic; }
+  .article-prose blockquote {
+    @apply my-4 border-s-4 border-mint ps-4 text-muted italic;
+  }
 }
