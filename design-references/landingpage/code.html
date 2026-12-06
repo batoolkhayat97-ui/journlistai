@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_standard" name="shell-type"/><title>PressPilot AI</title><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-primary-container": "#fffbff", "on-primary": "#ffffff", "outline": "#7b7486", "tertiary-container": "#587c6d", "surface-container-highest": "#e4e2df", "secondary-fixed-dim": "#a6cfc3", "on-surface": "#1b1c1a", "background": "#fbf9f6", "on-secondary-container": "#436a60", "inverse-on-surface": "#f2f0ed", "on-tertiary-fixed": "#002116", "on-error": "#ffffff", "primary-fixed": "#e9ddff", "inverse-surface": "#30312f", "tertiary": "#3f6355", "on-tertiary": "#ffffff", "on-background": "#1b1c1a", "surface-tint": "#6d3bd7", "surface-container-lowest": "#ffffff", "surface-container-high": "#eae8e5", "primary-container": "#8455ef", "inverse-primary": "#d0bcff", "surface": "#fbf9f6", "on-secondary": "#ffffff", "error-container": "#ffdad6", "surface-container-low": "#f5f3f0", "primary-fixed-dim": "#d0bcff", "surface-bright": "#fbf9f6", "outline-variant": "#cbc3d7", "surface-variant": "#e4e2df", "on-error-container": "#93000a", "on-primary-fixed": "#23005c", "on-tertiary-fixed-variant": "#2a4d40", "on-secondary-fixed-variant": "#274e45", "on-tertiary-container": "#f5fff8", "tertiary-fixed": "#c4ebd9", "on-surface-variant": "#494454", "primary": "#6b38d4", "on-primary-fixed-variant": "#5516be", "tertiary-fixed-dim": "#a8cfbd", "error": "#ba1a1a", "on-secondary-fixed": "#00201a", "surface-dim": "#dbdad7", "secondary-fixed": "#c1ebdf", "secondary-container": "#bee8dc", "surface-container": "#efeeeb", "secondary": "#3f665c" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "space-sm": "0.5rem", "margin": "3rem", "space-lg": "1.5rem", "space-xs": "0.25rem", "space-xl": "2.5rem", "space-md": "1rem", "space-3xl": "6rem", "gutter": "1.5rem", "space-2xl": "4rem" }, "fontFamily": { "headline-md": [ "Plus Jakarta Sans" ], "headline-lg": [ "Plus Jakarta Sans" ], "body-sm": [ "Plus Jakarta Sans" ], "label-pill": [ "Plus Jakarta Sans" ], "headline-sm": [ "Plus Jakarta Sans" ], "display-hero-mobile": [ "Plus Jakarta Sans" ], "label-caps": [ "Plus Jakarta Sans" ], "display-hero": [ "Plus Jakarta Sans" ], "headline-lg-mobile": [ "Plus Jakarta Sans" ], "body-md": [ "Plus Jakarta Sans" ], "body-lg": [ "Plus Jakarta Sans" ], "code-editorial": [ "JetBrains Mono" ] }, "fontSize": { "headline-md": [ "28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" } ], "headline-lg": [ "44px", { "lineHeight": "52px", "letterSpacing": "-0.025em", "fontWeight": "700" } ], "body-sm": [ "13px", { "lineHeight": "20px", "letterSpacing": "0.005em", "fontWeight": "400" } ], "label-pill": [ "12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" } ], "headline-sm": [ "20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" } ], "display-hero-mobile": [ "40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" } ], "label-caps": [ "11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" } ], "display-hero": [ "64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" } ], "headline-lg-mobile": [ "32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" } ], "body-md": [ "15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" } ], "body-lg": [ "18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" } ], "code-editorial": [ "12px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" } ] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen flex flex-col selection:bg-primary-fixed selection:text-on-primary-fixed"><header class="fixed top-0 left-0 right-0 w-full z-50 bg-surface/85 backdrop-blur-xl shadow-[0_1px_8px_rgba(0,0,0,0.03)]"><div class="h-20 max-w-[1280px] mx-auto px-6 md:px-margin flex items-center justify-between gap-4"><a class="flex items-center gap-3 group" data-path="home" href="#"><div class="w-10 h-10 rounded-xl bg-surface-container-low flex items-center justify-center text-primary group-hover:bg-primary-fixed transition-colors shadow-[0_2px_8px_rgba(30,30,46,0.04)]"><span class="material-symbols-outlined text-[22px]">edit_note</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">PressPilot<span class="text-primary ml-1 font-bold">AI</span></span></div></a><nav class="hidden md:flex items-center gap-1 bg-surface-container-low/70 px-2 py-1.5 rounded-full shadow-[0_1px_4px_rgba(0,0,0,0.02)]" data-active-classes="bg-surface-container-high text-on-surface font-semibold rounded-full"><a aria-current="page" class="px-4 py-2 transition-all bg-surface-container-high text-on-surface font-semibold rounded-full" data-path="home" href="#">Home</a><a class="px-4 py-2 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="features" href="#">Features</a><a class="px-4 py-2 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="how-it-works" href="#">How It Works</a><a class="px-4 py-2 rounded-full font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-all" data-path="about-us" href="#">About Us</a></nav><div class="flex items-center gap-3"><div class="flex items-center bg-surface-container-low rounded-full p-1 shadow-[0_1px_3px_rgba(0,0,0,0.02)]"><button class="px-2.5 py-1 rounded-full font-label-caps text-label-caps text-on-surface bg-surface-container-lowest font-bold shadow-sm transition-all" type="button">EN</button><button class="px-2.5 py-1 rounded-full font-label-caps text-label-caps text-on-surface-variant hover:text-on-surface transition-colors" type="button">AR</button></div><a class="hidden sm:inline-flex px-3.5 py-2 font-body-sm text-body-sm font-medium text-on-surface-variant hover:text-on-surface transition-colors" data-path="login" href="#">Login</a><a class="inline-flex items-center justify-center px-5 py-2.5 rounded-full bg-inverse-surface text-inverse-on-surface font-body-sm text-body-sm font-semibold hover:bg-primary hover:text-on-primary transition-all shadow-[0_4px_16px_rgba(30,30,46,0.08)]" data-path="get-started" href="#">Get Started</a><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center shadow-sm ml-1"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-20 bg-surface flex-1"><div class="flex flex-col w-full">
+<!-- HERO SECTION -->
+<section class="relative w-full overflow-hidden px-6 md:px-margin pt-space-xl pb-space-3xl">
+<!-- Atmospheric glows -->
+<div class="absolute -top-32 left-1/2 -translate-x-1/2 w-[720px] h-[480px] bg-gradient-to-b from-primary-fixed/30 via-secondary-container/20 to-transparent rounded-full blur-3xl pointer-events-none -z-10"></div>
+<div class="absolute top-80 -left-24 w-96 h-96 bg-secondary-fixed/20 rounded-full blur-2xl pointer-events-none -z-10"></div>
+<div class="absolute top-96 -right-24 w-96 h-96 bg-primary-fixed/25 rounded-full blur-2xl pointer-events-none -z-10"></div>
+<div class="max-w-[1280px] mx-auto flex flex-col items-center text-center">
+<!-- Human-in-the-loop Trust Pill -->
+<div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full bg-surface-container-lowest/90 backdrop-blur-md shadow-[0_2px_12px_rgba(30,30,46,0.04)] mb-space-md">
+<span class="w-2 h-2 rounded-full bg-tertiary animate-pulse"></span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant font-bold">Next-Generation Editorial Workspace • Human-in-the-Loop</span>
+</div>
+<!-- Hero Headline -->
+<h1 class="font-display-hero text-display-hero max-w-4xl tracking-tight text-on-surface mb-space-md">
+        Intelligent Journalism.<br class="hidden sm:inline"/>
+<span class="bg-gradient-to-r from-primary via-primary-container to-secondary bg-clip-text text-transparent">Powered by AI.</span>
+</h1>
+<!-- Supporting Editorial Subtitle -->
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl mb-space-xl leading-relaxed">
+        Create and refine articles, verify trending news, manage trusted sources, and collaborate with AI throughout your editorial workflow.
+      </p>
+<!-- Action Buttons -->
+<div class="flex flex-wrap items-center justify-center gap-4 mb-space-3xl">
+<a class="inline-flex items-center gap-2 px-7 py-3.5 rounded-full bg-inverse-surface text-inverse-on-surface font-body-md text-body-md font-semibold hover:bg-primary transition-all duration-200 shadow-[0_8px_24px_rgba(30,30,46,0.12)] group" data-path="get-started" href="#">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-[18px] group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-surface-container-lowest/80 backdrop-blur-md text-on-surface font-body-md text-body-md font-medium hover:bg-surface-container transition-all shadow-[0_2px_8px_rgba(30,30,46,0.03)]" href="#features-overview">
+<span class="material-symbols-outlined text-[18px] text-tertiary">tune</span>
+<span>Explore Features</span>
+</a>
+</div>
+<!-- CENTRAL AI VISUALIZATION & 5 INTERCONNECTED PANELS -->
+<div class="relative w-full max-w-[1200px] min-h-[760px] lg:min-h-[720px] mx-auto mt-4 p-4 flex items-center justify-center">
+<!-- SVG Connections radiating from Neural Core to the 5 modules -->
+<svg class="absolute inset-0 w-full h-full pointer-events-none hidden lg:block" fill="none" preserveaspectratio="none" viewbox="0 0 1200 720">
+<defs>
+<lineargradient gradientunits="userSpaceOnUse" id="coreLineGrad1" x1="600" x2="260" y1="360" y2="150">
+<stop stop-color="#8455ef" stop-opacity="0.6"></stop>
+<stop offset="1" stop-color="#3f665c" stop-opacity="0.15"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="coreLineGrad2" x1="600" x2="940" y1="360" y2="150">
+<stop stop-color="#8455ef" stop-opacity="0.6"></stop>
+<stop offset="1" stop-color="#8455ef" stop-opacity="0.15"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="coreLineGrad3" x1="600" x2="260" y1="360" y2="570">
+<stop stop-color="#3f665c" stop-opacity="0.6"></stop>
+<stop offset="1" stop-color="#3f665c" stop-opacity="0.15"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="coreLineGrad4" x1="600" x2="600" y1="360" y2="600">
+<stop stop-color="#8455ef" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#3f665c" stop-opacity="0.2"></stop>
+</lineargradient>
+<lineargradient gradientunits="userSpaceOnUse" id="coreLineGrad5" x1="600" x2="940" y1="360" y2="570">
+<stop stop-color="#8455ef" stop-opacity="0.5"></stop>
+<stop offset="1" stop-color="#8455ef" stop-opacity="0.15"></stop>
+</lineargradient>
+</defs>
+<!-- Curved dynamic pipeline paths -->
+<path d="M 600 360 C 480 320, 360 240, 290 180" stroke="url(#coreLineGrad1)" stroke-dasharray="6 6" stroke-width="2"></path>
+<path d="M 600 360 C 720 320, 840 240, 910 180" stroke="url(#coreLineGrad2)" stroke-dasharray="6 6" stroke-width="2"></path>
+<path d="M 600 360 C 480 430, 380 500, 290 540" stroke="url(#coreLineGrad3)" stroke-dasharray="6 6" stroke-width="2"></path>
+<path d="M 600 360 C 600 450, 600 500, 600 560" stroke="url(#coreLineGrad4)" stroke-dasharray="6 6" stroke-width="2"></path>
+<path d="M 600 360 C 720 430, 820 500, 910 540" stroke="url(#coreLineGrad5)" stroke-dasharray="6 6" stroke-width="2"></path>
+</svg>
+<!-- CENTER: The Neural Core Component -->
+<div class="relative z-20 flex flex-col items-center justify-center text-center p-6">
+<div class="relative flex items-center justify-center w-36 h-36 rounded-full bg-surface-container-lowest/90 backdrop-blur-xl shadow-[0_16px_40px_rgba(107,56,212,0.18)]">
+<!-- Pulsing rings -->
+<div class="absolute inset-0 rounded-full bg-primary/10 animate-ping opacity-30"></div>
+<div class="absolute -inset-3 rounded-full bg-gradient-to-tr from-primary/20 via-tertiary/15 to-transparent blur-md"></div>
+<div class="absolute -inset-6 rounded-full bg-primary-fixed/20 blur-xl"></div>
+<!-- Core Sphere -->
+<div class="relative w-24 h-24 rounded-full bg-gradient-to-br from-primary via-primary-container to-secondary flex flex-col items-center justify-center text-on-primary shadow-inner">
+<span class="material-symbols-outlined text-[32px] animate-spin" style="animation-duration: 18s;">hub</span>
+<span class="font-code-editorial text-[10px] tracking-wider uppercase font-semibold mt-1">Orchestrator</span>
+</div>
+</div>
+<div class="mt-3 px-3 py-1 rounded-full bg-surface-container-high/90 backdrop-blur-sm text-on-surface shadow-sm inline-flex items-center gap-1.5">
+<span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span>
+<span class="font-label-pill text-label-pill">Active Real-Time Pipeline</span>
+</div>
+</div>
+<!-- PANEL 1: AI Writing Assistant (Top Left) -->
+<div class="w-full lg:w-[320px] lg:absolute lg:top-4 lg:left-4 z-20 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-4 shadow-[0_8px_30px_rgba(30,30,46,0.06)] text-left hover:shadow-[0_12px_36px_rgba(30,30,46,0.1)] transition-all">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 bg-surface-container-low/60 -mx-4 -mt-4 px-4 py-2.5 rounded-t-xl">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[14px]">smart_toy</span>
+</div>
+<span class="font-headline-sm text-[13px] font-semibold text-on-surface">AI Writing Assistant</span>
+</div>
+<span class="font-code-editorial text-[10px] text-tertiary font-medium">Model 4.5 Stream</span>
+</div>
+<div class="space-y-2.5">
+<!-- Journalist Chat Bubble -->
+<div class="bg-surface-container-high/70 p-2.5 rounded-lg rounded-tl-none">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-[10px] uppercase text-on-surface-variant font-bold">Investigative Journalist</span>
+<span class="font-code-editorial text-[9px] text-on-surface-variant">10:42 AM</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface leading-snug">"Can we sharpen the lede on the renewable energy report?"</p>
+</div>
+<!-- AI Response Bubble -->
+<div class="bg-primary-fixed/40 p-2.5 rounded-lg rounded-tr-none">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-[10px] uppercase text-primary font-bold">PressPilot Assistant</span>
+<span class="font-code-editorial text-[9px] text-primary">Generated</span>
+</div>
+<p class="font-body-sm text-[12px] text-on-surface leading-snug">"Here's a punchier draft focusing on grid capacity investments. Would you like to review?"</p>
+</div>
+<!-- Context Pills -->
+<div class="flex items-center gap-2 pt-1">
+<span class="px-2 py-0.5 rounded-full bg-secondary-container/50 text-on-secondary-container font-label-pill text-[10px]">Tone: Balanced</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container text-on-surface-variant font-label-pill text-[10px]">Length: 420 words</span>
+</div>
+</div>
+</div>
+<!-- PANEL 2: Article Editor (Top Right) -->
+<div class="w-full lg:w-[330px] lg:absolute lg:top-4 lg:right-4 z-20 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-4 shadow-[0_8px_30px_rgba(30,30,46,0.06)] text-left hover:shadow-[0_12px_36px_rgba(30,30,46,0.1)] transition-all">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 bg-surface-container-low/60 -mx-4 -mt-4 px-4 py-2.5 rounded-t-xl">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-lg bg-secondary-container flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[14px]">edit_document</span>
+</div>
+<span class="font-headline-sm text-[13px] font-semibold text-on-surface">Article Editor</span>
+</div>
+<div class="inline-flex items-center gap-1.5 px-2 py-0.5 rounded-full bg-secondary-container/60 text-secondary">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+<span class="font-label-caps text-[10px]">Drafting • In Review</span>
+</div>
+</div>
+<div class="space-y-2">
+<div class="p-3 bg-surface-container-lowest rounded-lg shadow-sm">
+<p class="font-body-sm text-[12px] leading-relaxed text-on-surface">
+                Global solar adoption accelerated by 
+                <mark class="bg-secondary-fixed text-on-secondary-fixed font-semibold px-1 rounded">24% year-over-year</mark>, surpassing prior fiscal projections across European interconnects...
+              </p>
+</div>
+<!-- AI Suggestion Bubble Tooltip -->
+<div class="bg-gradient-to-r from-primary-fixed/60 to-surface-container-lowest p-2.5 rounded-lg shadow-sm flex items-start gap-2">
+<span class="material-symbols-outlined text-[16px] text-primary shrink-0 mt-0.5">lightbulb</span>
+<div class="flex-1">
+<span class="font-label-caps text-[10px] text-primary uppercase font-bold">Suggestion</span>
+<p class="font-body-sm text-[11px] text-on-surface">Add regional breakdown (IEA Report, p. 14)</p>
+</div>
+<button class="px-2 py-0.5 rounded bg-primary text-on-primary font-label-caps text-[10px]" type="button">Apply</button>
+</div>
+</div>
+</div>
+<!-- PANEL 3: Fact-Checking (Bottom Left) -->
+<div class="w-full lg:w-[320px] lg:absolute lg:bottom-4 lg:left-4 z-20 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-4 shadow-[0_8px_30px_rgba(30,30,46,0.06)] text-left hover:shadow-[0_12px_36px_rgba(30,30,46,0.1)] transition-all">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 bg-surface-container-low/60 -mx-4 -mt-4 px-4 py-2.5 rounded-t-xl">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-lg bg-tertiary-fixed flex items-center justify-center text-tertiary">
+<span class="material-symbols-outlined text-[14px]">fact_check</span>
+</div>
+<span class="font-headline-sm text-[13px] font-semibold text-on-surface">Fact-Checking</span>
+</div>
+<span class="font-code-editorial text-[10px] text-on-surface-variant">Claims Engine</span>
+</div>
+<div class="space-y-2">
+<!-- Verified Claim -->
+<div class="p-2.5 rounded-lg bg-surface-container-low/70">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="font-body-sm text-[11px] text-on-surface font-medium truncate">EU carbon emissions dropped 8% in 2024</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-[9px] uppercase font-bold shrink-0">Verified ✓</span>
+</div>
+<span class="font-code-editorial text-[10px] text-tertiary flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px]">link</span> Eurostat Official Release
+              </span>
+</div>
+<!-- Needs Review Claim -->
+<div class="p-2.5 rounded-lg bg-error-container/20">
+<div class="flex items-center justify-between gap-1 mb-1">
+<span class="font-body-sm text-[11px] text-on-surface font-medium truncate">Fusion plant commercial power in Q3</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[9px] uppercase font-bold shrink-0">Needs Review ⚠</span>
+</div>
+<span class="font-body-sm text-[10px] text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[12px] text-error">info</span> Note: Contradicted by prototype timeline
+              </span>
+</div>
+</div>
+</div>
+<!-- PANEL 4: Trusted Sources (Bottom Center) -->
+<div class="w-full lg:w-[280px] lg:absolute lg:bottom-0 lg:left-1/2 lg:-translate-x-1/2 z-20 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-3.5 shadow-[0_8px_30px_rgba(30,30,46,0.06)] text-left hover:shadow-[0_12px_36px_rgba(30,30,46,0.1)] transition-all">
+<div class="flex items-center justify-between pb-2 mb-2 bg-surface-container-low/60 -mx-3.5 -mt-3.5 px-3.5 py-2 rounded-t-xl">
+<div class="flex items-center gap-1.5">
+<span class="material-symbols-outlined text-[15px] text-secondary">verified_user</span>
+<span class="font-headline-sm text-[12px] font-semibold text-on-surface">Trusted Sources</span>
+</div>
+<span class="font-label-caps text-[9px] text-secondary font-bold uppercase">Directory Active</span>
+</div>
+<div class="grid grid-cols-2 gap-1.5">
+<div class="p-1.5 rounded-lg bg-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[10px] font-medium text-on-surface">Reuters Wire</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-1.5 rounded-lg bg-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[10px] font-medium text-on-surface">Associated Press</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-1.5 rounded-lg bg-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[10px] font-medium text-on-surface">Scientific American</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+<div class="p-1.5 rounded-lg bg-surface-container flex items-center justify-between">
+<span class="font-body-sm text-[10px] font-medium text-on-surface">Federal Reserve</span>
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+</div>
+</div>
+</div>
+<!-- PANEL 5: Article References & Citations (Bottom Right) -->
+<div class="w-full lg:w-[320px] lg:absolute lg:bottom-4 lg:right-4 z-20 bg-surface-container-lowest/90 backdrop-blur-md rounded-xl p-4 shadow-[0_8px_30px_rgba(30,30,46,0.06)] text-left hover:shadow-[0_12px_36px_rgba(30,30,46,0.1)] transition-all">
+<div class="flex items-center justify-between pb-2.5 mb-2.5 bg-surface-container-low/60 -mx-4 -mt-4 px-4 py-2.5 rounded-t-xl">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-lg bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[14px]">format_quote</span>
+</div>
+<span class="font-headline-sm text-[13px] font-semibold text-on-surface">Citations &amp; Proof</span>
+</div>
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase font-medium">APA / Chicago</span>
+</div>
+<div class="space-y-2">
+<div class="p-2 bg-surface-container-high/60 rounded-lg">
+<p class="font-body-sm text-[11px] text-on-surface font-medium leading-tight">
+                [1] World Economic Forum Energy Transition Index 2024
+              </p>
+<div class="flex items-center justify-between mt-1.5 pt-1.5 bg-surface-container-low -mx-2 -mb-2 px-2 py-1 rounded-b-lg">
+<span class="font-code-editorial text-[9px] text-primary">Linked to para 2</span>
+<span class="material-symbols-outlined text-[13px] text-on-surface-variant cursor-pointer hover:text-primary">content_copy</span>
+</div>
+</div>
+<div class="p-2 bg-surface-container-high/60 rounded-lg">
+<p class="font-body-sm text-[11px] text-on-surface font-medium leading-tight">
+                [2] Dept. of Energy Grid Reliability Audit
+              </p>
+<div class="flex items-center justify-between mt-1.5 pt-1.5 bg-surface-container-low -mx-2 -mb-2 px-2 py-1 rounded-b-lg">
+<span class="font-code-editorial text-[9px] text-primary">Linked to para 5</span>
+<span class="material-symbols-outlined text-[13px] text-on-surface-variant cursor-pointer hover:text-primary">open_in_new</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EDITORIAL WORKFLOW / HOW IT WORKS -->
+<section class="w-full bg-surface-container-low/70 py-space-3xl px-6 md:px-margin">
+<div class="max-w-[1280px] mx-auto">
+<div class="flex flex-col md:flex-row md:items-end justify-between mb-space-2xl gap-4">
+<div>
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-secondary font-bold">Rigorous Methodology</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 tracking-tight">How PressPilot Works</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+          A disciplined three-stage progression that anchors artificial intelligence to journalistic accountability.
+        </p>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Step 1 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="w-10 h-10 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-headline-sm text-headline-sm mb-4">
+            1
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Discover &amp; Ingest</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+            Curate trending stories and cross-reference inbound wires with whitelisted news organizations and vetted repositories.
+          </p>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-2">
+<div class="flex items-center justify-between font-label-pill text-[11px] text-on-surface-variant">
+<span>Feed: Global Energy Transition</span>
+<span class="text-secondary font-semibold">Active</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-secondary rounded-full" style="width: 78%"></div>
+</div>
+</div>
+</div>
+<!-- Step 2 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="w-10 h-10 rounded-full bg-primary-fixed text-primary flex items-center justify-center font-headline-sm text-headline-sm mb-4">
+            2
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Collaborate &amp; Draft</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+            Write alongside context-aware AI tools tailored to your newsroom's internal stylebook, cadence, and editorial voice.
+          </p>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-2">
+<div class="flex items-center justify-between font-label-pill text-[11px] text-on-surface-variant">
+<span>Style Guide: AP / Financial</span>
+<span class="text-primary font-semibold">Aligned</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-primary rounded-full" style="width: 92%"></div>
+</div>
+</div>
+</div>
+<!-- Step 3 -->
+<div class="bg-surface-container-lowest rounded-xl p-space-lg shadow-sm hover:shadow-md transition-shadow relative">
+<div class="w-10 h-10 rounded-full bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center font-headline-sm text-headline-sm mb-4">
+            3
+          </div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-2">Verify &amp; Publish</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6 leading-relaxed">
+            Validate every empirical claim against source material, attach machine-verifiable citations, and publish with senior sign-off.
+          </p>
+<div class="p-3 bg-surface-container-low rounded-lg space-y-2">
+<div class="flex items-center justify-between font-label-pill text-[11px] text-on-surface-variant">
+<span>Human Lead Approval</span>
+<span class="text-secondary font-semibold">Ready</span>
+</div>
+<div class="h-1.5 w-full bg-surface-container-highest rounded-full overflow-hidden">
+<div class="h-full bg-tertiary rounded-full" style="width: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FEATURES BENTO GRID SECTION -->
+<section class="w-full py-space-3xl px-6 md:px-margin bg-surface" id="features-overview">
+<div class="max-w-[1280px] mx-auto">
+<div class="text-center max-w-3xl mx-auto mb-space-3xl">
+<span class="font-label-caps text-label-caps uppercase tracking-wider text-primary font-bold">Newsroom Suite</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mt-2 tracking-tight">Everything Journalists Need in One Intelligent Platform</h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant mt-3">
+          A comprehensive suite built specifically for modern newsrooms, investigative desks, and independent reporters.
+        </p>
+</div>
+<!-- Bento Grid (7 Realistic Cards) -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- CARD 1: Large Bento Card (Span 2 cols) - AI-Assisted Article Creation -->
+<div class="md:col-span-2 bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)] flex flex-col justify-between">
+<div class="mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="px-2.5 py-1 rounded-full bg-primary-fixed text-primary font-label-caps text-[10px] uppercase font-bold">Collaborative Workspace</span>
+<span class="font-code-editorial text-[11px] text-on-surface-variant">v2.4 Editorial Engine</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">AI-Assisted Article Creation</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl mt-1">
+              Journalists and AI collaboratively write and edit articles using an integrated AI chat without sacrificing publication standards.
+            </p>
+</div>
+<!-- Realistic Micro Split-Editor UI -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-3 bg-surface-container-low rounded-xl p-3.5 mt-2">
+<!-- Draft Editor Pane -->
+<div class="lg:col-span-7 bg-surface-container-lowest rounded-lg p-3.5 shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between pb-2 mb-2 bg-surface-container-high/40 -mx-3.5 -mt-3.5 px-3.5 py-2 rounded-t-lg">
+<span class="font-label-caps text-[10px] font-bold text-on-surface uppercase">Draft: Offshore Wind Accelerators</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant">748 words</span>
+</div>
+<h4 class="font-headline-sm text-[16px] text-on-surface mb-2 font-bold">North Sea Infrastructure Reaches Critical Scale</h4>
+<p class="font-body-sm text-[12px] text-on-surface leading-relaxed">
+                  Northern European utilities have integrated three gigawatts of direct offshore transmission. 
+                  <span class="bg-primary-fixed/50 px-1 py-0.5 rounded text-on-primary-fixed font-medium">Preliminary operational datasets indicate wholesale price deflation across coastal hubs...</span>
+</p>
+</div>
+<div class="flex items-center gap-2 pt-3 mt-3 bg-surface-container-low/50 -mx-3.5 -mb-3.5 px-3.5 py-2 rounded-b-lg">
+<button class="px-3 py-1 rounded-md bg-secondary text-on-secondary font-label-caps text-[10px] uppercase" type="button">Accept Draft</button>
+<button class="px-3 py-1 rounded-md bg-surface-container-highest text-on-surface font-label-caps text-[10px] uppercase" type="button">Revise</button>
+<button class="px-2 py-1 text-on-surface-variant hover:text-error font-label-caps text-[10px]" type="button">Discard</button>
+</div>
+</div>
+<!-- Assistant Suggestions Pane -->
+<div class="lg:col-span-5 bg-surface-container-lowest rounded-lg p-3 shadow-sm flex flex-col justify-between">
+<div class="space-y-2">
+<div class="flex items-center justify-between pb-1.5 bg-surface-container-high/40 -mx-3 -mt-3 px-3 py-1.5 rounded-t-lg">
+<span class="font-label-caps text-[10px] font-bold text-primary uppercase">Editorial Suggestions</span>
+<span class="material-symbols-outlined text-[14px] text-primary">auto_fix_high</span>
+</div>
+<div class="p-2 rounded bg-surface-container-low text-[11px] font-body-sm text-on-surface">
+<span class="font-semibold block text-primary mb-0.5">Style Check: Lede Density</span>
+                  Consider condensing paragraph 1 to sharpen reader retention on mobile readers.
+                </div>
+<div class="p-2 rounded bg-surface-container-low text-[11px] font-body-sm text-on-surface">
+<span class="font-semibold block text-secondary mb-0.5">Contextual Link</span>
+                  Match reference with Bloomberg New Energy Finance 2024 Index.
+                </div>
+</div>
+<div class="pt-2">
+<span class="font-code-editorial text-[10px] text-on-surface-variant">Last AI Pass: 1 minute ago</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 2: Intelligent Fact-Checking -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-9 h-9 rounded-lg bg-tertiary-fixed text-on-tertiary-fixed flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[20px]">fact_check</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Intelligent Fact-Checking</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-4">
+              Verify claims from trending news and articles using supporting primary evidence.
+            </p>
+</div>
+<!-- Micro Fact-Check Engine Mockup -->
+<div class="space-y-2.5 bg-surface-container-low rounded-xl p-3">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-[9px] uppercase text-on-surface-variant font-bold">Claim 104-B</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-[9px]">Verified</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface">"Global EV fleet passed 40M units in Q4."</p>
+<div class="mt-1 pt-1 bg-surface-container-high/40 flex items-center justify-between text-[10px] font-code-editorial text-tertiary">
+<span>IEA Global Outlook 2024</span>
+<span>Match: 98%</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-2.5 rounded-lg shadow-sm">
+<div class="flex items-center justify-between mb-1">
+<span class="font-label-caps text-[9px] uppercase text-on-surface-variant font-bold">Claim 104-C</span>
+<span class="px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-label-caps text-[9px]">Needs Review</span>
+</div>
+<p class="font-body-sm text-[11px] text-on-surface">"Lithium commodity index declined by 62%."</p>
+<div class="mt-1 pt-1 bg-surface-container-high/40 flex items-center justify-between text-[10px] font-code-editorial text-error">
+<span>Conflicting spot prices</span>
+<span>Check London Metal Exch.</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 3: Trending News Discovery -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-9 h-9 rounded-lg bg-secondary-fixed text-on-secondary-fixed flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[20px]">trending_up</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Trending News Discovery</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-4">
+              Browse and filter trending news across topics, regions, and publication velocity.
+            </p>
+</div>
+<!-- Micro Wire Stream Feed -->
+<div class="space-y-2 bg-surface-container-low rounded-xl p-3">
+<div class="flex items-center gap-1.5 pb-1">
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest font-label-caps text-[9px] text-on-surface font-semibold shadow-sm">Technology</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest font-label-caps text-[9px] text-on-surface font-semibold shadow-sm">Climate</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-lowest font-label-caps text-[9px] text-on-surface font-semibold shadow-sm">Macro</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-[11px] font-medium text-on-surface truncate">Central bank interest rate shift rumors</span>
+<span class="font-code-editorial text-[9px] text-secondary font-bold">+184/hr</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-[10px] text-on-surface-variant">
+<span>12 Sources Reporting</span>
+<button class="text-primary hover:underline font-semibold" type="button">Investigate &amp; Draft →</button>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg shadow-sm">
+<div class="flex items-center justify-between">
+<span class="font-body-sm text-[11px] font-medium text-on-surface truncate">Semiconductor supply lines expand in EU</span>
+<span class="font-code-editorial text-[9px] text-secondary font-bold">+92/hr</span>
+</div>
+<div class="flex items-center justify-between mt-1 text-[10px] text-on-surface-variant">
+<span>8 Sources Reporting</span>
+<button class="text-primary hover:underline font-semibold" type="button">Investigate &amp; Draft →</button>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 4: Trusted and Banned Lists -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-9 h-9 rounded-lg bg-surface-container text-on-surface flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[20px]">shield</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Trusted &amp; Banned Lists</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-4">
+              Manage trusted and restricted sources to keep editorial rigor unimpeachable.
+            </p>
+</div>
+<!-- Micro Source Whitelist/Blacklist UI -->
+<div class="space-y-1.5 bg-surface-container-low rounded-xl p-3">
+<div class="p-2 rounded-lg bg-surface-container-lowest flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+<span class="font-body-sm text-[11px] font-medium text-on-surface">Financial Times Feed</span>
+</div>
+<span class="font-label-caps text-[9px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">Whitelisted</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-lowest flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-tertiary">check_circle</span>
+<span class="font-body-sm text-[11px] font-medium text-on-surface">UN Climate Secretariat</span>
+</div>
+<span class="font-label-caps text-[9px] px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-bold">Whitelisted</span>
+</div>
+<div class="p-2 rounded-lg bg-surface-container-lowest flex items-center justify-between shadow-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-[14px] text-error">block</span>
+<span class="font-body-sm text-[11px] font-medium text-on-surface">Unverified Tech Aggregator</span>
+</div>
+<span class="font-label-caps text-[9px] px-2 py-0.5 rounded-full bg-error-container text-on-error-container font-bold">Restricted</span>
+</div>
+</div>
+</div>
+<!-- CARD 5: Article Management -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-9 h-9 rounded-lg bg-primary-fixed text-primary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[20px]">folder_managed</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Article Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-4">
+              Edit, save, export, and publish articles seamlessly across newsroom CMS formats.
+            </p>
+</div>
+<!-- Micro CMS Pipeline & Export UI -->
+<div class="bg-surface-container-low rounded-xl p-3 space-y-2">
+<div class="bg-surface-container-lowest p-2.5 rounded-lg shadow-sm">
+<div class="flex items-center justify-between text-[11px] font-medium text-on-surface">
+<span>The Deepwater Drilling Debate</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-fixed text-on-secondary-fixed font-label-caps text-[9px] font-bold">Editor Approved</span>
+</div>
+<div class="flex items-center justify-between mt-2 pt-1.5 bg-surface-container-high/30">
+<span class="font-code-editorial text-[10px] text-on-surface-variant">Export to:</span>
+<div class="flex items-center gap-1">
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-[9px] font-code-editorial">Markdown</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-[9px] font-code-editorial">WordPress</span>
+<span class="px-1.5 py-0.5 rounded bg-surface-container text-[9px] font-code-editorial">NewsML</span>
+</div>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg flex items-center justify-between text-[11px]">
+<span class="text-on-surface">Quantum Cryptography Standards</span>
+<span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed font-label-caps text-[9px]">Drafting</span>
+</div>
+</div>
+</div>
+<!-- CARD 6: Citation Management -->
+<div class="bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)] flex flex-col justify-between">
+<div>
+<div class="w-9 h-9 rounded-lg bg-secondary-container text-secondary flex items-center justify-center mb-3">
+<span class="material-symbols-outlined text-[20px]">menu_book</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Citation Management</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-1 mb-4">
+              Manage article citations, track primary sources, and format references automatically.
+            </p>
+</div>
+<!-- Micro Bibliography Panel UI -->
+<div class="bg-surface-container-low rounded-xl p-3 space-y-2">
+<div class="flex items-center justify-between pb-1">
+<span class="font-label-caps text-[10px] text-on-surface-variant uppercase font-bold">Footnote Builder</span>
+<span class="font-label-pill text-[10px] text-primary">Format: Chicago 17th</span>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg shadow-sm space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded-full bg-surface-container-high flex items-center justify-center font-code-editorial text-[9px] font-bold">1</span>
+<span class="font-body-sm text-[11px] font-medium text-on-surface truncate">IMF Fiscal Monitor: Policy in Transition</span>
+</div>
+<div class="font-code-editorial text-[9px] text-on-surface-variant flex items-center justify-between">
+<span>Extracted: Oct 2024</span>
+<span class="text-secondary font-medium">DOI Verified</span>
+</div>
+</div>
+<div class="bg-surface-container-lowest p-2 rounded-lg shadow-sm space-y-1">
+<div class="flex items-center gap-1.5">
+<span class="w-4 h-4 rounded-full bg-surface-container-high flex items-center justify-center font-code-editorial text-[9px] font-bold">2</span>
+<span class="font-body-sm text-[11px] font-medium text-on-surface truncate">US Department of Energy Wind Report</span>
+</div>
+<div class="font-code-editorial text-[9px] text-on-surface-variant flex items-center justify-between">
+<span>Extracted: Nov 2024</span>
+<span class="text-secondary font-medium">PDF Indexed</span>
+</div>
+</div>
+</div>
+</div>
+<!-- CARD 7: Article and Publisher Search (Span 2 cols) -->
+<div class="md:col-span-2 lg:col-span-3 bg-surface-container-lowest rounded-2xl p-space-lg shadow-[0_4px_24px_rgba(30,30,46,0.04)]">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between mb-4 gap-2">
+<div>
+<div class="flex items-center gap-2 mb-1">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-fixed text-secondary font-label-caps text-[10px] uppercase font-bold">Semantic Engine</span>
+<span class="font-code-editorial text-[11px] text-on-surface-variant">Cross-Newsroom Directory</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">Article and Publisher Search</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-xl">
+                Discover articles and publishers with deep semantic search, source credibility tagging, and publication history.
+              </p>
+</div>
+</div>
+<!-- Micro Search Interface Mockup -->
+<div class="bg-surface-container-low rounded-xl p-4 space-y-3">
+<!-- Search bar with filters -->
+<div class="flex flex-col sm:flex-row items-center gap-2">
+<div class="relative w-full flex-1">
+<span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]">search</span>
+<input class="w-full pl-9 pr-4 py-2 bg-surface-container-lowest rounded-lg font-body-sm text-[13px] text-on-surface shadow-sm focus:outline-none" readonly="" type="text" value="Global renewable supply chain subsidies"/>
+</div>
+<div class="flex items-center gap-1.5 shrink-0">
+<span class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest font-label-pill text-[11px] text-on-surface shadow-sm">Publisher: Financial Times</span>
+<span class="px-2.5 py-1.5 rounded-lg bg-surface-container-lowest font-label-pill text-[11px] text-on-surface shadow-sm">Past 7 days</span>
+<span class="px-2.5 py-1.5 rounded-lg bg-secondary-container text-on-secondary-container font-label-pill text-[11px] font-semibold shadow-sm">Verified Only</span>
+</div>
+</div>
+<!-- Search Results Preview Grid -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-2.5 pt-1">
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-semibold text-on-surface">Financial Times • Energy Desk</span>
+<span class="font-code-editorial text-on-surface-variant text-[10px]">Yesterday</span>
+</div>
+<h4 class="font-body-md text-[13px] font-semibold text-on-surface mb-1">European Subsidies Realign Wind Turbine Manufacturing Hubs</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">
+                    Policy adjustments across Brussels and Berlin provide state aid allowances for domestic turbine blade facilities...
+                  </p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 bg-surface-container-high/30">
+<span class="font-label-caps text-[9px] text-secondary font-bold uppercase">Credibility: Primary Wire</span>
+<a class="text-primary text-[11px] font-semibold hover:underline" href="#">Import Citations →</a>
+</div>
+</div>
+<div class="p-3 rounded-lg bg-surface-container-lowest shadow-sm flex flex-col justify-between">
+<div>
+<div class="flex items-center justify-between text-[11px] mb-1">
+<span class="font-semibold text-on-surface">Associated Press • Brussels Bureau</span>
+<span class="font-code-editorial text-on-surface-variant text-[10px]">2 days ago</span>
+</div>
+<h4 class="font-body-md text-[13px] font-semibold text-on-surface mb-1">Grid Operators Announce Synchronized Cross-Border Tariff Framework</h4>
+<p class="font-body-sm text-[11px] text-on-surface-variant line-clamp-2">
+                    Nine transmission system operators finalize standardized interconnect tariffs for regional wholesale energy routing...
+                  </p>
+</div>
+<div class="flex items-center justify-between mt-2 pt-2 bg-surface-container-high/30">
+<span class="font-label-caps text-[9px] text-secondary font-bold uppercase">Credibility: Official Dispatch</span>
+<a class="text-primary text-[11px] font-semibold hover:underline" href="#">Import Citations →</a>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- EDITORIAL CONTROL & TRUST CALLOUT -->
+<section class="w-full bg-surface-container-low py-space-2xl px-6 md:px-margin">
+<div class="max-w-[1280px] mx-auto bg-surface-container-lowest rounded-2xl p-space-xl shadow-sm flex flex-col lg:flex-row items-center justify-between gap-8">
+<div class="max-w-2xl">
+<div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container mb-3">
+<span class="material-symbols-outlined text-[16px] text-secondary">gavel</span>
+<span class="font-label-pill text-label-pill font-bold">Editorial Integrity Covenant</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface tracking-tight">AI Never Publishes Without Human Discretion</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mt-2 leading-relaxed">
+          PressPilot operates purely as an augmentative editorial workbench. Writers, copy editors, and newsroom section leads retain full creative ownership, line-by-line editorial control, and unilateral veto power over every word.
+        </p>
+</div>
+<!-- Trust Visual Micro-Indicator -->
+<div class="flex flex-col sm:flex-row items-center gap-4 shrink-0 bg-surface-container-low p-4 rounded-xl">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-secondary-fixed flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined text-[20px]">person_check</span>
+</div>
+<div>
+<span class="font-headline-sm text-[13px] font-semibold block text-on-surface">Human Sign-off</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant">Default Mandatory Policy</span>
+</div>
+</div>
+<div class="h-8 w-px bg-surface-container-highest hidden sm:block"></div>
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full bg-primary-fixed flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[20px]">history_edu</span>
+</div>
+<div>
+<span class="font-headline-sm text-[13px] font-semibold block text-on-surface">Full Provenance</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant">100% Traceable Sources</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- FINAL CALL TO ACTION -->
+<section class="w-full py-space-3xl px-6 md:px-margin bg-surface relative overflow-hidden">
+<div class="max-w-[960px] mx-auto text-center relative z-10">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-lowest shadow-[0_8px_24px_rgba(30,30,46,0.06)] flex items-center justify-center text-primary mx-auto mb-space-md">
+<span class="material-symbols-outlined text-[30px]">newspaper</span>
+</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface tracking-tight mb-space-sm">
+        Empower Your Newsroom Today
+      </h2>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-xl mx-auto mb-space-xl leading-relaxed">
+        Join forward-thinking journalists and editorial teams combining artificial intelligence with uncompromising reporting standards.
+      </p>
+<div class="flex flex-wrap items-center justify-center gap-4">
+<a class="inline-flex items-center gap-2 px-8 py-4 rounded-full bg-inverse-surface text-inverse-on-surface font-body-md text-body-md font-semibold hover:bg-primary transition-all duration-200 shadow-[0_8px_24px_rgba(30,30,46,0.12)]" data-path="get-started" href="#">
+<span>Get Started</span>
+<span class="material-symbols-outlined text-[18px]">arrow_forward</span>
+</a>
+<a class="inline-flex items-center gap-2 px-7 py-4 rounded-full bg-surface-container-lowest text-on-surface font-body-md text-body-md font-semibold hover:bg-surface-container transition-all shadow-[0_2px_8px_rgba(30,30,46,0.03)]" data-path="demo" href="#">
+<span class="material-symbols-outlined text-[18px] text-primary">calendar_month</span>
+<span>Request Newsroom Demo</span>
+</a>
+</div>
+<div class="mt-8 flex items-center justify-center gap-6 font-code-editorial text-[11px] text-on-surface-variant">
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> SOC2 Type II Certified</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Private Cloud Deployment Available</span>
+<span class="flex items-center gap-1.5"><span class="w-1.5 h-1.5 rounded-full bg-tertiary"></span> Zero Retention LLM Options</span>
+</div>
+</div>
+</section>
+</div></main><footer class="w-full bg-surface-container-low mt-auto"><div class="max-w-[1280px] mx-auto px-6 md:px-margin pt-space-2xl pb-space-xl"><div class="grid grid-cols-1 md:grid-cols-12 gap-gutter pb-space-xl"><div class="md:col-span-5 flex flex-col gap-4"><div class="flex items-center gap-3"><div class="w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">edit_note</span></div><span class="font-headline-sm text-headline-sm tracking-tight text-on-surface">PressPilot<span class="text-primary ml-0.5">AI</span></span></div><p class="font-body-md text-body-md text-on-surface-variant max-w-sm">An AI-powered editorial assistant empowering journalists and newsrooms while keeping editorial discretion human-led.</p><div class="inline-flex items-center gap-2 mt-2 px-3 py-1.5 rounded-full bg-secondary-container/40 text-on-secondary-container w-fit"><span class="material-symbols-outlined text-[16px] text-secondary">verified_user</span><span class="font-label-pill text-label-pill font-medium">Editorial Guardrails Active</span></div></div><div class="md:col-span-4 flex flex-col gap-3"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Editorial Suite</span><ul class="flex flex-col gap-2.5"><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="features" href="#">Features</a></li><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="how-it-works" href="#">How It Works</a></li><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="fact-checking" href="#">Fact-Checking</a></li><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="trusted-sources" href="#">Trusted Sources</a></li></ul></div><div class="md:col-span-3 flex flex-col gap-3"><span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Platform &amp; Legal</span><ul class="flex flex-col gap-2.5"><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="article-editor" href="#">Article Editor</a></li><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="citation-tools" href="#">Citation Tools</a></li><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy" href="#">Privacy</a></li><li class="flex items-center"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms" href="#">Terms</a></li></ul></div></div><div class="pt-space-md flex flex-col sm:flex-row items-center justify-between gap-4 bg-surface-container/50 px-6 py-4 rounded-xl"><p class="font-code-editorial text-code-editorial text-on-surface-variant">© 2025 PressPilot AI. All rights reserved.</p><div class="flex items-center gap-6"><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="privacy" href="#">Privacy Policy</a><a class="font-body-sm text-body-sm text-on-surface-variant hover:text-on-surface transition-colors" data-path="terms" href="#">Terms of Service</a></div></div></div></footer></body></html>

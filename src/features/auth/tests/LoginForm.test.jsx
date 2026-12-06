@@ -1,8 +1,8 @@
 // @vitest-environment jsdom
 import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { afterEach, expect, it, vi } from 'vitest'
-import { LoginForm } from '../views/LoginForm.jsx'
-import { RegistrationForm } from '../views/RegistrationForm.jsx'
+import { LoginForm } from '../views/components/LoginForm.jsx'
+import { RegistrationForm } from '../views/components/RegistrationForm.jsx'
 import { loginSchema } from '../models/loginSchema.js'
 import { simulateLogin } from '../services/mockLoginService.js'
 import { registerMockAccount } from '../services/mockRegistrationService.js'

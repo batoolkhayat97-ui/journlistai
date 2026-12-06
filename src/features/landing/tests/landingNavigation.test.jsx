@@ -4,7 +4,7 @@ import { expect, it, vi } from 'vitest'
 import AppLayout from '../../../components/layout/AppLayout.jsx'
 import PublicLayout from '../../../components/layout/PublicLayout.jsx'
 import { router as routes } from '../../../routes/router.jsx'
-import LandingPage from '../views/LandingPage.jsx'
+import LandingPage from '../views/pages/LandingPage.jsx'
 
 vi.mock('react-router-dom', async (importOriginal) => ({
   ...(await importOriginal()),

@@ -12,7 +12,7 @@ import { router as routes } from '../../../routes/router.jsx'
 import { articlesSlice, mockArticlePublished } from '../../articles/models/articlesSlice.js'
 import { mockArticles } from '../../articles/models/mockArticles.js'
 import { demoNewsServices, getDemoNews, requestDemoFactCheck } from '../../news/services/mockNewsService.js'
-import DashboardPage from '../views/DashboardPage.jsx'
+import DashboardPage from '../views/pages/DashboardPage.jsx'
 
 import { sourcesSlice } from '../../sources/models/sourcesSlice.js'
 

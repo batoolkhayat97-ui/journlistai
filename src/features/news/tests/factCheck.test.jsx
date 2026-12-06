@@ -5,12 +5,12 @@ import { Provider } from 'react-redux'
 import { MemoryRouter } from 'react-router-dom'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { articlesSlice } from '../../articles/models/articlesSlice.js'
-import DashboardPage from '../../dashboard/views/DashboardPage.jsx'
+import DashboardPage from '../../dashboard/views/pages/DashboardPage.jsx'
 import { journalistsSlice } from '../../journalists/models/journalistsSlice.js'
 import { sourcesSlice } from '../../sources/models/sourcesSlice.js'
 import { demoNewsServices, getDemoNews, requestDemoFactCheck } from '../services/mockNewsService.js'
-import NewsDialogs from '../views/NewsDialogs.jsx'
-import TrendingNewsPage from '../views/TrendingNewsPage.jsx'
+import NewsDialogs from '../views/components/NewsDialogs.jsx'
+import TrendingNewsPage from '../views/pages/TrendingNewsPage.jsx'
 
 const [featured, regular] = getDemoNews()
 const request = vi.fn(requestDemoFactCheck)

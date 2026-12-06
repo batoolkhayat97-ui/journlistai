@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-fixed":"#23005c","tertiary-fixed":"#c4ebd9","on-tertiary-container":"#f5fff8","surface-bright":"#fbf9f6","inverse-surface":"#30312f","primary-container":"#8455ef","on-secondary-container":"#436a60","on-surface":"#1b1c1a","on-error-container":"#93000a","tertiary":"#3f6355","on-surface-variant":"#494454","on-error":"#ffffff","primary-fixed-dim":"#d0bcff","surface-container-lowest":"#ffffff","outline":"#7b7486","surface":"#fbf9f6","on-tertiary-fixed-variant":"#2a4d40","secondary":"#3f665c","on-tertiary":"#ffffff","error":"#ba1a1a","error-container":"#ffdad6","surface-container":"#efeeeb","secondary-container":"#bee8dc","on-primary-fixed-variant":"#5516be","secondary-fixed":"#c1ebdf","surface-variant":"#e4e2df","on-secondary":"#ffffff","surface-container-low":"#f5f3f0","primary-fixed":"#e9ddff","on-secondary-fixed-variant":"#274e45","tertiary-container":"#587c6d","inverse-primary":"#d0bcff","surface-container-highest":"#e4e2df","background":"#fbf9f6","primary":"#6b38d4","on-primary-container":"#fffbff","on-primary":"#ffffff","surface-container-high":"#eae8e5","surface-dim":"#dbdad7","surface-tint":"#6d3bd7","on-background":"#1b1c1a","tertiary-fixed-dim":"#a8cfbd","secondary-fixed-dim":"#a6cfc3","on-secondary-fixed":"#00201a","inverse-on-surface":"#f2f0ed","on-tertiary-fixed":"#002116","outline-variant":"#cbc3d7"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","gutter-mobile":"1rem","margin-mobile":"1.25rem","space-lg":"1.5rem","space-2xl":"4rem","space-3xl":"6rem","space-sm":"0.5rem","gutter":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"3rem"},"fontFamily":{"code-editorial":["JetBrains Mono"],"display-hero":["Plus Jakarta Sans"],"label-caps":["Plus Jakarta Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-pill":["Plus Jakarta Sans"]},"fontSize":{"code-editorial":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}],"label-caps":["11px",{"lineHeight":"16px","letterSpacing":"0.08em","fontWeight":"700"}],"display-hero-mobile":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-md":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-pill":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(30,30,46,0.04)]"><div class="flex flex-col"><div class="px-space-lg mb-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">auto_awesome</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none">PressPilot</span><span class="font-code-editorial text-code-editorial text-on-surface-variant mt-0.5">Editorial Core</span></div></div><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps uppercase">AI OS</span></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_12px_-2px_rgba(107,56,212,0.24)]"><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span>Dashboard</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="explore-platform" href="#"><span>Explore Platform</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="trending-news" href="#"><span>Trending News</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="my-articles" href="#"><span>My Articles</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="ai-article-writer" href="#"><span>AI Article Writer</span><span class="px-1.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">PRO</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="trusted-and-banned-sources" href="#"><span>Trusted &amp; Banned Sources</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="saved-posts" href="#"><span>Saved Posts</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="profile" href="#"><span>Profile</span></a></nav></div><div class="px-space-md flex flex-col gap-space-sm"><nav class="flex flex-col" data-active-classes="bg-error text-on-error font-semibold"><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-all font-body-md text-body-md" data-path="logout" href="#"><span>Log Out</span></a></nav></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(30,30,46,0.03)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim transition-all shadow-[0_1px_3px_0_rgba(30,30,46,0.02)]" placeholder="Search Articles &amp; Publishers..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container rounded-lg p-0.5"><button class="px-2.5 py-1 rounded-md bg-surface-container-lowest font-label-caps text-label-caps text-on-surface shadow-sm font-bold" type="button">EN</button><button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps font-bold transition-colors" type="button">AR</button></div><button aria-label="Notifications" class="relative w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-6 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm pl-1"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight">Journalist</span><span class="font-code-editorial text-code-editorial text-on-surface-variant leading-none">Editorial Staff</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="w-full max-w-7xl mx-auto px-space-md sm:px-space-lg lg:px-space-xl py-space-lg flex flex-col gap-space-xl">
+<!-- Page Header & Network Status Badge -->
+<div class="flex flex-col lg:flex-row lg:items-end justify-between gap-space-md pb-space-xs">
+<div class="flex flex-col gap-space-xs max-w-2xl">
+<div class="flex items-center gap-space-sm flex-wrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps tracking-wider uppercase">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            Verified Editorial Network
+          </span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Archival Feed // Public Registry</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Explore Platform</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Discover verified published stories across accredited global newsrooms and explore the independent editorial bureaus behind them.
+        </p>
+</div>
+<!-- Top Summary Badges -->
+<div class="flex items-center gap-space-sm sm:gap-space-md flex-wrap lg:justify-end">
+<div class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-primary text-[20px]">newspaper</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-none">142</span>
+<span class="font-code-editorial text-[10px] uppercase text-on-surface-variant tracking-wider mt-0.5">Published Dispatches</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm px-space-md py-2.5 rounded-xl bg-surface-container-low shadow-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]">domain_verification</span>
+<div class="flex flex-col">
+<span class="font-headline-sm text-headline-sm text-on-surface leading-none">28</span>
+<span class="font-code-editorial text-[10px] uppercase text-on-surface-variant tracking-wider mt-0.5">Accredited Newsrooms</span>
+</div>
+</div>
+</div>
+</div>
+<!-- Search & Discovery Navigation Filter Bar -->
+<div class="flex flex-col gap-space-md bg-surface-container-lowest p-space-md sm:p-space-lg rounded-2xl shadow-sm">
+<div class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Search Input -->
+<div class="relative flex-1 max-w-2xl flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim transition-all" id="platformSearchInput" placeholder="Search published stories, newsrooms, correspondents..." type="text"/>
+<button class="hidden absolute right-3 text-on-surface-variant hover:text-on-surface" id="clearSearchBtn">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+<!-- Mode Selector Tabs (Articles vs Publishers) -->
+<div class="flex items-center bg-surface-container-low p-1 rounded-xl self-start lg:self-auto">
+<button class="flex items-center gap-2 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-pill text-label-pill font-semibold shadow-sm transition-all" id="tabArticlesBtn" onclick="switchDiscoveryMode('articles')">
+<span>Articles</span>
+<span class="px-1.5 py-0.5 rounded-md bg-primary-fixed text-on-primary-fixed-variant font-code-editorial text-[11px]" id="articlesCountBadge">142</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-pill text-label-pill font-medium transition-all" id="tabPublishersBtn" onclick="switchDiscoveryMode('publishers')">
+<span>Publishers</span>
+<span class="px-1.5 py-0.5 rounded-md bg-surface-container-highest text-on-surface-variant font-code-editorial text-[11px]" id="publishersCountBadge">28</span>
+</button>
+</div>
+</div>
+<!-- Secondary Filters Bar (Articles View Only) -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-sm pt-space-xs" id="articlesFilterSection">
+<div class="flex items-center gap-2 flex-wrap">
+<!-- Category Filter -->
+<div class="relative">
+<select class="h-9 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="categoryFilter" onchange="applyFilters()">
+<option value="all">All Categories</option>
+<option value="Energy &amp; Climate">Energy &amp; Climate</option>
+<option value="Technology &amp; Semiconductors">Technology &amp; Semiconductors</option>
+<option value="Global Policy">Global Policy</option>
+<option value="Infrastructure &amp; Transit">Infrastructure &amp; Transit</option>
+<option value="Finance &amp; Markets">Finance &amp; Markets</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<!-- Date Filter -->
+<div class="relative">
+<select class="h-9 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="dateFilter" onchange="applyFilters()">
+<option value="all">All Time</option>
+<option value="24h">Past 24 Hours</option>
+<option value="7d">Past 7 Days</option>
+<option value="30d">Past 30 Days</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-on-surface-variant text-[16px]">expand_more</span>
+</div>
+<!-- Sort Filter -->
+<div class="relative">
+<select class="h-9 pl-3 pr-8 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm appearance-none focus:outline-none focus:ring-1 focus:ring-primary cursor-pointer" id="sortFilter" onchange="applyFilters()">
+<option value="latest">Sort: Latest</option>
+<option value="relevant">Sort: Most Relevant</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-on-surface-variant text-[16px]">sort</span>
+</div>
+<button class="h-9 px-3 text-on-surface-variant hover:text-primary font-body-sm text-body-sm flex items-center gap-1 transition-colors" onclick="resetAllFilters()">
+<span class="material-symbols-outlined text-[16px]">restart_alt</span>
+<span>Reset filters</span>
+</button>
+</div>
+<!-- Filter Chips State -->
+<div class="flex items-center gap-1.5 flex-wrap">
+<span class="font-code-editorial text-code-editorial text-on-surface-variant mr-1">Active:</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface font-label-pill text-[11px]" id="activeCategoryChip">
+<span>Category: All</span>
+</span>
+<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-md bg-surface-container-high text-on-surface font-label-pill text-[11px]" id="activeDateChip">
+<span>Time: All Time</span>
+</span>
+</div>
+</div>
+</div>
+<!-- MAIN VIEW CONTAINER: ARTICLES MODE -->
+<div class="flex flex-col gap-space-lg" id="articlesViewWrapper">
+<!-- Lead / Featured Published Dispatch -->
+<article class="relative flex flex-col lg:flex-row bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group">
+<div class="lg:w-7/12 relative min-h-[300px] lg:min-h-[380px] overflow-hidden">
+<img alt="Offshore Wind Grid Interconnects in the North Sea at sunset" class="w-full h-full object-cover object-center group-hover:scale-[1.02] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrDowqI_LgUWWvLDgmTvqvS-CpEyaxZxjRWoBJv6UMgk5tJkpcvbjunNQ04j5f0s9gicx3fb3hY1dEd6VR18B4kGY4xFiXBX6vee87tq0tlVrYeOnhDnByGAUQByg8XGYpK1VKV9OGv8OaKQlnJuGSoQq9YxpqEcYfMbE8Su3-Yof8ELKeuA2ptb0pwBy9o54OHD9qQ11IPtn6Q31i-eN58BY_s3RB_neCZ7Nq_oOS5M"/>
+<div class="absolute top-4 left-4 flex items-center gap-2">
+<span class="px-2.5 py-1 rounded-md bg-inverse-surface/85 backdrop-blur-md text-inverse-on-surface font-label-caps text-label-caps uppercase tracking-wider">
+              Featured Dispatch
+            </span>
+<span class="px-2.5 py-1 rounded-md bg-secondary-container/90 backdrop-blur-md text-on-secondary-container font-label-caps text-label-caps">
+              Energy &amp; Climate
+            </span>
+</div>
+</div>
+<div class="lg:w-5/12 p-space-md sm:p-space-lg lg:p-space-xl flex flex-col justify-between gap-space-md">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between text-on-surface-variant font-code-editorial text-code-editorial">
+<div class="flex items-center gap-2">
+<div class="w-6 h-6 rounded-md bg-surface-container-highest flex items-center justify-center font-bold text-[10px] text-primary">
+                  RE
+                </div>
+<span class="font-medium text-on-surface">Reuters Energy Bureau</span>
+</div>
+<span>Oct 24, 2025</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight group-hover:text-primary transition-colors">
+              Offshore Wind Grid Interconnects: European Sovereign Energy Race Accelerates
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-3">
+              Cross-border subsea transmission cables in the North Sea reach commercial synchronization. Key transmission operators across four member states confirm unified load-balancing infrastructure ahead of winter peak demands.
+            </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<span class="font-code-editorial text-code-editorial text-on-surface-variant flex items-center gap-1">
+<span class="material-symbols-outlined text-[16px]">schedule</span>
+              4 min read
+            </span>
+<button class="inline-flex items-center gap-1.5 px-space-md py-2 rounded-lg bg-inverse-surface text-inverse-on-surface hover:bg-primary transition-colors font-body-sm text-body-sm font-semibold">
+<span>View Article</span>
+<span class="material-symbols-outlined text-[16px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Sub-grid of Published Stories -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="publishedArticlesGrid">
+<!-- Story 1: Semiconductors -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group" data-category="Technology &amp; Semiconductors">
+<div class="relative h-52 w-full overflow-hidden">
+<img alt="Engineers inspecting 300mm silicon wafers in cleanroom facility" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrAdbv6lRqnbKVhnHSPBZ52obn_s3YsCOfJqzacHBBwCB2mLC2Dt-d3c0EqSmDWbw_M1Mh-cBImG8feDN6vYq4FDev8hV1Lx6I8_75HWePanqdtlNFmUR6AWmfFeeE7TbXo9YRQ9onmt2jCiUGb0usPk8vI5k-IhYKtc2Sd9bcX9ub7wxZhChp_ubkSnM1-K9GShrgl0pcmthufryp3Hh9_XyFFvSmEQQvw3c63p5Rdw"/>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-surface-container-lowest/90 backdrop-blur-md text-primary font-label-caps text-label-caps font-semibold">
+              Technology &amp; Semiconductors
+            </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="text-on-surface font-medium">Bloomberg Technology</span>
+<span>Oct 12, 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug group-hover:text-primary transition-colors">
+                Global Sub-2nm Semiconductor Fabrication Bottlenecks: Dresden &amp; Arizona
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                Yield rates on high-NA EUV lithography tooling test commercial deployment limits as dual foundries race toward volume wafer output.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1.5 font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Elena Rostova</span>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-colors">
+<span>View Article</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Story 2: Climate Protocol -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group" data-category="Global Policy">
+<div class="relative h-52 w-full overflow-hidden">
+<img alt="International multilateral climate summit delegate hall and dais" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrAz4p44soS0yyih9oErq6l05sWlm_20wRFcsYXJTLtlSZKvvIJBsfaiDlNs9serQUsVmUsT9BcAR-SkpzoyxJkOllUc_BClWO1ojugQ6dZJ9L1rsN7Pz0pa7KGxMqRlFCa2vVsyzSl61NbaQ7MNIgrIil9kL7EF16LTtrFc16Bp1Ih4RbaJgYHzT5Nd45DrKdQRTfLtwAa23Mf9yGNOHwNR-ZKEYU8aFShlK_-b8xS5"/>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-surface-container-lowest/90 backdrop-blur-md text-secondary font-label-caps text-label-caps font-semibold">
+              Global Policy
+            </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="text-on-surface font-medium">Associated Press Wire</span>
+<span>Oct 01, 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug group-hover:text-primary transition-colors">
+                UN Climate Secretariat Drafts Sovereign Carbon Accounting Protocols
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                New standardized audit matrices outline sovereign carbon credit registries under Article 6, mitigating double-counting disputes.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1.5 font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Marcus Vance</span>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-colors">
+<span>View Article</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+<!-- Story 3: High Speed Transit -->
+<article class="flex flex-col bg-surface-container-lowest rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition-shadow group" data-category="Infrastructure &amp; Transit">
+<div class="relative h-52 w-full overflow-hidden">
+<img alt="Modern electric passenger train crossing an urban viaduct at dusk" class="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-500" src="https://lh3.googleusercontent.com/aida/ALJJyrAP0YscxwYxLa74dKFq0ml2FqbWaxa8tCWQSw2mZtbCSUAxBQMiVFNzwoZY6pLhfmjalirGCyIsafFWdgi4PIxJVHvW99N7z1PvoIyfnEETh4UgHSYriPcI16L2cOzRj0-K3994azOZqpYMEP06_sfTDs1AA729kTgaMKxaf18yqwHBZWuJ8MRLRwhkfwHSSJr-YLEQWvahnBPDzg39U7uXfMhFI550_fPck4ZO-4Jl"/>
+<span class="absolute top-3 left-3 px-2 py-0.5 rounded-md bg-surface-container-lowest/90 backdrop-blur-md text-tertiary font-label-caps text-label-caps font-semibold">
+              Infrastructure &amp; Transit
+            </span>
+</div>
+<div class="p-space-md flex flex-col flex-1 justify-between gap-space-md">
+<div class="flex flex-col gap-space-xs">
+<div class="flex items-center justify-between font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="text-on-surface font-medium">Financial Times Bureau</span>
+<span>Sep 22, 2025</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug group-hover:text-primary transition-colors">
+                Nordic High-Speed Rail Corridor Receives €4.2B Tranche
+              </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2">
+                Cross-national rail connectivity initiative secures sovereign green bond tranches to link Stockholm, Gothenburg, and Oslo terminal hubs.
+              </p>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex items-center gap-1.5 font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="material-symbols-outlined text-[16px]">person</span>
+<span>Astrid Lindholm</span>
+</div>
+<button class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-primary hover:text-on-primary text-on-surface font-body-sm text-body-sm font-medium transition-colors">
+<span>View Article</span>
+<span class="material-symbols-outlined text-[14px]">arrow_forward</span>
+</button>
+</div>
+</div>
+</article>
+</div>
+</div>
+<!-- PUBLISHER DISCOVERY SECTION (Grid View) -->
+<div class="flex flex-col gap-space-md hidden" id="publishersViewWrapper">
+<div class="flex items-center justify-between">
+<div>
+<h2 class="font-headline-md text-headline-md text-on-surface">Accredited Newsrooms &amp; Bureaus</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Autonomous editorial desks producing verified, peer-reviewed public reporting.</p>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">28 Entities Active</span>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-space-md">
+<!-- Publisher 1 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed-variant flex items-center justify-center font-bold text-sm">
+                RE
+              </div>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-code-editorial text-[10px] font-semibold">
+                WIRE DESK
+              </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Reuters Energy Bureau</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Independent global wire reporting on renewable infrastructure, energy transition economics, and regulatory grids.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<span class="font-code-editorial text-code-editorial font-bold text-on-surface">34</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant uppercase">Published Articles</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-semibold transition-colors">
+              View Profile
+            </button>
+</div>
+</div>
+<!-- Publisher 2 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed text-on-secondary-fixed-variant flex items-center justify-center font-bold text-sm">
+                BT
+              </div>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-code-editorial text-[10px] font-semibold">
+                ANALYTICS
+              </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Bloomberg Technology</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                In-depth investigative analysis of semiconductor fabrication, advanced computing supply chains, and enterprise AI hardware.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<span class="font-code-editorial text-code-editorial font-bold text-on-surface">48</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant uppercase">Published Articles</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-semibold transition-colors">
+              View Profile
+            </button>
+</div>
+</div>
+<!-- Publisher 3 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed text-on-tertiary-fixed-variant flex items-center justify-center font-bold text-sm">
+                FT
+              </div>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-code-editorial text-[10px] font-semibold">
+                FINANCE
+              </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Financial Times Transit</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                European infrastructure financing, sovereign debt instruments for cross-border transit, and urban mobility networks.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<span class="font-code-editorial text-code-editorial font-bold text-on-surface">21</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant uppercase">Published Articles</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-semibold transition-colors">
+              View Profile
+            </button>
+</div>
+</div>
+<!-- Publisher 4 -->
+<div class="bg-surface-container-lowest p-space-md rounded-2xl flex flex-col justify-between gap-space-md shadow-sm">
+<div class="flex flex-col gap-space-sm">
+<div class="flex items-center justify-between">
+<div class="w-10 h-10 rounded-xl bg-surface-container-highest text-on-surface flex items-center justify-center font-bold text-sm">
+                AP
+              </div>
+<span class="px-2 py-0.5 rounded bg-secondary-container text-on-secondary-container font-code-editorial text-[10px] font-semibold">
+                GLOBAL
+              </span>
+</div>
+<div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Associated Press Climate</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                Global multilateral environmental policy, UN COP frameworks, and bilateral sovereign emissions audits.
+              </p>
+</div>
+</div>
+<div class="flex items-center justify-between pt-space-xs">
+<div class="flex flex-col">
+<span class="font-code-editorial text-code-editorial font-bold text-on-surface">39</span>
+<span class="font-code-editorial text-[10px] text-on-surface-variant uppercase">Published Articles</span>
+</div>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-semibold transition-colors">
+              View Profile
+            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- ZERO & BOUNDARY STATE NOTIFICATIONS (Conditional Mock View) -->
+<div class="hidden bg-surface-container-lowest p-space-xl rounded-2xl text-center flex flex-col items-center justify-center gap-space-sm shadow-sm" id="noResultsState">
+<div class="w-12 h-12 rounded-full bg-surface-container-high flex items-center justify-center text-on-surface-variant mb-1">
+<span class="material-symbols-outlined text-[24px]">filter_alt_off</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">No Published Articles Match Your Criteria</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md">
+        No published articles match your active filter criteria. Try resetting category filters or broadening your search terms across our network.
+      </p>
+<button class="mt-2 inline-flex items-center gap-2 px-space-md py-2.5 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:opacity-90 transition-opacity" onclick="resetAllFilters()">
+<span class="material-symbols-outlined text-[18px]">refresh</span>
+<span>Reset All Filters</span>
+</button>
+</div>
+<!-- Editorial Verification Guarantee Card (Bento Element) -->
+<div class="bg-surface-container-low p-space-md sm:p-space-lg rounded-2xl flex flex-col md:flex-row items-center justify-between gap-space-md shadow-sm">
+<div class="flex items-center gap-space-md">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center">
+<span class="material-symbols-outlined text-[22px]">policy</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold">Provenance &amp; Attribution</span>
+<span class="font-body-sm text-body-sm text-on-surface">All stories in Explore Platform maintain cryptographic editorial audit signatures.</span>
+</div>
+</div>
+<div class="flex items-center gap-space-sm">
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Updated real-time via PressPilot Global Syndication</span>
+</div>
+</div>
+</div>
+</div>
+<script>
+  let activeTab = 'articles';
+
+  function switchDiscoveryMode(mode) {
+    activeTab = mode;
+    const articlesTabBtn = document.getElementById('tabArticlesBtn');
+    const publishersTabBtn = document.getElementById('tabPublishersBtn');
+    const articlesWrapper = document.getElementById('articlesViewWrapper');
+    const publishersWrapper = document.getElementById('publishersViewWrapper');
+    const articlesFilterSec = document.getElementById('articlesFilterSection');
+    const noResults = document.getElementById('noResultsState');
+
+    noResults.classList.add('hidden');
+
+    if (mode === 'articles') {
+      articlesTabBtn.className = "flex items-center gap-2 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-pill text-label-pill font-semibold shadow-sm transition-all";
+      publishersTabBtn.className = "flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-pill text-label-pill font-medium transition-all";
+      articlesWrapper.classList.remove('hidden');
+      publishersWrapper.classList.add('hidden');
+      articlesFilterSec.classList.remove('hidden');
+    } else {
+      publishersTabBtn.className = "flex items-center gap-2 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface font-label-pill text-label-pill font-semibold shadow-sm transition-all";
+      articlesTabBtn.className = "flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface font-label-pill text-label-pill font-medium transition-all";
+      publishersWrapper.classList.remove('hidden');
+      articlesWrapper.classList.add('hidden');
+      articlesFilterSec.classList.add('hidden');
+    }
+  }
+
+  function applyFilters() {
+    if (activeTab !== 'articles') return;
+    const cat = document.getElementById('categoryFilter').value;
+    const date = document.getElementById('dateFilter').value;
+    
+    document.getElementById('activeCategoryChip').innerHTML = '<span>Category: ' + (cat === 'all' ? 'All' : cat) + '</span>';
+    document.getElementById('activeDateChip').innerHTML = '<span>Time: ' + (date === 'all' ? 'All Time' : date) + '</span>';
+
+    const cards = document.querySelectorAll('#publishedArticlesGrid > article');
+    let visibleCount = 0;
+
+    cards.forEach(card => {
+      const cardCat = card.getAttribute('data-category');
+      if (cat === 'all' || cardCat === cat) {
+        card.style.display = 'flex';
+        visibleCount++;
+      } else {
+        card.style.display = 'none';
+      }
+    });
+
+    const noResults = document.getElementById('noResultsState');
+    const articlesWrapper = document.getElementById('articlesViewWrapper');
+    if (visibleCount === 0 && cat !== 'all') {
+      articlesWrapper.classList.add('hidden');
+      noResults.classList.remove('hidden');
+    } else {
+      articlesWrapper.classList.remove('hidden');
+      noResults.classList.add('hidden');
+    }
+  }
+
+  function resetAllFilters() {
+    document.getElementById('categoryFilter').value = 'all';
+    document.getElementById('dateFilter').value = 'all';
+    document.getElementById('sortFilter').value = 'latest';
+    const searchInput = document.getElementById('platformSearchInput');
+    if (searchInput) searchInput.value = '';
+    applyFilters();
+  }
+
+  // Interactive Live Search listener for micro-feedback
+  document.getElementById('platformSearchInput').addEventListener('input', function(e) {
+    const val = e.target.value.toLowerCase().trim();
+    const clearBtn = document.getElementById('clearSearchBtn');
+    
+    if (val.length > 0) {
+      clearBtn.classList.remove('hidden');
+    } else {
+      clearBtn.classList.add('hidden');
+    }
+
+    if (activeTab === 'articles') {
+      const cards = document.querySelectorAll('#publishedArticlesGrid > article');
+      let visible = 0;
+      cards.forEach(card => {
+        const text = card.textContent.toLowerCase();
+        if (text.includes(val)) {
+          card.style.display = 'flex';
+          visible++;
+        } else {
+          card.style.display = 'none';
+        }
+      });
+      const noResults = document.getElementById('noResultsState');
+      const articlesWrapper = document.getElementById('articlesViewWrapper');
+      if (visible === 0 && val.length > 0) {
+        articlesWrapper.classList.add('hidden');
+        noResults.classList.remove('hidden');
+      } else {
+        articlesWrapper.classList.remove('hidden');
+        noResults.classList.add('hidden');
+      }
+    }
+  });
+
+  document.getElementById('clearSearchBtn').addEventListener('click', function() {
+    const searchInput = document.getElementById('platformSearchInput');
+    searchInput.value = '';
+    this.classList.add('hidden');
+    resetAllFilters();
+  });
+</script></main></div></body></html>

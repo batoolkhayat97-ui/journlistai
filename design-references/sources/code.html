@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-fixed":"#23005c","tertiary-fixed":"#c4ebd9","on-tertiary-container":"#f5fff8","surface-bright":"#fbf9f6","inverse-surface":"#30312f","primary-container":"#8455ef","on-secondary-container":"#436a60","on-surface":"#1b1c1a","on-error-container":"#93000a","tertiary":"#3f6355","on-surface-variant":"#494454","on-error":"#ffffff","primary-fixed-dim":"#d0bcff","surface-container-lowest":"#ffffff","outline":"#7b7486","surface":"#fbf9f6","on-tertiary-fixed-variant":"#2a4d40","secondary":"#3f665c","on-tertiary":"#ffffff","error":"#ba1a1a","error-container":"#ffdad6","surface-container":"#efeeeb","secondary-container":"#bee8dc","on-primary-fixed-variant":"#5516be","secondary-fixed":"#c1ebdf","surface-variant":"#e4e2df","on-secondary":"#ffffff","surface-container-low":"#f5f3f0","primary-fixed":"#e9ddff","on-secondary-fixed-variant":"#274e45","tertiary-container":"#587c6d","inverse-primary":"#d0bcff","surface-container-highest":"#e4e2df","background":"#fbf9f6","primary":"#6b38d4","on-primary-container":"#fffbff","on-primary":"#ffffff","surface-container-high":"#eae8e5","surface-dim":"#dbdad7","surface-tint":"#6d3bd7","on-background":"#1b1c1a","tertiary-fixed-dim":"#a8cfbd","secondary-fixed-dim":"#a6cfc3","on-secondary-fixed":"#00201a","inverse-on-surface":"#f2f0ed","on-tertiary-fixed":"#002116","outline-variant":"#cbc3d7"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","gutter-mobile":"1rem","margin-mobile":"1.25rem","space-lg":"1.5rem","space-2xl":"4rem","space-3xl":"6rem","space-sm":"0.5rem","gutter":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"3rem"},"fontFamily":{"code-editorial":["JetBrains Mono"],"display-hero":["Plus Jakarta Sans"],"label-caps":["Plus Jakarta Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-pill":["Plus Jakarta Sans"]},"fontSize":{"code-editorial":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}],"label-caps":["11px",{"lineHeight":"16px","letterSpacing":"0.08em","fontWeight":"700"}],"display-hero-mobile":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-md":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-pill":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(30,30,46,0.04)]"><div class="flex flex-col"><div class="px-space-lg mb-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">auto_awesome</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none">PressPilot</span><span class="font-code-editorial text-code-editorial text-on-surface-variant mt-0.5">Editorial Core</span></div></div><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps uppercase">AI OS</span></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_12px_-2px_rgba(107,56,212,0.24)]"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#">Dashboard</a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="trending-news" href="#">Trending News</a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="my-articles" href="#">My Articles</a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="ai-article-writer" href="#"><span>AI Article Writer</span><span class="px-1.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">PRO</span></a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="trusted-and-banned-sources" href="#">Trusted &amp; Banned Sources</a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="saved-posts" href="#">Saved Posts</a><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="profile" href="#">Profile</a></nav></div><div class="px-space-md flex flex-col gap-space-sm"><nav class="flex flex-col" data-active-classes="bg-error text-on-error font-semibold"><a class="flex items-center gap-space-md px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-all font-body-md text-body-md" data-path="logout" href="#">Log Out</a></nav></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(30,30,46,0.03)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim transition-all shadow-[0_1px_3px_0_rgba(30,30,46,0.02)]" placeholder="Search Articles &amp; Publishers..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container rounded-lg p-0.5"><button class="px-2.5 py-1 rounded-md bg-surface-container-lowest font-label-caps text-label-caps text-on-surface shadow-sm font-bold" type="button">EN</button><button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps font-bold transition-colors" type="button">AR</button></div><button aria-label="Notifications" class="relative w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-6 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm pl-1"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight">Journalist</span><span class="font-code-editorial text-code-editorial text-on-surface-variant leading-none">Editorial Staff</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Subtle decorative ambient atmospheric glow -->
+<div class="relative w-full px-space-xl py-space-xl max-w-7xl mx-auto space-y-space-xl">
+<!-- HEADER & EDITORIAL ACTIONS -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="space-y-space-xs max-w-2xl">
+<div class="flex items-center gap-space-sm">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span>
+            EDITORIAL GOVERNANCE
+          </span>
+<span class="text-outline text-body-sm">•</span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Newsroom Reference Repository</span>
+</div>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">Source Management</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">
+          Organize, calibrate, and enforce domain governance across your journalistic research and automated synthesis runs.
+        </p>
+</div>
+<div class="flex items-center gap-space-sm shrink-0">
+<button class="flex items-center gap-space-xs px-space-md py-2.5 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-semibold shadow-sm hover:bg-surface-container-high transition-all" id="import-export-btn">
+<span class="material-symbols-outlined text-[18px]">ios_share</span>
+          Export Directory
+        </button>
+<button class="flex items-center gap-space-xs px-space-lg py-2.5 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold shadow-md hover:bg-primary-container transition-all" id="open-modal-btn">
+<span class="material-symbols-outlined text-[20px]">add</span>
+          Add New Source
+        </button>
+</div>
+</header>
+<!-- OVERVIEW STATS BANTO DUO -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg">
+<!-- Card 1: Trusted Sources -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-secondary-container/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-xl bg-secondary-container text-on-secondary-container flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[24px]">verified_user</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-wider">Priority Grounding</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Trusted Sources</h2>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-pill text-label-pill flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Strict Grounding Active
+          </span>
+</div>
+<div class="mt-space-lg flex items-baseline gap-space-sm">
+<span class="font-display-hero text-headline-lg text-on-surface font-bold leading-none">18</span>
+<span class="font-code-editorial text-code-editorial text-secondary font-medium">Domain Endpoints Verified</span>
+</div>
+<p class="mt-space-sm font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Verified primary feeds, regulatory bodies, and accredited wires prioritized for citation attribution and factual grounding in LLM draft pipelines.
+        </p>
+<div class="mt-space-lg pt-space-md bg-surface-container-low/50 rounded-lg p-space-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Algorithmic Confidence Floor</span>
+<span class="font-code-editorial text-code-editorial text-secondary font-bold">99.4% Attribution</span>
+</div>
+</div>
+<!-- Card 2: Banned Sources -->
+<div class="relative overflow-hidden rounded-xl bg-surface-container-lowest p-space-lg shadow-sm">
+<div class="absolute -right-8 -top-8 w-44 h-44 rounded-full bg-error-container/20 blur-2xl pointer-events-none"></div>
+<div class="flex items-start justify-between">
+<div class="flex items-center gap-space-sm">
+<div class="w-11 h-11 rounded-xl bg-error-container text-on-error-container flex items-center justify-center shadow-xs">
+<span class="material-symbols-outlined text-[24px]">gpp_bad</span>
+</div>
+<div>
+<span class="font-label-caps text-label-caps uppercase text-error font-bold tracking-wider">Perimeter Blocklist</span>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Banned Sources</h2>
+</div>
+</div>
+<span class="px-2.5 py-1 rounded-full bg-error-container text-on-error-container font-label-pill text-label-pill flex items-center gap-1">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span>
+            Enforced Blacklist
+          </span>
+</div>
+<div class="mt-space-lg flex items-baseline gap-space-sm">
+<span class="font-display-hero text-headline-lg text-on-surface font-bold leading-none">7</span>
+<span class="font-code-editorial text-code-editorial text-error font-medium">Restricted Domains</span>
+</div>
+<p class="mt-space-sm font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Unverified commentary blogs, known synthetic outlets, and content mills rigorously stripped from research crawls and summarization prompts.
+        </p>
+<div class="mt-space-lg pt-space-md bg-surface-container-low/50 rounded-lg p-space-sm flex items-center justify-between">
+<span class="font-body-sm text-body-sm text-on-surface font-medium">Blacklist Leakage Rate</span>
+<span class="font-code-editorial text-code-editorial text-error font-bold">0.00% Zero Ingestion</span>
+</div>
+</div>
+</div>
+<!-- MAIN DATA VIEW CARD -->
+<div class="bg-surface-container-lowest rounded-xl shadow-sm overflow-hidden flex flex-col"><!-- PROMINENT TABS BAR -->
+<div class="p-space-md bg-surface-container-low border-b border-surface-container-high/40 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm">
+<div class="flex items-center gap-2 p-1 bg-surface-container rounded-xl">
+<button class="flex items-center gap-2 px-space-md py-2 rounded-lg bg-surface-container-lowest text-on-surface font-headline-sm text-body-sm font-bold shadow-sm transition-all" id="tab-btn-trusted" onclick="switchTab('trusted')">
+<span class="material-symbols-outlined text-[18px] text-secondary">verified_user</span>
+<span>Trusted Sources</span>
+<span class="px-2 py-0.5 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-bold" id="tab-count-trusted">18</span>
+</button>
+<button class="flex items-center gap-2 px-space-md py-2 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container-low font-headline-sm text-body-sm font-medium transition-all" id="tab-btn-banned" onclick="switchTab('banned')">
+<span class="material-symbols-outlined text-[18px] text-error">gpp_bad</span>
+<span>Banned Sources</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-label-caps font-bold" id="tab-count-banned">7</span>
+</button>
+</div>
+<div class="flex items-center gap-space-xs font-code-editorial text-code-editorial text-on-surface-variant self-end sm:self-center">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+<span>Synthesis Governance v3.1</span>
+</div>
+</div>
+<!-- FILTER & SEARCH BAR -->
+<div class="p-space-lg flex flex-col lg:flex-row lg:items-center justify-between gap-space-md bg-surface-container-lowest border-b border-surface-container-low">
+<div class="relative flex-1 max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-10 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-fixed-dim transition-all" id="source-search-input" placeholder="Search by name, category, or domain..." type="text"/>
+</div>
+<div class="flex flex-wrap items-center gap-space-sm">
+<!-- Categories Pills -->
+<div class="flex items-center gap-1.5 overflow-x-auto py-1">
+<button class="px-3 py-1 rounded-lg bg-surface-container text-on-surface font-label-pill text-label-pill font-semibold">All Categories</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-pill text-label-pill transition-colors">Wire Services</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-pill text-label-pill transition-colors">Official &amp; Regulatory</button>
+<button class="px-3 py-1 rounded-lg bg-surface-container-low text-on-surface-variant hover:bg-surface-container font-label-pill text-label-pill transition-colors">Academic Journals</button>
+</div>
+<div class="h-5 w-px bg-surface-container-high hidden sm:block"></div>
+<!-- Sort Select -->
+<div class="flex items-center gap-2">
+<span class="font-code-editorial text-code-editorial text-on-surface-variant hidden xl:inline">Sort:</span>
+<select class="h-9 px-3 rounded-lg bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none font-medium">
+<option>Recently Added</option>
+<option>Alphabetical (A–Z)</option>
+<option>Highest Citation Count</option>
+</select>
+</div>
+</div>
+</div>
+<!-- STATUS BAR & COUNT -->
+<div class="px-space-lg py-2 bg-surface-container-low/40 flex items-center justify-between text-on-surface-variant font-code-editorial text-code-editorial">
+<span id="source-range-count">Showing 1–6 of 18 verified trusted sources</span>
+<div class="flex items-center gap-3" id="status-indicator-legend">
+<span class="flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-secondary"></span>
+      Active Grounding Allowed
+    </span>
+</div>
+</div>
+<!-- TRUSTED SOURCES TABLE CONTAINER -->
+<div class="overflow-x-auto" id="trusted-sources-container">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-3.5 px-space-lg">Source &amp; Editorial Focus</th>
+<th class="py-3.5 px-space-md">Website / Domain</th>
+<th class="py-3.5 px-space-md">Category</th>
+<th class="py-3.5 px-space-md">Date Enrolled</th>
+<th class="py-3.5 px-space-md">Synthesis Policy</th>
+<th class="py-3.5 px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low/60">
+<!-- Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-container text-on-secondary-container font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0 shadow-xs">RE</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Reuters Wire Service</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Global fast-breaking editorial dispatch feed</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-code-editorial text-code-editorial" href="https://reuters.com" rel="noopener noreferrer" target="_blank">
+            reuters.com <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-pill text-label-pill">Wire Service</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Oct 14, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Trusted Grounding
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Reuters Wire Service', 'https://reuters.com', 'Wire Service', 'Authorized primary source for breaking news dispatches.', 'trusted')" title="Edit Source Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Reuters Wire Service', 'reuters.com', 'Trusted')" title="Remove Source">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed text-on-primary-fixed font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0 shadow-xs">AP</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Associated Press (AP)</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">US &amp; International syndicated investigative reports</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-code-editorial text-code-editorial" href="https://apnews.com" rel="noopener noreferrer" target="_blank">
+            apnews.com <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-pill text-label-pill">Global Syndicate</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Oct 08, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Trusted Grounding
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Associated Press (AP)', 'https://apnews.com', 'Wire Service', 'Approved for investigative citation and international reporting.', 'trusted')" title="Edit Source Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Associated Press (AP)', 'apnews.com', 'Trusted')" title="Remove Source">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-tertiary-container text-on-tertiary-container font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0 shadow-xs">BC</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>BBC News Investigation</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Independent broadcast and European regional coverage</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-code-editorial text-code-editorial" href="https://bbc.co.uk/news" rel="noopener noreferrer" target="_blank">
+            bbc.co.uk/news <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-pill text-label-pill">Public Broadcaster</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Sep 29, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Trusted Grounding
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('BBC News Investigation', 'https://bbc.co.uk/news', 'Wire Service', 'Strict fact verification for European coverage.', 'trusted')" title="Edit Source Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('BBC News Investigation', 'bbc.co.uk/news', 'Trusted')" title="Remove Source">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-surface-container-high text-on-surface font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0 shadow-xs">EC</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>European Commission Directorate</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Legislative directives, official gazettes, and antitrust rulings</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-code-editorial text-code-editorial" href="https://ec.europa.eu" rel="noopener noreferrer" target="_blank">
+            ec.europa.eu <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-pill text-label-pill">Regulatory Body</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Sep 15, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Trusted Grounding
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('European Commission Directorate', 'https://ec.europa.eu', 'Official &amp; Regulatory', 'Direct policy announcements and official documentation.', 'trusted')" title="Edit Source Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('European Commission Directorate', 'ec.europa.eu', 'Trusted')" title="Remove Source">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 5 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed-dim text-on-secondary-fixed font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0 shadow-xs">IE</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>International Energy Agency (IEA)</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Quarterly oil markets and decarbonization statistics</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-code-editorial text-code-editorial" href="https://iea.org" rel="noopener noreferrer" target="_blank">
+            iea.org <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-pill text-label-pill">Statistical Datasets</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Aug 22, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Trusted Grounding
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('International Energy Agency (IEA)', 'https://iea.org', 'Official &amp; Regulatory', 'Macro energy stats and benchmark indexes.', 'trusted')" title="Edit Source Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('International Energy Agency (IEA)', 'iea.org', 'Trusted')" title="Remove Source">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Row 6 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed-dim text-on-primary-fixed font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0 shadow-xs">NE</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface group-hover:text-primary transition-colors flex items-center gap-1.5">
+<span>Nature Energy &amp; Climate</span>
+<span class="material-symbols-outlined text-secondary text-[16px]">verified</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Peer-reviewed academic environmental monographs</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<a class="inline-flex items-center gap-1 text-primary hover:underline font-code-editorial text-code-editorial" href="https://nature.com" rel="noopener noreferrer" target="_blank">
+            nature.com <span class="material-symbols-outlined text-[14px]">open_in_new</span>
+</a>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-surface-container text-on-surface font-label-pill text-label-pill">Academic Journal</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Jul 30, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container/40 text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary"></span> Trusted Grounding
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Nature Energy &amp; Climate', 'https://nature.com', 'Academic &amp; Scientific', 'Primary peer-reviewed academic literature.', 'trusted')" title="Edit Source Details">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Nature Energy &amp; Climate', 'nature.com', 'Trusted')" title="Remove Source">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- BANNED SOURCES TABLE CONTAINER -->
+<div class="hidden overflow-x-auto" id="banned-sources-container">
+<table class="w-full text-left font-body-sm text-body-sm">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-3.5 px-space-lg">Restricted Domain &amp; Reason</th>
+<th class="py-3.5 px-space-md">Target Domain</th>
+<th class="py-3.5 px-space-md">Flag Category</th>
+<th class="py-3.5 px-space-md">Enforced Since</th>
+<th class="py-3.5 px-space-md">LLM Guardrail</th>
+<th class="py-3.5 px-space-lg text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="divide-y divide-surface-container-low/60">
+<!-- Banned Row 1 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-error-container text-on-error-container font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0">DL</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1.5">
+<span>Daily Offshore Rumor Mill</span>
+<span class="material-symbols-outlined text-error text-[16px]">cancel</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Unsubstantiated whistleblower leak forum and trading forum</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-code-editorial text-code-editorial text-error font-medium">dailyoffshore-leak.net</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-pill text-label-pill">Unverified Blog</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Oct 10, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Restricted Domain
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Daily Offshore Rumor Mill', 'https://dailyoffshore-leak.net', 'Other', 'Explicitly banned for recurring unverified leak posts.', 'banned')" title="Edit Restriction">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Daily Offshore Rumor Mill', 'dailyoffshore-leak.net', 'Banned')" title="Remove Restriction">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Banned Row 2 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-error-container text-on-error-container font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0">NE</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1.5">
+<span>Nordic Energy Speculation Tabloid</span>
+<span class="material-symbols-outlined text-error text-[16px]">cancel</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Speculative trading gossip with automated clickbait rewrites</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-code-editorial text-code-editorial text-error font-medium">nordic-energy-tabloid.eu</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-pill text-label-pill">Blacklisted Tabloid</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Aug 14, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Restricted Domain
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Nordic Energy Speculation Tabloid', 'https://nordic-energy-tabloid.eu', 'Other', 'Aggressive content syndication and clickbait speculation.', 'banned')" title="Edit Restriction">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Nordic Energy Speculation Tabloid', 'nordic-energy-tabloid.eu', 'Banned')" title="Remove Restriction">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Banned Row 3 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-error-container text-on-error-container font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0">AL</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1.5">
+<span>Unverified Anonymous Leaks</span>
+<span class="material-symbols-outlined text-error text-[16px]">cancel</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Crowdsourced document dumps without journalistic provenance</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-code-editorial text-code-editorial text-error font-medium">anongovleaks.org</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-pill text-label-pill">Unverified Leaks</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Jul 19, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Restricted Domain
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Unverified Anonymous Leaks', 'https://anongovleaks.org', 'Other', 'Unverified crowdsourced documents.', 'banned')" title="Edit Restriction">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Unverified Anonymous Leaks', 'anongovleaks.org', 'Banned')" title="Remove Restriction">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- Banned Row 4 -->
+<tr class="hover:bg-surface-container-low/50 transition-colors group">
+<td class="py-space-md px-space-lg">
+<div class="flex items-center gap-space-sm">
+<div class="w-10 h-10 rounded-xl bg-error-container text-on-error-container font-headline-sm text-body-md font-bold flex items-center justify-center shrink-0">AS</div>
+<div>
+<div class="font-body-md text-body-md font-semibold text-on-surface flex items-center gap-1.5">
+<span>Global AI Spin Gazette</span>
+<span class="material-symbols-outlined text-error text-[16px]">cancel</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Fully synthetic LLM content farm with hallucinatory quotes</span>
+</div>
+</div>
+</td>
+<td class="py-space-md px-space-md">
+<span class="font-code-editorial text-code-editorial text-error font-medium">aispinnews.cc</span>
+</td>
+<td class="py-space-md px-space-md">
+<span class="px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-pill text-label-pill">Synthetic Content Mill</span>
+</td>
+<td class="py-space-md px-space-md font-code-editorial text-code-editorial text-on-surface-variant">Jun 02, 2025</td>
+<td class="py-space-md px-space-md">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-error-container/40 text-on-error-container font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-error"></span> Restricted Domain
+          </span>
+</td>
+<td class="py-space-md px-space-lg text-right">
+<div class="flex items-center justify-end gap-1">
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="openEditModal('Global AI Spin Gazette', 'https://aispinnews.cc', 'Other', 'Synthetic spam farm producing fabricated citations.', 'banned')" title="Edit Restriction">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="p-1.5 rounded-lg text-on-surface-variant hover:text-error hover:bg-error-container/20 transition-colors" onclick="confirmDelete('Global AI Spin Gazette', 'aispinnews.cc', 'Banned')" title="Remove Restriction">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- PAGINATION FOOTER -->
+<div class="p-space-md bg-surface-container-low/40 flex items-center justify-between border-t border-surface-container-high/40">
+<span class="font-code-editorial text-code-editorial text-on-surface-variant" id="pagination-label">Page 1 of 3</span>
+<div class="flex items-center gap-2">
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm shadow-xs disabled:opacity-40" disabled="">Previous</button>
+<button class="px-3 py-1.5 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface font-body-sm text-body-sm shadow-xs">Next</button>
+</div>
+</div></div>
+<!-- ZERO-STATE COLLAPSIBLE PREVIEW CONTAINER (Design Guidance Spec) -->
+<details class="group bg-surface-container-low rounded-xl p-space-md overflow-hidden transition-all duration-300">
+<summary class="flex items-center justify-between cursor-pointer select-none">
+<div class="flex items-center gap-space-sm">
+<span class="material-symbols-outlined text-on-surface-variant text-[20px]">layers</span>
+<span class="font-headline-sm text-body-md font-semibold text-on-surface">Empty State Specification Preview</span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant px-2 py-0.5 rounded bg-surface-container-high">Zero State Fallback View</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="mt-space-lg p-space-xl rounded-xl bg-surface-container-lowest flex flex-col items-center justify-center text-center max-w-xl mx-auto shadow-sm">
+<div class="w-16 h-16 rounded-2xl bg-surface-container flex items-center justify-center text-on-surface-variant mb-space-md">
+<span class="material-symbols-outlined text-[36px]">bookmark_border</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface">No sources added yet.</h3>
+<p class="mt-space-xs font-body-sm text-body-sm text-on-surface-variant max-w-md">
+          Add news wires, official regulatory portals, or peer-reviewed journals to anchor AI article generation in verified facts.
+        </p>
+<button class="mt-space-lg flex items-center gap-space-xs px-space-lg py-2.5 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold shadow-md hover:bg-primary-container transition-all">
+<span class="material-symbols-outlined text-[20px]">add</span>
+          Add Your First Source
+        </button>
+</div>
+</details>
+</div>
+<!-- "ADD NEW SOURCE" SLIDE-OVER DRAWER / MODAL -->
+<div class="fixed inset-0 z-50 overflow-hidden justify-end bg-on-surface/40 backdrop-blur-sm transition-opacity duration-300 hidden" id="source-modal"><!-- Click backdrop to close -->
+<div class="flex-1 cursor-pointer" id="modal-backdrop" onclick="toggleModal(false)"></div>
+<!-- Drawer Canvas -->
+<div class="relative w-full max-w-lg bg-surface-container-lowest h-full shadow-2xl flex flex-col justify-between overflow-y-auto transform transition-transform duration-300">
+<div class="p-space-xl space-y-space-lg">
+<!-- Drawer Header -->
+<div class="flex items-start justify-between">
+<div class="space-y-1">
+<span class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider">Provenance Architecture</span>
+<h2 class="font-headline-md text-headline-md text-on-surface" id="drawer-title">Add New Source</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant" id="drawer-description">
+          Add a trusted primary publisher or block an unreliable domain from AI assistance.
+        </p>
+</div>
+<button class="p-2 rounded-xl text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors" onclick="toggleModal(false)" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- FORM CONTENT -->
+<form class="space-y-space-md" id="new-source-form" onsubmit="handleSourceFormSubmit(event)">
+<!-- Source Classification Switcher (Radio Bento) -->
+<div class="space-y-space-xs">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface">Source Policy Type</label>
+<div class="grid grid-cols-2 gap-space-sm">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" id="modal-type-trusted" name="source-type" type="radio" value="trusted"/>
+<div class="p-space-md rounded-xl bg-surface-container-low peer-checked:bg-secondary-container/40 peer-checked:ring-2 peer-checked:ring-secondary transition-all space-y-1">
+<div class="flex items-center gap-1.5 text-secondary font-semibold font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">verified_user</span>
+                Trusted Source
+              </div>
+<p class="font-code-editorial text-[11px] leading-tight text-on-surface-variant">
+                Allowed for research and citation grounding
+              </p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" id="modal-type-banned" name="source-type" type="radio" value="banned"/>
+<div class="p-space-md rounded-xl bg-surface-container-low peer-checked:bg-error-container/40 peer-checked:ring-2 peer-checked:ring-error transition-all space-y-1">
+<div class="flex items-center gap-1.5 text-error font-semibold font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-[18px]">gpp_bad</span>
+                Banned Source
+              </div>
+<p class="font-code-editorial text-[11px] leading-tight text-on-surface-variant">
+                Strictly excluded from AI assistance and drafting
+              </p>
+</div>
+</label>
+</div>
+</div>
+<!-- Source Name -->
+<div class="space-y-1">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="source-name">Source or Outlet Name</label>
+<input class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-fixed-dim transition-all" id="source-name" placeholder="e.g., Financial Times Bureau" required="" type="text"/>
+</div>
+<!-- Website URL / Domain -->
+<div class="space-y-1">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="source-domain">Website URL / Canonical Domain</label>
+<div class="relative flex items-center">
+<span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[18px]">link</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-code-editorial text-code-editorial focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-fixed-dim transition-all" id="source-domain" placeholder="https://ft.com" required="" type="text"/>
+</div>
+</div>
+<!-- Category Selector -->
+<div class="space-y-1">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="source-category">Editorial Category</label>
+<select class="w-full h-11 px-space-md rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-fixed-dim transition-all" id="source-category">
+<option value="Wire Service">Wire Service</option>
+<option value="Official &amp; Regulatory">Official &amp; Regulatory</option>
+<option value="Academic &amp; Scientific">Academic &amp; Scientific</option>
+<option value="Industry Intelligence">Industry Intelligence</option>
+<option value="Financial &amp; Markets">Financial &amp; Markets</option>
+<option value="Other">Other Media Outlet</option>
+</select>
+</div>
+<!-- Internal Editorial Notes / Instructions -->
+<div class="space-y-1">
+<div class="flex items-center justify-between">
+<label class="font-body-sm text-body-sm font-semibold text-on-surface" for="source-notes">Internal Editorial Notes</label>
+<span class="font-code-editorial text-[11px] text-on-surface-variant">Editorial prompt modifier</span>
+</div>
+<textarea class="w-full p-space-md rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:ring-2 focus:ring-primary-fixed-dim transition-all resize-none" id="source-notes" placeholder="e.g., Authorized primary source for European energy tariff data and macroeconomic reporting." rows="4"></textarea>
+</div>
+</form>
+</div>
+<!-- Modal Action Buttons Bar -->
+<div class="p-space-lg bg-surface-container-low border-t border-surface-container flex items-center justify-end gap-space-sm">
+<button class="px-space-lg py-2.5 rounded-xl bg-surface-container-lowest text-on-surface font-body-sm text-body-sm font-semibold hover:bg-surface-container transition-all" onclick="toggleModal(false)" type="button">
+      Cancel
+    </button>
+<button class="px-space-xl py-2.5 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold shadow-md hover:bg-primary-container transition-all flex items-center gap-1.5" form="new-source-form" id="submit-modal-btn" type="submit">
+<span class="material-symbols-outlined text-[18px]">done</span>
+<span id="submit-modal-text">Add Source</span>
+</button>
+</div>
+</div></div><!-- REMOVE SOURCE CONFIRMATION MODAL -->
+<div class="fixed inset-0 z-50 hidden items-center justify-center bg-on-surface/40 backdrop-blur-sm transition-opacity duration-200 p-space-md" id="delete-confirm-modal">
+<div class="relative w-full max-w-md bg-surface-container-lowest rounded-2xl shadow-2xl p-space-xl space-y-space-lg transform transition-all border border-surface-container">
+<div class="flex items-start gap-space-md">
+<div class="w-11 h-11 rounded-xl bg-error-container text-on-error-container flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[24px]">delete_forever</span>
+</div>
+<div class="space-y-1">
+<h3 class="font-headline-sm text-headline-sm text-on-surface font-bold">Remove Source</h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed" id="delete-modal-msg">
+          Are you sure you want to remove this source from your source list? This will remove all custom grounding rules associated with this outlet.
+        </p>
+</div>
+</div>
+<div class="flex items-center justify-end gap-space-sm pt-space-xs">
+<button class="px-space-lg py-2.5 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm font-semibold hover:bg-surface-container transition-all" onclick="closeDeleteModal()" type="button">
+        Cancel
+      </button>
+<button class="px-space-lg py-2.5 rounded-xl bg-error text-on-error font-body-sm text-body-sm font-semibold hover:bg-error-container hover:text-on-error-container shadow-sm transition-all flex items-center gap-1.5" onclick="executeDelete()" type="button">
+<span class="material-symbols-outlined text-[18px]">delete</span>
+        Remove Source
+      </button>
+</div>
+</div>
+</div>
+<!-- Inline Script for Tab and Modal Micro-Interactions -->
+<script>
+    function switchTab(type) {
+      const trustedContainer = document.getElementById('trusted-sources-container');
+      const bannedContainer = document.getElementById('banned-sources-container');
+      const tabTrusted = document.getElementById('tab-trusted');
+      const tabBanned = document.getElementById('tab-banned');
+      const tabTrustedIndicator = document.getElementById('tab-trusted-indicator');
+      const tabBannedIndicator = document.getElementById('tab-banned-indicator');
+      const rangeCount = document.getElementById('source-range-count');
+
+      if (type === 'trusted') {
+        trustedContainer.classList.remove('hidden');
+        bannedContainer.classList.add('hidden');
+        
+        tabTrusted.classList.add('font-bold', 'text-on-surface');
+        tabTrusted.classList.remove('font-medium', 'text-on-surface-variant');
+        tabTrustedIndicator.classList.remove('hidden');
+
+        tabBanned.classList.remove('font-bold', 'text-on-surface');
+        tabBanned.classList.add('font-medium', 'text-on-surface-variant');
+        tabBannedIndicator.classList.add('hidden');
+
+        rangeCount.textContent = 'Showing 1–6 of 18 verified sources';
+      } else {
+        trustedContainer.classList.add('hidden');
+        bannedContainer.classList.remove('hidden');
+
+        tabBanned.classList.add('font-bold', 'text-on-surface');
+        tabBanned.classList.remove('font-medium', 'text-on-surface-variant');
+        tabBannedIndicator.classList.remove('hidden');
+
+        tabTrusted.classList.remove('font-bold', 'text-on-surface');
+        tabTrusted.classList.add('font-medium', 'text-on-surface-variant');
+        tabTrustedIndicator.classList.add('hidden');
+
+        rangeCount.textContent = 'Showing 1–2 of 7 restricted domains';
+      }
+    }
+
+    function toggleModal(show) {
+      const modal = document.getElementById('source-modal');
+      if (show) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    // Connect open modal CTA
+    document.getElementById('open-modal-btn').addEventListener('click', () => {
+      toggleModal(true);
+    });
+
+    function updateModalType(val) {
+      // Visual response handler if desired
+    }
+  </script>
+</div></main></div></body></html>

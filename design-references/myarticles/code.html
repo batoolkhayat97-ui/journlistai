@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base{html,body{margin:0;padding:0;}body{overscroll-behavior:none;}main>:first-child{margin-top:0!important;}main>:last-child{margin-bottom:0!important;}}::-webkit-scrollbar{display:none;}</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config={darkMode:"class",theme:{extend:{"colors":{"on-primary-fixed":"#23005c","tertiary-fixed":"#c4ebd9","on-tertiary-container":"#f5fff8","surface-bright":"#fbf9f6","inverse-surface":"#30312f","primary-container":"#8455ef","on-secondary-container":"#436a60","on-surface":"#1b1c1a","on-error-container":"#93000a","tertiary":"#3f6355","on-surface-variant":"#494454","on-error":"#ffffff","primary-fixed-dim":"#d0bcff","surface-container-lowest":"#ffffff","outline":"#7b7486","surface":"#fbf9f6","on-tertiary-fixed-variant":"#2a4d40","secondary":"#3f665c","on-tertiary":"#ffffff","error":"#ba1a1a","error-container":"#ffdad6","surface-container":"#efeeeb","secondary-container":"#bee8dc","on-primary-fixed-variant":"#5516be","secondary-fixed":"#c1ebdf","surface-variant":"#e4e2df","on-secondary":"#ffffff","surface-container-low":"#f5f3f0","primary-fixed":"#e9ddff","on-secondary-fixed-variant":"#274e45","tertiary-container":"#587c6d","inverse-primary":"#d0bcff","surface-container-highest":"#e4e2df","background":"#fbf9f6","primary":"#6b38d4","on-primary-container":"#fffbff","on-primary":"#ffffff","surface-container-high":"#eae8e5","surface-dim":"#dbdad7","surface-tint":"#6d3bd7","on-background":"#1b1c1a","tertiary-fixed-dim":"#a8cfbd","secondary-fixed-dim":"#a6cfc3","on-secondary-fixed":"#00201a","inverse-on-surface":"#f2f0ed","on-tertiary-fixed":"#002116","outline-variant":"#cbc3d7"},"borderRadius":{"DEFAULT":"0.25rem","lg":"0.5rem","xl":"0.75rem","full":"9999px"},"spacing":{"space-xl":"2.5rem","gutter-mobile":"1rem","margin-mobile":"1.25rem","space-lg":"1.5rem","space-2xl":"4rem","space-3xl":"6rem","space-sm":"0.5rem","gutter":"1.5rem","space-md":"1rem","space-xs":"0.25rem","margin":"3rem"},"fontFamily":{"code-editorial":["JetBrains Mono"],"display-hero":["Plus Jakarta Sans"],"label-caps":["Plus Jakarta Sans"],"display-hero-mobile":["Plus Jakarta Sans"],"body-lg":["Plus Jakarta Sans"],"headline-lg":["Plus Jakarta Sans"],"headline-md":["Plus Jakarta Sans"],"body-sm":["Plus Jakarta Sans"],"body-md":["Plus Jakarta Sans"],"headline-lg-mobile":["Plus Jakarta Sans"],"headline-sm":["Plus Jakarta Sans"],"label-pill":["Plus Jakarta Sans"]},"fontSize":{"code-editorial":["12px",{"lineHeight":"18px","letterSpacing":"0em","fontWeight":"400"}],"display-hero":["64px",{"lineHeight":"72px","letterSpacing":"-0.03em","fontWeight":"700"}],"label-caps":["11px",{"lineHeight":"16px","letterSpacing":"0.08em","fontWeight":"700"}],"display-hero-mobile":["40px",{"lineHeight":"48px","letterSpacing":"-0.02em","fontWeight":"700"}],"body-lg":["18px",{"lineHeight":"28px","letterSpacing":"-0.005em","fontWeight":"400"}],"headline-lg":["44px",{"lineHeight":"52px","letterSpacing":"-0.025em","fontWeight":"700"}],"headline-md":["28px",{"lineHeight":"36px","letterSpacing":"-0.015em","fontWeight":"600"}],"body-sm":["13px",{"lineHeight":"20px","letterSpacing":"0.005em","fontWeight":"400"}],"body-md":["15px",{"lineHeight":"24px","letterSpacing":"0em","fontWeight":"400"}],"headline-lg-mobile":["32px",{"lineHeight":"40px","letterSpacing":"-0.02em","fontWeight":"600"}],"headline-sm":["20px",{"lineHeight":"28px","letterSpacing":"-0.01em","fontWeight":"600"}],"label-pill":["12px",{"lineHeight":"16px","letterSpacing":"0.01em","fontWeight":"500"}]}}}}</script></head><body class="bg-background font-body-md text-on-surface antialiased"><aside class="fixed left-0 top-0 h-screen w-72 bg-surface-container-low z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(30,30,46,0.04)]"><div class="flex flex-col"><div class="px-space-lg mb-space-xl flex items-center justify-between"><div class="flex items-center gap-space-sm"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-sm"><span class="material-symbols-outlined text-[20px]">auto_awesome</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface leading-none">PressPilot</span><span class="font-code-editorial text-code-editorial text-on-surface-variant mt-0.5">Editorial Core</span></div></div><span class="px-2 py-0.5 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps uppercase">AI OS</span></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary text-on-primary font-semibold shadow-[0_4px_12px_-2px_rgba(107,56,212,0.24)]"><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="dashboard" href="#"><span>Dashboard</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="trending-news" href="#"><span>Trending News</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg bg-primary text-on-primary font-semibold shadow-[0_4px_12px_-2px_rgba(107,56,212,0.24)] transition-all font-body-md text-body-md" data-path="my-articles" href="#"><span>My Articles</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="ai-article-writer" href="#"><span>AI Article Writer</span><span class="px-1.5 py-0.5 rounded-md bg-secondary-container text-on-secondary-container font-label-caps text-label-caps">PRO</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="trusted-and-banned-sources" href="#"><span>Trusted &amp; Banned Sources</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="saved-posts" href="#"><span>Saved Posts</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all font-body-md text-body-md" data-path="profile" href="#"><span>Profile</span></a></nav></div><div class="px-space-md flex flex-col gap-space-sm"><nav class="flex flex-col" data-active-classes="bg-error text-on-error font-semibold"><a class="flex items-center justify-between px-space-md py-2.5 rounded-lg text-on-surface-variant hover:bg-error-container hover:text-on-error-container transition-all font-body-md text-body-md" data-path="logout" href="#"><span>Log Out</span></a></nav></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/80 backdrop-blur-xl z-40 shadow-[0_1px_8px_rgba(30,30,46,0.03)]"><div class="h-16 w-full px-space-lg flex items-center justify-between gap-space-lg"><div class="flex-1 max-w-lg"><div class="relative flex items-center w-full"><span class="material-symbols-outlined absolute left-3.5 text-on-surface-variant text-[20px]">search</span><input class="w-full h-10 pl-10 pr-4 rounded-lg bg-surface-container-lowest text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:ring-2 focus:ring-primary-fixed-dim transition-all shadow-[0_1px_3px_0_rgba(30,30,46,0.02)]" placeholder="Search Articles &amp; Publishers..." type="text"/></div></div><div class="flex items-center gap-space-md"><div class="flex items-center bg-surface-container rounded-lg p-0.5"><button class="px-2.5 py-1 rounded-md bg-surface-container-lowest font-label-caps text-label-caps text-on-surface shadow-sm font-bold" type="button">EN</button><button class="px-2.5 py-1 rounded-md text-on-surface-variant hover:text-on-surface font-label-caps text-label-caps font-bold transition-colors" type="button">AR</button></div><button aria-label="Notifications" class="relative w-9 h-9 rounded-lg bg-surface-container-lowest flex items-center justify-center text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" type="button"><span class="material-symbols-outlined text-[20px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary"></span></button><div class="h-6 w-[1px] bg-surface-container-highest"></div><div class="flex items-center gap-space-sm pl-1"><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div><div class="flex flex-col text-left"><span class="font-body-sm text-body-sm font-semibold text-on-surface leading-tight">Journalist</span><span class="font-code-editorial text-code-editorial text-on-surface-variant leading-none">Editorial Staff</span></div></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<div class="max-w-[1280px] w-full mx-auto px-space-lg py-space-xl flex flex-col gap-space-xl">
+<!-- PAGE HEADER -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-space-md">
+<div class="flex flex-col gap-1.5">
+<nav class="flex items-center gap-2">
+<span class="font-code-editorial text-code-editorial uppercase tracking-wider text-on-surface-variant">Editorial Desk</span>
+<span class="text-on-surface-variant font-code-editorial text-code-editorial opacity-40">/</span>
+<span class="font-code-editorial text-code-editorial text-primary font-medium">Articles Workspace</span>
+</nav>
+<h1 class="font-headline-lg text-headline-lg text-on-surface tracking-tight">My Articles</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Manage your drafts and published articles in one centralized workspace.</p>
+</div>
+<div class="flex items-center gap-space-sm">
+<a class="inline-flex items-center justify-center gap-2 px-space-lg py-2.5 rounded-xl bg-primary text-on-primary font-headline-sm text-label-pill font-semibold shadow-[0_4px_16px_rgba(107,56,212,0.22)] hover:bg-primary-container transition-all hover:-translate-y-0.5 active:translate-y-0" href="#">
+<span class="material-symbols-outlined text-[18px]">add_circle</span>
+<span>Create New Article</span>
+</a>
+</div>
+</header>
+<!-- ARTICLE OVERVIEW (Compact Metric Cards) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- Total Articles -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(30,30,46,0.03)] flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Total Repository</span>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-on-surface leading-none">14</span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">stories tracked</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[24px]">layers</span>
+</div>
+</div>
+<!-- Drafts -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(30,30,46,0.03)] flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Drafts</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-primary-fixed text-on-primary-fixed-variant leading-none uppercase tracking-wide">In Progress</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-primary leading-none">5</span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">under composition</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined text-[24px]">edit_note</span>
+</div>
+</div>
+<!-- Published -->
+<div class="p-space-lg rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(30,30,46,0.03)] flex items-center justify-between">
+<div class="flex flex-col gap-1">
+<div class="flex items-center gap-2">
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant tracking-wider">Published</span>
+<span class="inline-flex items-center px-1.5 py-0.5 rounded text-[10px] font-semibold bg-secondary-container text-on-secondary-container leading-none uppercase tracking-wide">Live &amp; Distributed</span>
+</div>
+<div class="flex items-baseline gap-2">
+<span class="font-headline-lg text-headline-lg text-secondary leading-none">9</span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">active dispatches</span>
+</div>
+</div>
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container">
+<span class="material-symbols-outlined text-[24px]">check_circle</span>
+</div>
+</div>
+</section>
+<!-- WORKSPACE CONTROLS & FILTER SYSTEM -->
+<div class="flex flex-col gap-space-md">
+<!-- STATUS TABS -->
+<div class="flex items-center justify-between border-none">
+<div class="flex items-center p-1 rounded-xl bg-surface-container-high gap-1" id="tabContainer" role="tablist">
+<button class="tab-button px-4 py-2 rounded-lg font-headline-sm text-body-sm font-semibold transition-all bg-surface-container-lowest text-on-surface shadow-sm flex items-center gap-2" data-tab="all" type="button">
+<span>All Articles</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-code-editorial text-[11px] leading-tight font-medium">14</span>
+</button>
+<button class="tab-button px-4 py-2 rounded-lg font-headline-sm text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface flex items-center gap-2" data-tab="draft" type="button">
+<span>Drafts</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-code-editorial text-[11px] leading-tight font-medium">5</span>
+</button>
+<button class="tab-button px-4 py-2 rounded-lg font-headline-sm text-body-sm font-medium transition-all text-on-surface-variant hover:text-on-surface flex items-center gap-2" data-tab="published" type="button">
+<span>Published</span>
+<span class="px-1.5 py-0.2 rounded-full bg-surface-container text-on-surface-variant font-code-editorial text-[11px] leading-tight font-medium">9</span>
+</button>
+</div>
+<div class="hidden lg:flex items-center gap-2 text-on-surface-variant font-code-editorial text-code-editorial">
+<span class="w-2 h-2 rounded-full bg-tertiary"></span>
+<span>Feed Synchronized • Auto-saved</span>
+</div>
+</div>
+<!-- SEARCH & FILTERS TOOLBAR -->
+<div class="p-space-md rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(30,30,46,0.03)] flex flex-col lg:flex-row items-center justify-between gap-space-md">
+<!-- Search bar -->
+<div class="relative w-full lg:max-w-md">
+<span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[20px]">search</span>
+<input class="w-full h-11 pl-10 pr-4 rounded-xl bg-surface-container-low text-on-surface placeholder:text-on-surface-variant font-body-sm text-body-sm focus:outline-none focus:bg-surface-container-lowest focus:shadow-[0_0_0_2px_rgba(107,56,212,0.25)] transition-all" id="searchInput" placeholder="Search articles by title, topic, or keyword..." type="text"/>
+</div>
+<!-- Filter Dropdowns -->
+<div class="flex flex-wrap items-center gap-space-sm w-full lg:w-auto">
+<!-- Status Dropdown -->
+<div class="relative flex-1 sm:flex-initial">
+<select class="w-full appearance-none h-11 pl-3.5 pr-9 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm font-medium focus:outline-none focus:shadow-[0_0_0_2px_rgba(107,56,212,0.25)] transition-all cursor-pointer" id="statusFilter">
+<option value="all">Status: All</option>
+<option value="draft">Drafts</option>
+<option value="published">Published</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+<!-- Category Dropdown -->
+<div class="relative flex-1 sm:flex-initial">
+<select class="w-full appearance-none h-11 pl-3.5 pr-9 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm font-medium focus:outline-none focus:shadow-[0_0_0_2px_rgba(107,56,212,0.25)] transition-all cursor-pointer" id="categoryFilter">
+<option value="all">Category: All</option>
+<option value="Energy &amp; Climate">Energy &amp; Climate</option>
+<option value="Technology &amp; AI">Technology &amp; AI</option>
+<option value="Global Policy">Global Policy</option>
+<option value="Finance &amp; Markets">Finance &amp; Markets</option>
+<option value="Infrastructure">Infrastructure</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">expand_more</span>
+</div>
+<!-- Sort Dropdown -->
+<div class="relative flex-1 sm:flex-initial">
+<select class="w-full appearance-none h-11 pl-3.5 pr-9 rounded-xl bg-surface-container-low text-on-surface font-body-sm text-body-sm font-medium focus:outline-none focus:shadow-[0_0_0_2px_rgba(107,56,212,0.25)] transition-all cursor-pointer" id="sortFilter">
+<option value="updated">Sort: Last Updated</option>
+<option value="newest">Created: Newest</option>
+<option value="oldest">Created: Oldest</option>
+</select>
+<span class="material-symbols-outlined absolute right-2.5 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px] pointer-events-none">sort</span>
+</div>
+<!-- Clear Filters -->
+<button class="h-11 px-3 text-on-surface-variant hover:text-primary font-body-sm text-body-sm font-medium transition-colors flex items-center gap-1" id="clearFiltersBtn" type="button">
+<span class="material-symbols-outlined text-[16px]">close</span>
+<span>Clear filters</span>
+</button>
+</div>
+</div>
+</div>
+<!-- MAIN ARTICLE DATA TABLE / LIST -->
+<div class="rounded-2xl bg-surface-container-lowest shadow-[0_4px_20px_rgba(30,30,46,0.04)] overflow-hidden">
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="bg-surface-container-low text-on-surface-variant font-label-caps text-label-caps uppercase tracking-wider">
+<th class="py-3.5 px-6 font-semibold min-w-[340px]" scope="col">Article Title &amp; Summary</th>
+<th class="py-3.5 px-4 font-semibold min-w-[140px]" scope="col">Category</th>
+<th class="py-3.5 px-4 font-semibold min-w-[120px]" scope="col">Created Date</th>
+<th class="py-3.5 px-4 font-semibold min-w-[130px]" scope="col">Last Updated</th>
+<th class="py-3.5 px-4 font-semibold min-w-[120px]" scope="col">Status</th>
+<th class="py-3.5 px-6 font-semibold text-right min-w-[180px]" scope="col">Actions</th>
+</tr>
+</thead>
+<tbody id="articlesTableBody">
+<!-- ROW 1 (Draft) -->
+<tr class="article-row hover:bg-surface-container-low/50 transition-colors" data-category="Energy &amp; Climate" data-created="2025-10-14" data-status="draft" data-title="Offshore Wind Grid Interconnects: European Sovereignty Analysis">
+<td class="py-4 px-6 align-top">
+<div class="flex flex-col gap-1 max-w-xl">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-snug line-clamp-1" href="#">Offshore Wind Grid Interconnects: European Sovereignty Analysis</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">Examining cross-border HVDC interconnector regulations and supply chain bottlenecks across Dogger Bank...</p>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-pill text-label-pill bg-surface-container text-on-surface-variant font-medium">Energy &amp; Climate</span>
+</td>
+<td class="py-4 px-4 align-top font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">
+                Oct 14, 2025
+              </td>
+<td class="py-4 px-4 align-top font-code-editorial text-code-editorial text-on-surface whitespace-nowrap">
+                Today, 14m ago
+              </td>
+<td class="py-4 px-4 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Draft v2.4
+                </span>
+</td>
+<td class="py-4 px-6 align-top text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Edit Article">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="Export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="ml-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-headline-sm text-label-pill font-semibold shadow-sm transition-all flex items-center gap-1" title="Publish Article">
+<span class="material-symbols-outlined text-[15px]">send</span>
+<span>Publish</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 2 (Published) -->
+<tr class="article-row hover:bg-surface-container-low/50 transition-colors" data-category="Technology &amp; AI" data-created="2025-10-10" data-status="published" data-title="Global Sub-2nm Semiconductor Fabrication and Lithography Supply">
+<td class="py-4 px-6 align-top">
+<div class="flex flex-col gap-1 max-w-xl">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-snug line-clamp-1" href="#">Global Sub-2nm Semiconductor Fabrication and Lithography Supply</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">Dresden and Arizona foundry expansions face optical laser lead time challenges into Q3 2026...</p>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-pill text-label-pill bg-surface-container text-on-surface-variant font-medium">Technology &amp; AI</span>
+</td>
+<td class="py-4 px-4 align-top font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">
+                Oct 10, 2025
+              </td>
+<td class="py-4 px-4 align-top font-code-editorial text-code-editorial text-on-surface whitespace-nowrap">
+                Oct 12, 2025
+              </td>
+<td class="py-4 px-4 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="material-symbols-outlined text-[13px] leading-none">verified</span>
+                  Published
+                </span>
+</td>
+<td class="py-4 px-6 align-top text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Edit Article">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="Export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<!-- Publish button strictly hidden for published articles -->
+</div>
+</td>
+</tr>
+<!-- ROW 3 (Draft) -->
+<tr class="article-row hover:bg-surface-container-low/50 transition-colors" data-category="Finance &amp; Markets" data-created="2025-10-08" data-status="draft" data-title="Cross-Border Algorithmic Trading Safeguards Under MiFID III Revisions">
+<td class="py-4 px-6 align-top">
+<div class="flex flex-col gap-1 max-w-xl">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-snug line-clamp-1" href="#">Cross-Border Algorithmic Trading Safeguards Under MiFID III Revisions</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">Financial authorities propose mandatory circuit breakers for autonomous execution models...</p>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-pill text-label-pill bg-surface-container text-on-surface-variant font-medium">Finance &amp; Markets</span>
+</td>
+<td class="py-4 px-4 align-top font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">
+                Oct 08, 2025
+              </td>
+<td class="py-4 px-4 align-top font-code-editorial text-code-editorial text-on-surface whitespace-nowrap">
+                Yesterday, 4:15 PM
+              </td>
+<td class="py-4 px-4 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Draft v1.1
+                </span>
+</td>
+<td class="py-4 px-6 align-top text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Edit Article">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="Export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="ml-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-headline-sm text-label-pill font-semibold shadow-sm transition-all flex items-center gap-1" title="Publish Article">
+<span class="material-symbols-outlined text-[15px]">send</span>
+<span>Publish</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 4 (Published) -->
+<tr class="article-row hover:bg-surface-container-low/50 transition-colors" data-category="Global Policy" data-created="2025-09-28" data-status="published" data-title="UN Climate Secretariat Drafts Carbon Offset Verification Mandate">
+<td class="py-4 px-6 align-top">
+<div class="flex flex-col gap-1 max-w-xl">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-snug line-clamp-1" href="#">UN Climate Secretariat Drafts Carbon Offset Verification Mandate</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">Bilateral sovereign carbon accounting protocols face strict compliance penalties under Article 6...</p>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-pill text-label-pill bg-surface-container text-on-surface-variant font-medium">Global Policy</span>
+</td>
+<td class="py-4 px-4 align-top font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">
+                Sep 28, 2025
+              </td>
+<td class="py-4 px-4 align-top font-code-editorial text-code-editorial text-on-surface whitespace-nowrap">
+                Oct 01, 2025
+              </td>
+<td class="py-4 px-4 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="material-symbols-outlined text-[13px] leading-none">verified</span>
+                  Published
+                </span>
+</td>
+<td class="py-4 px-6 align-top text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Edit Article">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="Export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 5 (Published) -->
+<tr class="article-row hover:bg-surface-container-low/50 transition-colors" data-category="Infrastructure" data-created="2025-09-15" data-status="published" data-title="Nordic High-Speed Rail Corridor Receives €4.2B Sovereign Guarantee">
+<td class="py-4 px-6 align-top">
+<div class="flex flex-col gap-1 max-w-xl">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-snug line-clamp-1" href="#">Nordic High-Speed Rail Corridor Receives €4.2B Sovereign Guarantee</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">Stockholm and Oslo ratify electrified passenger rail infrastructure financing agreements...</p>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-pill text-label-pill bg-surface-container text-on-surface-variant font-medium">Infrastructure</span>
+</td>
+<td class="py-4 px-4 align-top font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">
+                Sep 15, 2025
+              </td>
+<td class="py-4 px-4 align-top font-code-editorial text-code-editorial text-on-surface whitespace-nowrap">
+                Sep 22, 2025
+              </td>
+<td class="py-4 px-4 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-caps text-label-caps font-semibold">
+<span class="material-symbols-outlined text-[13px] leading-none">verified</span>
+                  Published
+                </span>
+</td>
+<td class="py-4 px-6 align-top text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Edit Article">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="Export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+</div>
+</td>
+</tr>
+<!-- ROW 6 (Draft) -->
+<tr class="article-row hover:bg-surface-container-low/50 transition-colors" data-category="Energy &amp; Climate" data-created="2025-10-02" data-status="draft" data-title="Maritime Decarbonization: Net-Zero Fuel Standards Assessment">
+<td class="py-4 px-6 align-top">
+<div class="flex flex-col gap-1 max-w-xl">
+<a class="font-headline-sm text-headline-sm text-on-surface hover:text-primary transition-colors leading-snug line-clamp-1" href="#">Maritime Decarbonization: Net-Zero Fuel Standards Assessment</a>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-2 leading-relaxed">Green methanol and ammonia bunker storage readiness across Northern European deepwater ports...</p>
+</div>
+</td>
+<td class="py-4 px-4 align-top">
+<span class="inline-flex items-center px-2.5 py-1 rounded-full font-label-pill text-label-pill bg-surface-container text-on-surface-variant font-medium">Energy &amp; Climate</span>
+</td>
+<td class="py-4 px-4 align-top font-body-sm text-body-sm text-on-surface-variant whitespace-nowrap">
+                Oct 02, 2025
+              </td>
+<td class="py-4 px-4 align-top font-code-editorial text-code-editorial text-on-surface whitespace-nowrap">
+                3 days ago
+              </td>
+<td class="py-4 px-4 align-top whitespace-nowrap">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-primary-fixed text-on-primary-fixed-variant font-label-caps text-label-caps font-semibold">
+<span class="w-1.5 h-1.5 rounded-full bg-primary"></span>
+                  Draft v0.9
+                </span>
+</td>
+<td class="py-4 px-6 align-top text-right whitespace-nowrap">
+<div class="flex items-center justify-end gap-1.5">
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="View Details">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-primary hover:bg-surface-container transition-colors flex items-center justify-center" title="Edit Article">
+<span class="material-symbols-outlined text-[18px]">edit</span>
+</button>
+<button class="w-8 h-8 rounded-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-container transition-colors flex items-center justify-center" title="Export">
+<span class="material-symbols-outlined text-[18px]">download</span>
+</button>
+<button class="ml-1 px-3 py-1.5 rounded-lg bg-primary text-on-primary hover:bg-primary-container font-headline-sm text-label-pill font-semibold shadow-sm transition-all flex items-center gap-1" title="Publish Article">
+<span class="material-symbols-outlined text-[15px]">send</span>
+<span>Publish</span>
+</button>
+</div>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<!-- IN-TABLE EMPTY STATE MESSAGE (Hidden by default) -->
+<div class="hidden p-space-2xl text-center flex-col items-center justify-center" id="noResultsState">
+<div class="w-14 h-14 rounded-2xl bg-surface-container-high flex items-center justify-center text-on-surface-variant mb-space-md">
+<span class="material-symbols-outlined text-[30px]">manage_search</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-1">No matching articles found</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mb-space-lg">No articles match your applied search or filter criteria. Try adjusting your search query or reset active filters.</p>
+<button class="px-space-lg py-2 rounded-xl bg-surface-container-high hover:bg-surface-container text-on-surface font-headline-sm text-label-pill font-semibold transition-colors" id="resetFromEmptyBtn" type="button">
+          Reset Filter Criteria
+        </button>
+</div>
+<!-- TABLE FOOTER / PAGINATION -->
+<div class="px-6 py-4 bg-surface-container-low/60 flex flex-col sm:flex-row items-center justify-between gap-4" id="tableFooter">
+<div class="font-body-sm text-body-sm text-on-surface-variant">
+          Showing <span class="font-semibold text-on-surface" id="showingRange">1-6</span> of <span class="font-semibold text-on-surface">14</span> articles
+        </div>
+<div class="flex items-center gap-1.5">
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface shadow-sm flex items-center justify-center transition-colors disabled:opacity-40" disabled="" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_left</span>
+</button>
+<button class="w-8 h-8 rounded-lg bg-primary text-on-primary font-code-editorial text-body-sm font-semibold shadow-sm flex items-center justify-center" type="button">1</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-code-editorial text-body-sm font-medium shadow-sm flex items-center justify-center transition-colors" type="button">2</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface hover:bg-surface-container font-code-editorial text-body-sm font-medium shadow-sm flex items-center justify-center transition-colors" type="button">3</button>
+<button class="w-8 h-8 rounded-lg bg-surface-container-lowest text-on-surface-variant hover:text-on-surface shadow-sm flex items-center justify-center transition-colors" type="button">
+<span class="material-symbols-outlined text-[18px]">chevron_right</span>
+</button>
+</div>
+</div>
+</div>
+<!-- REPOSITORY STATE PREVIEWS (Interactive Drawer for Design Verification) -->
+<details class="group rounded-2xl bg-surface-container-lowest shadow-[0_2px_12px_rgba(30,30,46,0.03)] overflow-hidden">
+<summary class="px-6 py-4 flex items-center justify-between cursor-pointer list-none select-none hover:bg-surface-container-low/40 transition-colors">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded-lg bg-surface-container flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined text-[18px]">visibility_lock</span>
+</div>
+<div>
+<h4 class="font-headline-sm text-body-md font-semibold text-on-surface">Empty States &amp; Boundary Conditions</h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Click to view realistic workspace condition mockups specified in the editorial system.</p>
+</div>
+</div>
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant group-open:rotate-180 transition-transform">expand_more</span>
+</summary>
+<div class="p-6 bg-surface-container-low/30 grid grid-cols-1 md:grid-cols-3 gap-space-md">
+<!-- State 1: Zero Articles Created -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col items-center text-center justify-between shadow-sm">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant mb-3">
+<span class="material-symbols-outlined text-[24px]">post_add</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-primary font-bold tracking-wider mb-1">Fresh Workspace</span>
+<h5 class="font-headline-sm text-headline-sm text-on-surface mb-2">No articles created yet</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md leading-relaxed">
+              Start your first journalistic investigation with PressPilot AI to populate your editorial pipeline.
+            </p>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-primary text-on-primary font-headline-sm text-label-pill font-semibold shadow-sm hover:bg-primary-container transition-all" type="button">
+            + Create New Article
+          </button>
+</div>
+<!-- State 2: Filter Zero Match -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col items-center text-center justify-between shadow-sm">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-xl bg-surface-container flex items-center justify-center text-on-surface-variant mb-3">
+<span class="material-symbols-outlined text-[24px]">filter_list_off</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-on-surface-variant font-bold tracking-wider mb-1">Filter Mismatch</span>
+<h5 class="font-headline-sm text-headline-sm text-on-surface mb-2">No matching articles found</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md leading-relaxed">
+              No articles match the applied filter criteria. Try adjusting your search or clearing active filters.
+            </p>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface font-headline-sm text-label-pill font-semibold transition-colors" onclick="document.getElementById('clearFiltersBtn').click()" type="button">
+            Clear Filters
+          </button>
+</div>
+<!-- State 3: Zero Drafts -->
+<div class="p-space-lg rounded-xl bg-surface-container-lowest flex flex-col items-center text-center justify-between shadow-sm">
+<div class="flex flex-col items-center">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center text-on-secondary-container mb-3">
+<span class="material-symbols-outlined text-[24px]">task_alt</span>
+</div>
+<span class="font-label-caps text-label-caps uppercase text-secondary font-bold tracking-wider mb-1">Drafts Cleared</span>
+<h5 class="font-headline-sm text-headline-sm text-on-surface mb-2">No draft articles</h5>
+<p class="font-body-sm text-body-sm text-on-surface-variant mb-space-md leading-relaxed">
+              All your articles have been reviewed and published. Ready to begin a new story?
+            </p>
+</div>
+<button class="w-full py-2.5 rounded-lg bg-surface-container-high hover:bg-surface-container text-on-surface font-headline-sm text-label-pill font-semibold transition-colors" type="button">
+            Draft New Story
+          </button>
+</div>
+</div>
+</details>
+</div>
+</div>
+<script>
+  (function initArticlesWorkspace() {
+    const tabButtons = document.querySelectorAll('.tab-button');
+    const rows = document.querySelectorAll('.article-row');
+    const searchInput = document.getElementById('searchInput');
+    const statusFilter = document.getElementById('statusFilter');
+    const categoryFilter = document.getElementById('categoryFilter');
+    const sortFilter = document.getElementById('sortFilter');
+    const clearFiltersBtn = document.getElementById('clearFiltersBtn');
+    const resetFromEmptyBtn = document.getElementById('resetFromEmptyBtn');
+    const noResultsState = document.getElementById('noResultsState');
+    const showingRange = document.getElementById('showingRange');
+    const tableBody = document.getElementById('articlesTableBody');
+
+    let currentActiveTab = 'all';
+
+    function applyFilters() {
+      const searchTerm = searchInput.value.trim().toLowerCase();
+      const selectedStatus = statusFilter.value;
+      const selectedCategory = categoryFilter.value;
+      let visibleCount = 0;
+
+      rows.forEach(row => {
+        const rowStatus = row.dataset.status;
+        const rowCategory = row.dataset.category;
+        const rowTitle = (row.dataset.title || '').toLowerCase();
+        const rowText = row.innerText.toLowerCase();
+
+        // 1. Tab Match
+        let tabMatch = (currentActiveTab === 'all') || (rowStatus === currentActiveTab);
+
+        // 2. Status Dropdown Match
+        let statusMatch = (selectedStatus === 'all') || (rowStatus === selectedStatus);
+
+        // 3. Category Dropdown Match
+        let categoryMatch = (selectedCategory === 'all') || (rowCategory === selectedCategory);
+
+        // 4. Search Query Match
+        let searchMatch = !searchTerm || rowTitle.includes(searchTerm) || rowText.includes(searchTerm);
+
+        if (tabMatch && statusMatch && categoryMatch && searchMatch) {
+          row.style.display = '';
+          visibleCount++;
+        } else {
+          row.style.display = 'none';
+        }
+      });
+
+      // Update counters & empty state
+      if (visibleCount === 0) {
+        noResultsState.classList.remove('hidden');
+        noResultsState.classList.add('flex');
+        showingRange.textContent = '0';
+      } else {
+        noResultsState.classList.add('hidden');
+        noResultsState.classList.remove('flex');
+        showingRange.textContent = `1-${visibleCount}`;
+      }
+    }
+
+    function sortArticles(type) {
+      const rowsArray = Array.from(rows);
+      if (type === 'newest') {
+        rowsArray.sort((a, b) => new Date(b.dataset.created) - new Date(a.dataset.created));
+      } else if (type === 'oldest') {
+        rowsArray.sort((a, b) => new Date(a.dataset.created) - new Date(b.dataset.created));
+      } else {
+        // default / last updated: maintain original DOM order
+        rowsArray.sort((a, b) => 0);
+      }
+      rowsArray.forEach(row => tableBody.appendChild(row));
+    }
+
+    // Tabs
+    tabButtons.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabButtons.forEach(b => {
+          b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        });
+
+        btn.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+        btn.classList.remove('text-on-surface-variant', 'font-medium');
+
+        currentActiveTab = btn.dataset.tab;
+        
+        // Sync status dropdown with tab if appropriate
+        if (currentActiveTab === 'draft' || currentActiveTab === 'published') {
+          statusFilter.value = currentActiveTab;
+        } else {
+          statusFilter.value = 'all';
+        }
+
+        applyFilters();
+      });
+    });
+
+    // Inputs & Filters
+    searchInput.addEventListener('input', applyFilters);
+    statusFilter.addEventListener('change', () => {
+      // Sync tab if applicable
+      if (statusFilter.value === 'draft' || statusFilter.value === 'published') {
+        currentActiveTab = statusFilter.value;
+      } else {
+        currentActiveTab = 'all';
+      }
+      
+      tabButtons.forEach(b => {
+        if (b.dataset.tab === currentActiveTab) {
+          b.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.remove('text-on-surface-variant', 'font-medium');
+        } else {
+          b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        }
+      });
+
+      applyFilters();
+    });
+
+    categoryFilter.addEventListener('change', applyFilters);
+    
+    sortFilter.addEventListener('change', (e) => {
+      sortArticles(e.target.value);
+      applyFilters();
+    });
+
+    function resetFilters() {
+      searchInput.value = '';
+      statusFilter.value = 'all';
+      categoryFilter.value = 'all';
+      sortFilter.value = 'updated';
+      currentActiveTab = 'all';
+
+      tabButtons.forEach(b => {
+        if (b.dataset.tab === 'all') {
+          b.classList.add('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.remove('text-on-surface-variant', 'font-medium');
+        } else {
+          b.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'shadow-sm', 'font-semibold');
+          b.classList.add('text-on-surface-variant', 'font-medium');
+        }
+      });
+
+      applyFilters();
+    }
+
+    clearFiltersBtn.addEventListener('click', resetFilters);
+    resetFromEmptyBtn.addEventListener('click', resetFilters);
+  })();
+</script></main></div></body></html>

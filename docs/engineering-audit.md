@@ -61,9 +61,9 @@ The final static import check parsed 227 JavaScript and JSX files and found no u
 | --- | --- |
 | App shell and navigation | `src/routes/router.jsx`, `RouteErrorPage.jsx`, `visitorRoutes.test.jsx`; `src/components/layout/PublicLayout.jsx`, `WorkspaceShell.jsx`, `SkipToContent.jsx` |
 | Sources and Explore | `src/features/sources/controllers/useSourceDirectory.js`, `models/sourceSelectors.js`, `services/sourceExport.js`, `tests/sources.test.js`, `tests/SourceFormDrawer.test.jsx`; `src/features/explore/controllers/useExploreDirectory.js`, `models/exploreFilters.js` |
-| Articles and writer | `src/features/articles/controllers/useArticleDetails.js`, `models/articleSelectors.js`, `editor/controllers/useWriter.js`, `editor/controllers/useArticleEditor.js`, `editor/models/writerModel.js`, `editor/models/subjectivity.js`, `editor/integrations/subjectivityExtension.js`, `editor/services/articleExport.js`, `editor/views/ArticleWriterPage.jsx`, `editor/views/SubjectivityLegend.jsx`, `editor/tests/ArticleWriterPage.test.jsx` |
-| News | `src/features/news/controllers/useFactCheckEvidence.js`, `views/FactCheckModal.jsx`, `views/NewsDialogs.jsx`, `views/NewsDetailsDialog.jsx` (renamed from `views/ArticleDetails.jsx`), `tests/factCheck.test.jsx` |
-| Admin and journalist profile | `src/features/admin/controllers/useJournalistDirectory.js`, `views/AdminDashboardPage.jsx`; `src/features/journalists/controllers/useJournalistProfile.js`, `views/JournalistProfilePage.jsx` |
+| Articles and writer | `src/features/articles/controllers/useArticleDetails.js`, `models/articleSelectors.js`, `editor/controllers/useWriter.js`, `editor/controllers/useArticleEditor.js`, `editor/models/writerModel.js`, `editor/models/subjectivity.js`, `editor/integrations/subjectivityExtension.js`, `editor/services/articleExport.js`, `editor/views/pages/ArticleWriterPage.jsx`, `editor/views/components/SubjectivityLegend.jsx`, `editor/tests/ArticleWriterPage.test.jsx` |
+| News | `src/features/news/controllers/useFactCheckEvidence.js`, `views/components/FactCheckModal.jsx`, `views/components/NewsDialogs.jsx`, `views/components/NewsDetailsDialog.jsx` (renamed from `views/ArticleDetails.jsx`), `tests/factCheck.test.jsx` |
+| Admin and journalist profile | `src/features/admin/controllers/useJournalistDirectory.js`, `views/pages/AdminDashboardPage.jsx`; `src/features/journalists/controllers/useJournalistProfile.js`, `views/pages/JournalistProfilePage.jsx` |
 | Shared styling and localization | `src/styles/index.css`; `src/i18n/locales/en/common.json`, `en/sources.json`, `ar/common.json`, `ar/sources.json` |
 | Documentation | `docs/engineering-audit.md`, `interaction-verification.md`, `coverage-gaps.md`, `source-tree.md` |
 
@@ -85,6 +85,14 @@ The default writer, news, and account demo implementations are selected at page 
 The rendered substitution tests send alternate functions through the production writer, news, Dashboard, login, and registration composition paths. The existing mock regressions remain in place. The tests exercise the input contract, output display, acceptance or rejection, stale responses, and credential clearing. They do not validate a backend transport.
 
 See [SOLID compliance and service contracts](solid-compliance.md) for the status, examples, and remaining limitations of each principle.
+
+## Directory organization
+
+Across the substantial features, 13 route page modules moved to `views/pages/`, and 78 feature UI components plus three presentation metadata modules moved to `views/components/`. This includes the Article Writer subfeature. Router paths, component exports, behavior, and the MVC dependency direction were preserved. Shared layouts and UI primitives remain in their existing shared directories.
+
+The import review found every JavaScript and JSX module reachable from the application entry point or a test. No production modules were removed. The empty `src/pages` directory and the unused placeholder folders `src/assets`, `src/hooks`, `src/mocks`, and `src/services` were removed. The four placeholder files were zero-byte `.gitkeep` entries.
+
+The updated [source tree](source-tree.md) shows the new locations. The architecture and SOLID documents link to the relocated files.
 
 ## Deferred browser verification
 

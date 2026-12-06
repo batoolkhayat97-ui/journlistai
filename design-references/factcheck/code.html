@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+
+<html lang="en"><head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1.0" name="viewport"/><meta content="web_dashboard" name="shell-type"/><link href="https://fonts.googleapis.com" rel="preconnect"/><link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/><link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/><style>@layer base { html, body { margin: 0; padding: 0; } body { overscroll-behavior: none; } main > :first-child { margin-top: 0 !important; } main > :last-child { margin-bottom: 0 !important; } } ::-webkit-scrollbar { display: none; }</style><script src="https://cdn.tailwindcss.com"></script><script id="tailwind-config">tailwind.config = { darkMode: "class", theme: { extend: { "colors": { "on-background": "#1b1c1a", "surface-container-highest": "#e4e2df", "on-secondary-fixed-variant": "#274e45", "secondary-fixed": "#c1ebdf", "surface-bright": "#fbf9f6", "on-surface": "#1b1c1a", "surface-variant": "#e4e2df", "on-tertiary-container": "#f5fff8", "inverse-on-surface": "#f2f0ed", "tertiary-fixed-dim": "#a8cfbd", "error": "#ba1a1a", "on-secondary": "#ffffff", "error-container": "#ffdad6", "on-secondary-container": "#436a60", "secondary-container": "#bee8dc", "on-tertiary": "#ffffff", "primary-fixed-dim": "#d0bcff", "secondary-fixed-dim": "#a6cfc3", "on-primary-container": "#fffbff", "tertiary-container": "#587c6d", "inverse-primary": "#d0bcff", "surface-container-lowest": "#ffffff", "on-surface-variant": "#494454", "tertiary-fixed": "#c4ebd9", "primary-fixed": "#e9ddff", "on-tertiary-fixed": "#002116", "surface-container-low": "#f5f3f0", "on-primary": "#ffffff", "outline-variant": "#cbc3d7", "inverse-surface": "#30312f", "on-secondary-fixed": "#00201a", "primary": "#6b38d4", "surface-tint": "#6d3bd7", "secondary": "#3f665c", "on-tertiary-fixed-variant": "#2a4d40", "outline": "#7b7486", "surface-dim": "#dbdad7", "on-error-container": "#93000a", "surface": "#fbf9f6", "tertiary": "#3f6355", "surface-container": "#efeeeb", "on-primary-fixed": "#23005c", "surface-container-high": "#eae8e5", "primary-container": "#8455ef", "on-primary-fixed-variant": "#5516be", "background": "#fbf9f6", "on-error": "#ffffff" }, "borderRadius": { "DEFAULT": "0.25rem", "lg": "0.5rem", "xl": "0.75rem", "full": "9999px" }, "spacing": { "gutter": "1.5rem", "margin": "3rem", "gutter-mobile": "1rem", "margin-mobile": "1.25rem", "space-xs": "0.25rem", "space-sm": "0.5rem", "space-md": "1rem", "space-lg": "1.5rem", "space-xl": "2.5rem", "space-2xl": "4rem", "space-3xl": "6rem" }, "fontFamily": { "code-editorial": ["JetBrains Mono"], "headline-sm": ["Plus Jakarta Sans"], "headline-lg-mobile": ["Plus Jakarta Sans"], "label-caps": ["Plus Jakarta Sans"], "display-hero": ["Plus Jakarta Sans"], "headline-lg": ["Plus Jakarta Sans"], "body-md": ["Plus Jakarta Sans"], "body-lg": ["Plus Jakarta Sans"], "label-pill": ["Plus Jakarta Sans"], "body-sm": ["Plus Jakarta Sans"], "display-hero-mobile": ["Plus Jakarta Sans"], "headline-md": ["Plus Jakarta Sans"] }, "fontSize": { "code-editorial": ["12px", { "lineHeight": "18px", "letterSpacing": "0em", "fontWeight": "400" }], "headline-sm": ["20px", { "lineHeight": "28px", "letterSpacing": "-0.01em", "fontWeight": "600" }], "headline-lg-mobile": ["32px", { "lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "600" }], "label-caps": ["11px", { "lineHeight": "16px", "letterSpacing": "0.08em", "fontWeight": "700" }], "display-hero": ["64px", { "lineHeight": "72px", "letterSpacing": "-0.03em", "fontWeight": "700" }], "headline-lg": ["44px", { "lineHeight": "52px", "letterSpacing": "-0.025em", "fontWeight": "700" }], "body-md": ["15px", { "lineHeight": "24px", "letterSpacing": "0em", "fontWeight": "400" }], "body-lg": ["18px", { "lineHeight": "28px", "letterSpacing": "-0.005em", "fontWeight": "400" }], "label-pill": ["12px", { "lineHeight": "16px", "letterSpacing": "0.01em", "fontWeight": "500" }], "body-sm": ["13px", { "lineHeight": "20px", "letterSpacing": "0.005em", "fontWeight": "400" }], "display-hero-mobile": ["40px", { "lineHeight": "48px", "letterSpacing": "-0.02em", "fontWeight": "700" }], "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.015em", "fontWeight": "600" }] } } } };</script></head><body class="bg-surface font-body-md text-on-surface antialiased min-h-screen"><aside class="fixed left-0 top-0 h-full w-72 bg-surface-container-low/95 backdrop-blur-xl z-50 flex flex-col justify-between py-space-lg shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex flex-col gap-space-lg"><div class="flex items-center gap-space-sm px-space-lg"><div class="w-9 h-9 rounded-xl bg-primary flex items-center justify-center text-on-primary shadow-[0_4px_12px_rgba(107,56,212,0.25)]"><span class="material-symbols-outlined text-[20px]">auto_stories</span></div><div class="flex flex-col"><span class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-none">PressPilot</span><span class="font-label-caps text-label-caps text-primary uppercase tracking-wider mt-1">Editorial AI</span></div></div><div class="px-space-md"><span class="px-space-sm font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Editorial Core</span></div><nav class="flex flex-col gap-1 px-space-md" data-active-classes="bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_12px_rgba(132,85,239,0.18)]"><a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="dashboard" href="#"><span class="material-symbols-outlined text-[20px]">dashboard</span><span>Dashboard</span></a><a aria-current="page" class="flex items-center gap-3 px-space-md py-2.5 rounded-xl transition-all bg-primary-container text-on-primary-container font-semibold shadow-[0_4px_12px_rgba(132,85,239,0.18)]" data-path="trending-news" href="#"><span class="material-symbols-outlined text-[20px]">trending_up</span><span>Trending News</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="my-articles" href="#"><span class="material-symbols-outlined text-[20px]">article</span><span>My Articles</span></a><a class="flex items-center justify-between px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="ai-article-writer" href="#"><div class="flex items-center gap-3"><span class="material-symbols-outlined text-[20px]">magic_button</span><span>AI Article Writer</span></div><span class="px-2 py-0.5 rounded-full font-label-caps text-label-caps bg-primary text-on-primary shadow-sm">PRO</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="trusted-banned-sources" href="#"><span class="material-symbols-outlined text-[20px]">verified_user</span><span>Trusted &amp; Banned Sources</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="saved-posts" href="#"><span class="material-symbols-outlined text-[20px]">bookmark</span><span>Saved Posts</span></a><a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" data-path="profile" href="#"><span class="material-symbols-outlined text-[20px]">manage_accounts</span><span>Profile</span></a></nav></div><div class="px-space-md flex flex-col gap-2"><div class="mx-space-sm h-px bg-surface-container-highest"></div><a class="flex items-center gap-3 px-space-md py-2.5 rounded-xl font-body-sm text-body-sm text-error hover:bg-error-container hover:text-on-error-container transition-all" data-path="login" href="#"><span class="material-symbols-outlined text-[20px]">logout</span><span>Log Out</span></a></div></aside><div class="pl-72"><header class="fixed top-0 left-72 right-0 h-16 bg-surface/85 backdrop-blur-xl z-40 flex items-center justify-between px-space-xl shadow-[0_1px_8px_rgba(0,0,0,0.04)]"><div class="flex items-center flex-1 max-w-lg"><div class="flex items-center w-full gap-2 px-space-md py-2 bg-surface-container-low rounded-xl text-on-surface-variant focus-within:bg-surface-container-lowest focus-within:ring-2 focus-within:ring-primary/20 transition-all"><span class="material-symbols-outlined text-[20px]">search</span><input class="w-full bg-transparent font-body-sm text-body-sm text-on-surface placeholder:text-on-surface-variant/70 focus:outline-none" placeholder="Search Articles &amp; Publishers..." type="text"/></div></div><div class="flex items-center gap-space-lg"><div class="flex items-center bg-surface-container-low rounded-lg p-0.5 font-label-caps text-label-caps"><button class="px-2.5 py-1 rounded bg-surface text-primary shadow-xs font-bold" type="button">EN</button><span class="text-on-surface-variant/40 px-1">/</span><button class="px-2.5 py-1 rounded text-on-surface-variant hover:text-on-surface transition-colors" type="button">AR</button></div><button aria-label="Notifications" class="relative w-9 h-9 rounded-xl flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-all" type="button"><span class="material-symbols-outlined text-[22px]">notifications</span><span class="absolute top-2 right-2 w-2 h-2 rounded-full bg-primary ring-2 ring-surface"></span></button><div class="h-5 w-px bg-surface-container-highest"></div><div class="flex items-center gap-space-sm pl-1"><div class="flex flex-col text-right"><span class="font-label-caps text-label-caps text-on-surface font-semibold">Sarah Jenkins</span><span class="font-code-editorial text-code-editorial text-secondary">Journalist • Editorial Staff</span></div><div class="w-8 h-8 rounded-full bg-primary flex items-center justify-center"><span class="material-symbols-outlined text-on-primary text-[18px]">person</span></div></div></div></header><main class="w-full pt-16 bg-surface min-h-screen"><div class="flex flex-col w-full">
+<!-- Interactive Viewports Canvas -->
+<div class="px-space-xl py-space-xl max-w-7xl mx-auto w-full flex flex-col gap-space-xl">
+<!-- 1. PAGE HEADER -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-space-lg">
+<div class="flex flex-col gap-1 max-w-2xl">
+<div class="flex items-center gap-space-sm mb-1">
+<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-label-caps text-label-caps">
+<span class="w-1.5 h-1.5 rounded-full bg-secondary animate-pulse"></span>
+            Live Wire Ingestion
+          </span>
+<span class="font-code-editorial text-code-editorial text-outline">Feed Latency: 240ms</span>
+</div>
+<h1 class="font-headline-md text-headline-md text-on-surface tracking-tight">Trending News</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Discover current wire stories and explore emerging macroeconomic, energy, and policy topics shaping the editorial cycle.</p>
+</div>
+<!-- Utilities & Live Refresh -->
+<div class="flex flex-wrap items-center gap-space-md">
+<!-- Live Indicator Pill -->
+<div class="flex items-center gap-2 px-3 py-1.5 rounded-full bg-surface-container-low shadow-sm">
+<span class="relative flex h-2 w-2">
+<span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-secondary opacity-75"></span>
+<span class="relative inline-flex rounded-full h-2 w-2 bg-secondary"></span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant font-medium" id="liveTimestamp">Updated 2 mins ago</span>
+<div class="h-3 w-px bg-surface-container-highest mx-0.5"></div>
+<button class="font-label-caps text-label-caps text-primary hover:text-on-primary-fixed-variant transition-colors" id="autoRefreshBtn" onclick="toggleAutoRefresh()" type="button">
+            Auto-refresh: <span class="font-bold" id="autoRefreshState">ON</span>
+</button>
+</div>
+<!-- Manual Refresh Button -->
+<button class="flex items-center gap-2 px-4 py-2 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface transition-all shadow-sm active:scale-95" id="refreshActionBtn" onclick="triggerFeedRefresh()" type="button">
+<span class="material-symbols-outlined text-[18px] text-primary transition-transform duration-700" id="refreshIcon">sync</span>
+<span class="font-body-sm text-body-sm font-medium">Refresh Feed</span>
+</button>
+</div>
+</header>
+<!-- Search Input & Filter System Container -->
+<div class="flex flex-col gap-space-md">
+<!-- Search Utility Row -->
+<div class="relative w-full">
+<div class="relative flex items-center bg-surface-container-lowest rounded-xl shadow-sm px-space-md py-3 focus-within:ring-2 focus-within:ring-primary/20 transition-all">
+<span class="material-symbols-outlined text-[20px] text-on-surface-variant mr-3">search</span>
+<input class="w-full bg-transparent font-body-md text-body-md text-on-surface placeholder:text-on-surface-variant/60 focus:outline-none" id="wireSearchInput" oninput="handleSearchInput(this.value)" placeholder="Search trending wires, topics, or outlets (e.g. 'Semiconductor', 'Offshore', 'Climate')..." type="text" value=""/>
+<button class="hidden p-1 rounded-lg text-on-surface-variant hover:bg-surface-container-high hover:text-on-surface transition-colors" id="clearSearchBtn" onclick="clearSearchFilter()" title="Clear search" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- 2. FILTER AND SORT BAR -->
+<div class="bg-surface-container-lowest/90 backdrop-blur-md rounded-2xl p-space-md shadow-sm flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-space-md">
+<!-- Compact Filter Menus -->
+<div class="flex flex-wrap items-center gap-2">
+<!-- Category Select -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low hover:bg-surface-container-high font-body-sm text-body-sm text-on-surface font-medium pl-3 pr-8 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-colors" id="categoryFilter" onchange="applyFilters()">
+<option value="all">Category: All Categories</option>
+<option value="geopolitics">Geopolitics &amp; Energy</option>
+<option value="technology">Technology &amp; AI</option>
+<option value="climate">Global Climate</option>
+<option value="infrastructure">Infrastructure &amp; Trade</option>
+<option value="macroeconomics">Macroeconomics</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- News Source Select -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low hover:bg-surface-container-high font-body-sm text-body-sm text-on-surface font-medium pl-3 pr-8 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-colors" id="sourceFilter" onchange="applyFilters()">
+<option value="all">Source: All Wire Feeds</option>
+<option value="reuters">Reuters API</option>
+<option value="ap">Associated Press</option>
+<option value="bbc">BBC World</option>
+<option value="bloomberg">Bloomberg Wire</option>
+<option value="ft">Financial Times</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- Date Range Select -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low hover:bg-surface-container-high font-body-sm text-body-sm text-on-surface font-medium pl-3 pr-8 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-colors" id="dateFilter" onchange="applyFilters()">
+<option value="24h">Past 24 Hours</option>
+<option value="6h">Past 6 Hours</option>
+<option value="3d">Past 3 Days</option>
+<option value="7d">Past Week</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-[18px] text-on-surface-variant">expand_more</span>
+</div>
+<!-- Sort Select -->
+<div class="relative">
+<select class="appearance-none bg-surface-container-low hover:bg-surface-container-high font-body-sm text-body-sm text-on-surface font-medium pl-3 pr-8 py-2 rounded-xl focus:outline-none focus:ring-2 focus:ring-primary/20 cursor-pointer transition-colors" id="sortFilter" onchange="applyFilters()">
+<option value="latest">Sort: Latest</option>
+<option value="relevant">Most Relevant</option>
+<option value="velocity">Trending Velocity</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-2.5 top-2.5 text-[18px] text-on-surface-variant">swap_vert</span>
+</div>
+</div>
+<!-- Active Filter Pills & Reset -->
+<div class="flex items-center flex-wrap gap-2" id="activePillsContainer">
+<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-secondary-fixed/50 text-on-secondary-fixed-variant font-label-caps text-label-caps">
+            Energy &amp; Climate
+            <button class="hover:bg-secondary-fixed rounded-full p-0.5" onclick="removeFilterPill(this)" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<span class="inline-flex items-center gap-1.5 pl-2.5 pr-1.5 py-1 rounded-full bg-primary-fixed/50 text-on-primary-fixed-variant font-label-caps text-label-caps">
+            Wires: Reuters &amp; AP
+            <button class="hover:bg-primary-fixed rounded-full p-0.5" onclick="removeFilterPill(this)" type="button"><span class="material-symbols-outlined text-[14px]">close</span></button>
+</span>
+<button class="font-body-sm text-body-sm text-primary hover:text-on-primary-fixed-variant underline underline-offset-4 font-semibold px-2 py-1" onclick="resetAllFilters()" type="button">Clear all filters</button>
+</div>
+</div>
+</div>
+<!-- FEED MAIN CONTENT AREA WITH UI STATES -->
+<!-- State A & Default: Active Editorial Feed -->
+<div class="flex flex-col gap-space-xl" id="mainFeedView">
+<!-- 3. FEATURED TRENDING STORY (Hero Bento Card) -->
+<section class="bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden grid grid-cols-1 lg:grid-cols-12 group transition-all hover:shadow-md">
+<!-- Media Column (7 Cols) -->
+<div class="lg:col-span-7 relative min-h-[340px] lg:min-h-[420px] overflow-hidden bg-surface-container-high">
+<img alt="Offshore wind farm turbines towering over deep blue ocean waters with subtle sea mist and sunset horizon" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida/ALJJyrDowqI_LgUWWvLDgmTvqvS-CpEyaxZxjRWoBJv6UMgk5tJkpcvbjunNQ04j5f0s9gicx3fb3hY1dEd6VR18B4kGY4xFiXBX6vee87tq0tlVrYeOnhDnByGAUQByg8XGYpK1VKV9OGv8OaKQlnJuGSoQq9YxpqEcYfMbE8Su3-Yof8ELKeuA2ptb0pwBy9o54OHD9qQ11IPtn6Q31i-eN58BY_s3RB_neCZ7Nq_oOS5M"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/30 to-transparent"></div>
+<!-- Badges Overlay -->
+<div class="absolute top-space-md left-space-md right-space-md flex items-center justify-between">
+<span class="px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-caps text-label-caps text-on-surface tracking-wider uppercase shadow-sm">
+              Energy &amp; Geopolitics
+            </span>
+<div class="flex items-center gap-1.5 px-3 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md text-on-surface font-code-editorial text-code-editorial shadow-sm">
+<span class="w-2 h-2 rounded-full bg-primary"></span>
+              Trending Velocity #1
+            </div>
+</div>
+<div class="absolute bottom-space-md left-space-md right-space-md flex flex-wrap items-center gap-3 text-white">
+<div class="flex items-center gap-2 bg-black/40 backdrop-blur-md px-3 py-1.5 rounded-lg">
+<span class="material-symbols-outlined text-[18px] text-tertiary-fixed">sensors</span>
+<span class="font-label-caps text-label-caps uppercase tracking-wider font-semibold">Reuters Wire Service</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-white/90">Published 38 mins ago • London Desk</span>
+</div>
+</div>
+<!-- Content Column (5 Cols) -->
+<div class="lg:col-span-5 p-space-lg lg:p-space-xl flex flex-col justify-between bg-surface-container-lowest">
+<div class="flex flex-col gap-space-md">
+<div class="flex items-center gap-2 font-code-editorial text-code-editorial text-secondary">
+<span class="material-symbols-outlined text-[16px]">verified</span>
+<span>Primary Verified Wire Dissemination</span>
+</div>
+<h2 class="font-headline-md text-headline-md text-on-surface leading-tight tracking-tight">
+              Offshore Wind Grid Interconnects: European Sovereign Energy Race Accelerates
+            </h2>
+<p class="font-body-md text-body-md text-on-surface-variant line-clamp-4">
+              Continental transmission system operators finalize cross-border bilateral capacity frameworks targeting 45 gigawatts of offshore interconnection by 2030, testing supply chain sovereignty against global converter equipment shortages.
+            </p>
+<div class="pt-2 flex items-center gap-space-sm text-on-surface-variant font-code-editorial text-code-editorial">
+<span>Reuters Energy Bureau</span>
+<span>•</span>
+<span>By Elena Rostova</span>
+<span>•</span>
+<span>4 mins read</span>
+</div>
+</div>
+<!-- Hero Action Buttons -->
+<div class="pt-space-lg flex items-center gap-space-sm">
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-semibold transition-all" onclick="openNewsDrawer('offshore-wind')" type="button">
+<span class="material-symbols-outlined text-[18px]">visibility</span>
+              View Details
+            </button>
+<button class="flex-1 flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold transition-all shadow-[0_4px_12px_rgba(107,56,212,0.25)] hover:shadow-none" onclick="triggerFactCheck('Offshore Wind Grid Interconnects: European Sovereign Energy Race Accelerates')" type="button">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+              Fact-Check
+            </button>
+</div>
+</div>
+</section>
+<!-- 4. TRENDING NEWS FEED (Varied Bento Layout) -->
+<section class="flex flex-col gap-space-lg">
+<div class="flex items-center justify-between">
+<div class="flex items-center gap-2">
+<span class="font-headline-sm text-headline-sm text-on-surface">Curated Wire Streams</span>
+<span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps" id="articleCountBadge">5 Stories Live</span>
+</div>
+<span class="font-code-editorial text-code-editorial text-outline">Real-time Cross-Verification Ready</span>
+</div>
+<!-- 3-Column Bento Cards -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-space-lg" id="bentoArticleGrid">
+<!-- Card 1: Tech & Semiconductors -->
+<article class="feed-article-card bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all group" data-category="technology" data-title="semiconductor cleanroom">
+<div class="flex flex-col">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-high">
+<img alt="Editorial photojournalism of global microchip semiconductor fabrication facility cleanroom" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDaURlfNwAYkH0jtqLD86MxqrDRFelWBTRNOTYggycd_6zdHcZ0RWGN1q2JOBXyPVSvBOnmni7DMuESxol0mgwk7NiExxFqthdMhydw02VbNi48qc9t2f4QVD1M78cQjuNKR5dwXZjAAc8PZbZqBJ2kjmPhIAsevZyftT1h1jRx3h_4I0uh1UsMshLIpmTGtJWmC90xZqf6QpHnQB7hmNDdtg_ls6tPECEYqnMaMew"/>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-caps text-label-caps text-on-surface uppercase tracking-wider shadow-sm">
+                    Technology &amp; Semiconductors
+                  </span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="font-semibold text-secondary">Bloomberg Technology</span>
+<span>1 hour ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2">
+                  Global Sub-2nm Semiconductor Fabrication Hubs Face Rare-Earth Bottlenecks
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                  Cleanroom expansions in Dresden and Arizona report prolonged lead times on specialized photolithography mirrors and optic grade sapphire.
+                </p>
+</div>
+</div>
+<div class="p-space-lg pt-0 flex items-center gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium transition-colors" onclick="openNewsDrawer('semiconductors')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                View Details
+              </button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-on-primary font-body-sm text-body-sm font-semibold transition-all" onclick="triggerFactCheck('Global Sub-2nm Semiconductor Fabrication Hubs Face Rare-Earth Bottlenecks')" type="button">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                Fact-Check
+              </button>
+</div>
+</article>
+<!-- Card 2: Global Climate & Policy -->
+<article class="feed-article-card bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all group" data-category="climate" data-title="carbon offset climate summit">
+<div class="flex flex-col">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-high">
+<img alt="Editorial documentary photograph of international climate summit press conference room" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCsy7AzXR6N02lmyEwS2Mj9_BmqyB1v3Crs12dI18pz8USJCTynmj1NBXb0g7dHCWjM7u28L4tJg_cpimMioZIkILlxpH9qPVSqPMdKqxGsAl1WFBq9gimq364_7wxD7wegtSS4yT6xnAesEMRKkiUDGEqOHlmdJ5PMQ745fdZIrx4ELNRMZSGcBL_G21JCJ-KvZ7KH6Q4fqnosZvyk3L-8dnt6UuXE7gnEx2Mi6Ik"/>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-caps text-label-caps text-on-surface uppercase tracking-wider shadow-sm">
+                    Global Climate &amp; Policy
+                  </span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="font-semibold text-secondary">Associated Press</span>
+<span>2 hours ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2">
+                  UN Climate Secretariat Drafts Carbon Offset Auditing Mandate Ahead of Summit
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                  Negotiators circulate strict compliance benchmarks penalizing unverified sovereign carbon credits in bilateral cross-border trade.
+                </p>
+</div>
+</div>
+<div class="p-space-lg pt-0 flex items-center gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium transition-colors" onclick="openNewsDrawer('climate-summit')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                View Details
+              </button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-on-primary font-body-sm text-body-sm font-semibold transition-all" onclick="triggerFactCheck('UN Climate Secretariat Drafts Carbon Offset Auditing Mandate Ahead of Summit')" type="button">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                Fact-Check
+              </button>
+</div>
+</article>
+<!-- Card 3: Infrastructure & Transit -->
+<article class="feed-article-card bg-surface-container-lowest rounded-2xl shadow-sm overflow-hidden flex flex-col justify-between hover:shadow-md transition-all group" data-category="infrastructure" data-title="nordic high speed rail">
+<div class="flex flex-col">
+<div class="relative h-48 w-full overflow-hidden bg-surface-container-high">
+<img alt="Editorial documentary photograph of modern urban electric commuter train speeding on an elevated track" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDtjGsT-YCCFweE9cWrSJD2P9St1LOUptW8etSa6nW6h7ENcVGkBkEjZQnzeLaBzZab3Wg33cB3wfhWePcbS5BsME91Zlnz8NIcnDyAaHV4u6vLD3WPSTiEKS1Uqa-B2j7BMsnndSO1O6fc6i8Q0RfuS7FMaGgLZ3NpJIxZKBMDTYW9EDG-ZCtVfOL9Cc2OzzgvzsCJCUKS5hSirw568aGXNH0RTHolaTUldPZ58m4"/>
+<div class="absolute top-3 left-3">
+<span class="px-2.5 py-1 rounded-full bg-surface-container-lowest/90 backdrop-blur-md font-label-caps text-label-caps text-on-surface uppercase tracking-wider shadow-sm">
+                    Infrastructure &amp; Transit
+                  </span>
+</div>
+</div>
+<div class="p-space-lg flex flex-col gap-space-sm">
+<div class="flex items-center justify-between font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="font-semibold text-secondary">Financial Times</span>
+<span>3 hours ago</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface leading-snug line-clamp-2">
+                  Nordic High-Speed Rail Corridor Receives €4.2B Cross-Border Sovereign Backing
+                </h3>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-3">
+                  Stockholm and Oslo ratify joint electrified freight and passenger transit corridor intended to bypass maritime supply chain choke points.
+                </p>
+</div>
+</div>
+<div class="p-space-lg pt-0 flex items-center gap-2">
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium transition-colors" onclick="openNewsDrawer('nordic-rail')" type="button">
+<span class="material-symbols-outlined text-[16px]">visibility</span>
+                View Details
+              </button>
+<button class="flex-1 flex items-center justify-center gap-1.5 py-2 px-3 rounded-lg bg-primary/10 hover:bg-primary text-primary hover:text-on-primary font-body-sm text-body-sm font-semibold transition-all" onclick="triggerFactCheck('Nordic High-Speed Rail Corridor Receives €4.2B Cross-Border Sovereign Backing')" type="button">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                Fact-Check
+              </button>
+</div>
+</article>
+</div>
+<!-- Row 2 of Feed: Compact Horizontal Strips -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-space-lg" id="feedStripsRow">
+<!-- Strip A -->
+<article class="feed-article-card bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md" data-category="macroeconomics" data-title="european central bank liquidity">
+<div class="flex flex-col gap-1.5 flex-1 min-w-0">
+<div class="flex items-center gap-2 font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-semibold text-secondary">Reuters</span>
+<span>•</span>
+<span>4h ago</span>
+<span>•</span>
+<span class="text-primary font-semibold">Finance &amp; Markets</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[17px] leading-snug line-clamp-2">
+                European Central Bank Signals Algorithmic Trading Liquidity Safeguards
+              </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Frankfurt regulators propose synthetic circuit-breakers across automated derivative markets to dampen cross-venue volatility surges.
+              </p>
+</div>
+<div class="flex sm:flex-col items-center gap-2 w-full sm:w-auto shrink-0">
+<button class="flex-1 sm:w-32 py-1.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium transition-colors text-center" onclick="openNewsDrawer('ecb-liquidity')" type="button">
+                View Details
+              </button>
+<button class="flex-1 sm:w-32 flex items-center justify-center gap-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold transition-colors" onclick="triggerFactCheck('European Central Bank Signals Algorithmic Trading Liquidity Safeguards')" type="button">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                Fact-Check
+              </button>
+</div>
+</article>
+<!-- Strip B -->
+<article class="feed-article-card bg-surface-container-lowest rounded-2xl p-space-md shadow-sm hover:shadow-md transition-all flex flex-col sm:flex-row items-start sm:items-center justify-between gap-space-md" data-category="infrastructure" data-title="maritime net zero fuel standards">
+<div class="flex flex-col gap-1.5 flex-1 min-w-0">
+<div class="flex items-center gap-2 font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="px-2 py-0.5 rounded bg-surface-container-high font-semibold text-secondary">BBC News</span>
+<span>•</span>
+<span>5h ago</span>
+<span>•</span>
+<span class="text-tertiary font-semibold">Maritime &amp; Trade</span>
+</div>
+<h4 class="font-headline-sm text-headline-sm text-on-surface text-[17px] leading-snug line-clamp-2">
+                International Maritime Organization Ratifies Net-Zero Fuel Standards for 2028
+              </h4>
+<p class="font-body-sm text-body-sm text-on-surface-variant line-clamp-1">
+                Global maritime delegates mandate green methanol blend quotas on commercial container fleets exceeding 5,000 gross tonnage.
+              </p>
+</div>
+<div class="flex sm:flex-col items-center gap-2 w-full sm:w-auto shrink-0">
+<button class="flex-1 sm:w-32 py-1.5 px-3 rounded-lg bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium transition-colors text-center" onclick="openNewsDrawer('imo-maritime')" type="button">
+                View Details
+              </button>
+<button class="flex-1 sm:w-32 flex items-center justify-center gap-1 py-1.5 px-3 rounded-lg bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold transition-colors" onclick="triggerFactCheck('International Maritime Organization Ratifies Net-Zero Fuel Standards for 2028')" type="button">
+<span class="material-symbols-outlined text-[16px]">shield</span>
+                Fact-Check
+              </button>
+</div>
+</article>
+</div>
+</section>
+</div>
+<!-- State B: Empty / No Results Found View (Hidden by default) -->
+<div class="hidden flex-col items-center justify-center py-space-3xl px-space-md text-center bg-surface-container-lowest rounded-2xl shadow-sm" id="emptyResultsState">
+<div class="w-16 h-16 rounded-2xl bg-surface-container-high flex items-center justify-center text-on-surface-variant mb-space-md">
+<span class="material-symbols-outlined text-[36px]">filter_alt_off</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-on-surface">No trending stories match your current filters</h3>
+<p class="font-body-md text-body-md text-on-surface-variant max-w-md mt-2 mb-space-lg">
+        Try resetting your wire feed filters, adjusting your date timeframe, or searching for broader geopolitical and economic keywords.
+      </p>
+<button class="px-5 py-2.5 rounded-xl bg-primary text-on-primary font-body-sm text-body-sm font-semibold hover:bg-primary-container transition-all shadow-sm" onclick="resetAllFilters()" type="button">
+        Reset All Filters
+      </button>
+</div>
+<!-- State C: Live Ingestion / Refreshing Spinner View (Overlay / Inline state) -->
+<div class="hidden flex-col items-center justify-center py-space-3xl bg-surface-container-lowest/80 backdrop-blur-md rounded-2xl shadow-sm gap-space-md" id="refreshingFeedState">
+<div class="relative w-14 h-14">
+<div class="absolute inset-0 rounded-full border-4 border-primary/20"></div>
+<div class="absolute inset-0 rounded-full border-4 border-primary border-t-transparent animate-spin"></div>
+</div>
+<div class="flex flex-col items-center gap-1">
+<span class="font-headline-sm text-headline-sm text-on-surface">Updating live wire feeds...</span>
+<span class="font-code-editorial text-code-editorial text-outline">Polling Bloomberg, Reuters API, AP Wire, and Financial Times RSS</span>
+</div>
+</div>
+<!-- Fact-Check Ingestion Banner / Feedback Toast -->
+<div class="fixed bottom-space-xl left-1/2 -translate-x-1/2 bg-on-background text-surface-bright px-space-lg py-3 rounded-2xl shadow-xl flex items-center gap-3 z-50 transition-all opacity-0 pointer-events-none translate-y-4" id="factCheckToast">
+<span class="material-symbols-outlined text-[20px] text-tertiary-fixed">verified_user</span>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-tertiary-fixed uppercase">Fact-Check Engine Triggered</span>
+<span class="font-body-sm text-body-sm" id="factCheckToastText">Story loaded into PressPilot editorial cross-verification pipeline.</span>
+</div>
+<button class="ml-4 text-surface-variant hover:text-surface-bright" onclick="dismissFactCheckToast()" type="button">
+<span class="material-symbols-outlined text-[18px]">close</span>
+</button>
+</div>
+</div>
+<!-- 5. NEWS DETAILS PREVIEW SLIDE-OUT DRAWER / MODAL -->
+<div class="fixed inset-0 z-50 hidden" id="newsDetailDrawer">
+<!-- Backdrop Overlay -->
+<div class="absolute inset-0 bg-on-background/40 backdrop-blur-sm transition-opacity" onclick="closeNewsDrawer()"></div>
+<!-- Slide Panel -->
+<aside class="absolute right-0 top-0 bottom-0 w-full max-w-2xl bg-surface-container-lowest shadow-2xl flex flex-col justify-between overflow-hidden transform transition-transform duration-300">
+<!-- Drawer Top Bar -->
+<div class="px-space-xl py-space-md bg-surface-container-low/70 backdrop-blur-md flex items-center justify-between shadow-xs">
+<div class="flex items-center gap-2.5">
+<div class="w-7 h-7 rounded-lg bg-primary/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+</div>
+<div class="flex flex-col">
+<span class="font-label-caps text-label-caps text-primary uppercase">Reuters Wire API</span>
+<span class="font-code-editorial text-code-editorial text-on-surface-variant">Verified Primary Wire Provider</span>
+</div>
+</div>
+<button class="w-9 h-9 rounded-xl hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" onclick="closeNewsDrawer()" title="Close Preview" type="button">
+<span class="material-symbols-outlined text-[22px]">close</span>
+</button>
+</div>
+<!-- Drawer Scrollable Content -->
+<div class="flex-1 overflow-y-auto p-space-xl flex flex-col gap-space-lg">
+<!-- Category & Time Meta -->
+<div class="flex flex-wrap items-center gap-space-sm font-code-editorial text-code-editorial text-on-surface-variant">
+<span class="px-2.5 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-medium">Energy &amp; Geopolitics</span>
+<span>•</span>
+<span>Published Oct 24, 2025</span>
+<span>•</span>
+<span>09:14 GMT</span>
+<span>•</span>
+<span>London Bureau</span>
+</div>
+<!-- Full Headline -->
+<h2 class="font-headline-md text-headline-md text-on-surface tracking-tight leading-tight" id="drawerHeadline">
+          Offshore Wind Grid Interconnects: European Sovereign Energy Race Accelerates
+        </h2>
+<!-- External Source Origin Link -->
+<div class="p-space-md rounded-xl bg-surface-container-low flex items-center justify-between">
+<div class="flex items-center gap-2 font-code-editorial text-code-editorial text-on-surface truncate">
+<span class="material-symbols-outlined text-[18px] text-primary">link</span>
+<span class="truncate">reuters.com/investigations/north-sea-grid-2025</span>
+</div>
+<a class="shrink-0 font-label-caps text-label-caps text-primary hover:underline font-semibold ml-2" href="#">Open Original</a>
+</div>
+<!-- Wire Full Transcript / Story Body -->
+<div class="flex flex-col gap-space-md font-body-md text-body-md text-on-surface leading-relaxed">
+<p>
+            BRUSSELS / LONDON — Continental transmission system operators have concluded binding cross-border capacity sharing frameworks aimed at deploying 45 gigawatts of synchronized offshore wind interconnection across the North Sea and Baltic basins by 2030. The unprecedented collaborative pact aims to build a redundant sovereign energy backbone, insulating European industrial clusters from localized supply disruptions and seasonal wholesale price spikes.
+          </p>
+<div class="p-space-md rounded-xl bg-surface-container-low/50 font-body-sm text-body-sm text-on-surface-variant flex gap-3">
+<span class="material-symbols-outlined text-primary text-[20px] shrink-0 mt-0.5">info</span>
+<span>
+<strong>Editorial Context:</strong> HVDC (High Voltage Direct Current) subsea converters currently suffer an 18-month manufacturing backlog. European operators are establishing standardized procurement syndicates to bypass individual national bidding wars.
+            </span>
+</div>
+<p>
+            However, senior engineering consortiums warn that the ambitious timeline intersects directly with acute global shortages of high-voltage direct current (HVDC) converter transformers and specialized subsea cable-laying vessels. Lead times for proprietary subsea convertor substations have expanded past 48 months, setting off competitive diplomatic jockeying between coastal member states over allocation priority.
+          </p>
+<p>
+            Under the ratified mandate, bilateral dispatch guarantees will mandate continuous power transmission during critical deficit periods, prohibiting unilateral export curtailments. Independent energy economists project that while capital expenditures will exceed €140 billion across the decade, the integrated network will permanently reduce European gas-fired peaking turbine reliance by an estimated 28 percent.
+          </p>
+</div>
+<!-- Wire Provenance Metadata Box -->
+<div class="p-space-md rounded-xl bg-surface-container-lowest shadow-sm flex flex-col gap-2">
+<span class="font-label-caps text-label-caps text-on-surface-variant uppercase tracking-wider">Wire Metadata &amp; Provenance</span>
+<div class="grid grid-cols-2 gap-2 font-code-editorial text-code-editorial text-on-surface-variant">
+<div>Transmission ID: <span class="text-on-surface">RT-WIRE-99201</span></div>
+<div>Dissemination: <span class="text-secondary font-semibold">Tier-1 Institutional</span></div>
+<div>Keywords: <span class="text-on-surface">HVDC, NorthSea, Grid2030</span></div>
+<div>Word Count: <span class="text-on-surface">428 Words</span></div>
+</div>
+</div>
+</div>
+<!-- Drawer Sticky Action Footer -->
+<div class="p-space-lg bg-surface-container-lowest shadow-[0_-4px_16px_rgba(0,0,0,0.04)] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-space-sm">
+<button class="flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container-low hover:bg-surface-container-high text-on-surface font-body-sm text-body-sm font-medium transition-colors" onclick="copyOriginalLink()" type="button">
+<span class="material-symbols-outlined text-[18px]">content_copy</span>
+<span id="copyLinkText">Copy Original Link</span>
+</button>
+<div class="flex items-center gap-space-sm flex-1 sm:justify-end">
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-semibold transition-colors" onclick="openInArticleWriter()" type="button">
+<span class="material-symbols-outlined text-[18px]">edit_note</span>
+            Open in AI Writer
+          </button>
+<button class="flex-1 sm:flex-initial flex items-center justify-center gap-1.5 px-5 py-2.5 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold shadow-[0_4px_12px_rgba(107,56,212,0.25)] transition-all" onclick="triggerFactCheck('Offshore Wind Grid Interconnects: European Sovereign Energy Race Accelerates')" type="button">
+<span class="material-symbols-outlined text-[18px]">shield</span>
+            Fact-Check in PressPilot
+          </button>
+</div>
+</div>
+</aside>
+</div>
+<!-- 6. INTERACTION & UI STATES TEST SWITCHER (Compact Dock Toolbar) -->
+<div class="fixed bottom-4 right-4 z-40 bg-surface-container-lowest/90 backdrop-blur-xl p-1.5 rounded-2xl shadow-xl flex items-center gap-1">
+<div class="px-2 py-1 flex items-center gap-1 text-on-surface-variant font-label-caps text-label-caps">
+<span class="material-symbols-outlined text-[16px] text-primary">view_carousel</span>
+<span>UI State Review:</span>
+</div>
+<button class="px-2.5 py-1 rounded-xl font-label-caps text-label-caps bg-primary text-on-primary shadow-xs transition-colors" id="stateBtnFeed" onclick="setUIState('active-feed')" type="button">
+      Active Feed
+    </button>
+<button class="px-2.5 py-1 rounded-xl font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high transition-colors" id="stateBtnSearch" onclick="setUIState('search-results')" type="button">
+      Search 'Semiconductor'
+    </button>
+<button class="px-2.5 py-1 rounded-xl font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high transition-colors" id="stateBtnEmpty" onclick="setUIState('empty-state')" type="button">
+      Empty State
+    </button>
+<button class="px-2.5 py-1 rounded-xl font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high transition-colors" id="stateBtnRefresh" onclick="setUIState('refreshing-state')" type="button">
+      Refreshing State
+    </button>
+</div>
+<!-- Inline Script for Micro-Interactions & State Reviewer -->
+<script>
+    let isAutoRefreshOn = true;
+
+    function toggleAutoRefresh() {
+      isAutoRefreshOn = !isAutoRefreshOn;
+      const label = document.getElementById('autoRefreshState');
+      if (label) {
+        label.innerText = isAutoRefreshOn ? 'ON' : 'OFF';
+        label.className = isAutoRefreshOn ? 'font-bold text-primary' : 'font-bold text-outline';
+      }
+    }
+
+    function triggerFeedRefresh() {
+      const icon = document.getElementById('refreshIcon');
+      if (icon) {
+        icon.classList.add('rotate-180');
+        setTimeout(() => icon.classList.remove('rotate-180'), 700);
+      }
+      setUIState('refreshing-state');
+      setTimeout(() => {
+        setUIState('active-feed');
+        const ts = document.getElementById('liveTimestamp');
+        if (ts) ts.innerText = 'Updated just now';
+      }, 1200);
+    }
+
+    function setUIState(state) {
+      const feedView = document.getElementById('mainFeedView');
+      const emptyView = document.getElementById('emptyResultsState');
+      const refreshingView = document.getElementById('refreshingFeedState');
+      const searchInput = document.getElementById('wireSearchInput');
+      const clearBtn = document.getElementById('clearSearchBtn');
+
+      // Buttons
+      const btns = {
+        'active-feed': document.getElementById('stateBtnFeed'),
+        'search-results': document.getElementById('stateBtnSearch'),
+        'empty-state': document.getElementById('stateBtnEmpty'),
+        'refreshing-state': document.getElementById('stateBtnRefresh')
+      };
+
+      Object.values(btns).forEach(b => {
+        if (!b) return;
+        b.className = "px-2.5 py-1 rounded-xl font-label-caps text-label-caps text-on-surface-variant hover:bg-surface-container-high transition-colors";
+      });
+
+      if (btns[state]) {
+        btns[state].className = "px-2.5 py-1 rounded-xl font-label-caps text-label-caps bg-primary text-on-primary shadow-xs transition-colors";
+      }
+
+      if (state === 'active-feed') {
+        feedView.classList.remove('hidden');
+        emptyView.classList.add('hidden');
+        refreshingView.classList.add('hidden');
+        if (searchInput) searchInput.value = '';
+        if (clearBtn) clearBtn.classList.add('hidden');
+        filterGridCards('');
+      } else if (state === 'search-results') {
+        feedView.classList.remove('hidden');
+        emptyView.classList.add('hidden');
+        refreshingView.classList.add('hidden');
+        if (searchInput) searchInput.value = 'Semiconductor';
+        if (clearBtn) clearBtn.classList.remove('hidden');
+        filterGridCards('semiconductor');
+      } else if (state === 'empty-state') {
+        feedView.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+        refreshingView.classList.add('hidden');
+      } else if (state === 'refreshing-state') {
+        feedView.classList.add('hidden');
+        emptyView.classList.add('hidden');
+        refreshingView.classList.remove('hidden');
+      }
+    }
+
+    function handleSearchInput(query) {
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) {
+        if (query.trim().length > 0) {
+          clearBtn.classList.remove('hidden');
+        } else {
+          clearBtn.classList.add('hidden');
+        }
+      }
+      filterGridCards(query.toLowerCase());
+    }
+
+    function clearSearchFilter() {
+      const input = document.getElementById('wireSearchInput');
+      if (input) input.value = '';
+      const clearBtn = document.getElementById('clearSearchBtn');
+      if (clearBtn) clearBtn.classList.add('hidden');
+      filterGridCards('');
+    }
+
+    function filterGridCards(keyword) {
+      const cards = document.querySelectorAll('.feed-article-card');
+      let visibleCount = 0;
+      cards.forEach(card => {
+        const title = card.getAttribute('data-title') || '';
+        const cat = card.getAttribute('data-category') || '';
+        if (!keyword || title.includes(keyword) || cat.includes(keyword)) {
+          card.classList.remove('hidden');
+          visibleCount++;
+        } else {
+          card.classList.add('hidden');
+        }
+      });
+
+      const badge = document.getElementById('articleCountBadge');
+      if (badge) {
+        badge.innerText = `${visibleCount} Stories Live`;
+      }
+
+      const emptyView = document.getElementById('emptyResultsState');
+      const feedView = document.getElementById('mainFeedView');
+
+      if (visibleCount === 0 && keyword) {
+        feedView.classList.add('hidden');
+        emptyView.classList.remove('hidden');
+      } else {
+        feedView.classList.remove('hidden');
+        emptyView.classList.add('hidden');
+      }
+    }
+
+    function removeFilterPill(btn) {
+      const pill = btn.parentElement;
+      if (pill) pill.remove();
+    }
+
+    function resetAllFilters() {
+      const cat = document.getElementById('categoryFilter');
+      const src = document.getElementById('sourceFilter');
+      const dt = document.getElementById('dateFilter');
+      const srt = document.getElementById('sortFilter');
+      if (cat) cat.value = 'all';
+      if (src) src.value = 'all';
+      if (dt) dt.value = '24h';
+      if (srt) srt.value = 'latest';
+      clearSearchFilter();
+      setUIState('active-feed');
+    }
+
+    function applyFilters() {
+      triggerFeedRefresh();
+    }
+
+    function openNewsDrawer(storyId) {
+      const drawer = document.getElementById('newsDetailDrawer');
+      if (drawer) {
+        drawer.classList.remove('hidden');
+        document.body.style.overflow = 'hidden';
+      }
+    }
+
+    function closeNewsDrawer() {
+      const drawer = document.getElementById('newsDetailDrawer');
+      if (drawer) {
+        drawer.classList.add('hidden');
+        document.body.style.overflow = '';
+      }
+    }
+
+    let toastTimeout;
+    function triggerFactCheck(headline) {
+      const toast = document.getElementById('factCheckToast');
+      const toastText = document.getElementById('factCheckToastText');
+      if (toast && toastText) {
+        toastText.innerText = `"${headline.substring(0, 52)}..." sent to verification queue.`;
+        toast.classList.remove('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          dismissFactCheckToast();
+        }, 4000);
+      }
+    }
+
+    function dismissFactCheckToast() {
+      const toast = document.getElementById('factCheckToast');
+      if (toast) {
+        toast.classList.add('opacity-0', 'pointer-events-none', 'translate-y-4');
+        toast.classList.remove('opacity-100', 'translate-y-0');
+      }
+    }
+
+    function copyOriginalLink() {
+      const label = document.getElementById('copyLinkText');
+      if (label) {
+        label.innerText = 'Copied to Clipboard!';
+        setTimeout(() => {
+          label.innerText = 'Copy Original Link';
+        }, 2000);
+      }
+    }
+
+    function openInArticleWriter() {
+      closeNewsDrawer();
+      triggerFactCheck('Offshore Wind Grid Interconnects (Drafting in AI Writer)');
+    }
+
+    // Escape key closes modal drawer
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeNewsDrawer();
+    });
+  </script>
+</div></main></div><div aria-labelledby="factCheckModalTitle" aria-modal="true" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-on-background/40 backdrop-blur-sm overflow-y-auto" id="factCheckResultModal" role="dialog"><div class="relative w-full max-w-2xl bg-surface-container-lowest rounded-2xl shadow-2xl border border-outline-variant/50 overflow-hidden my-6 transition-all"><div class="px-space-lg py-space-md bg-surface-container-low/70 backdrop-blur-md flex items-center justify-between border-b border-surface-container-highest/60"><div class="flex items-center gap-2.5"><div class="w-8 h-8 rounded-xl bg-primary/10 flex items-center justify-center text-primary"><span class="material-symbols-outlined text-[20px]">verified</span></div><div><h2 class="font-headline-sm text-headline-sm text-on-surface tracking-tight leading-snug" id="factCheckModalTitle">Fact-Check Results</h2><p class="font-code-editorial text-code-editorial text-on-surface-variant">AI-powered verification of this news story</p></div></div><button aria-label="Close modal" class="w-8 h-8 rounded-xl hover:bg-surface-container-high flex items-center justify-center text-on-surface-variant hover:text-on-surface transition-colors" onclick="document.getElementById('factCheckResultModal').classList.add('hidden')" type="button"><span class="material-symbols-outlined text-[20px]">close</span></button></div><div class="p-space-lg max-h-[75vh] overflow-y-auto flex flex-col gap-space-md"><div class="p-3.5 rounded-xl bg-surface-container-low/60 border border-surface-container-highest/60 flex flex-col gap-1.5"><div class="flex flex-wrap items-center gap-2 font-code-editorial text-code-editorial text-on-surface-variant"><span class="px-2 py-0.5 rounded-full bg-secondary-container/60 text-on-secondary-container font-medium">Energy &amp; Geopolitics</span><span>•</span><span class="font-semibold text-secondary">Reuters Energy Bureau</span><span>•</span><span>Oct 24, 2025 • 09:30 CET</span></div><h3 class="font-headline-sm text-[16px] text-on-surface leading-snug font-semibold">Offshore Wind Grid Interconnects: European Sovereign Energy Race Accelerates</h3></div><div class="grid grid-cols-1 sm:grid-cols-12 gap-3 items-stretch"><div class="sm:col-span-6 p-4 rounded-xl bg-secondary-container/30 border border-secondary-container/70 flex flex-col justify-between"><div class="flex items-center justify-between mb-2"><span class="font-label-caps text-label-caps uppercase tracking-wider text-on-secondary-container">Status Verdict</span><span class="material-symbols-outlined text-secondary text-[22px]">verified_user</span></div><div class="flex items-center gap-2.5"><span class="w-3 h-3 rounded-full bg-secondary shrink-0"></span><span class="font-headline-sm text-[19px] font-bold text-on-secondary-fixed-variant leading-none">Verified – True</span></div><p class="font-body-sm text-body-sm text-on-secondary-container mt-2">Claims independently substantiated by accredited EU regulatory filings.</p></div><div class="sm:col-span-6 p-4 rounded-xl bg-surface-container-low border border-surface-container-highest/60 flex flex-col justify-between"><div class="flex items-center justify-between mb-1"><span class="font-label-caps text-label-caps uppercase tracking-wider text-on-surface-variant">Reliability Score</span><span class="font-headline-sm text-[19px] font-bold text-primary">87%</span></div><div class="w-full h-2 rounded-full bg-surface-container-highest overflow-hidden mb-2"><div class="h-full rounded-full bg-primary transition-all" style="width: 87%"></div></div><p class="font-code-editorial text-[11px] leading-tight text-on-surface-variant">Score represents PressPilot AI's algorithmic assessment of corroborating evidence across accredited wire repositories.</p></div></div><div class="flex flex-col gap-2.5 pt-1"><div class="flex items-center justify-between"><div class="flex items-center gap-2"><span class="font-headline-sm text-[15px] font-bold text-on-surface">Trusted Sources</span><span class="px-2 py-0.5 rounded-full bg-surface-container-highest text-on-surface-variant font-label-caps text-label-caps">3 Corroborating Wire Reports</span></div><span class="font-code-editorial text-[11px] text-outline">Verified Cross-Index</span></div><div class="flex flex-col gap-2"><div class="p-3 rounded-xl bg-surface-container-lowest border border-surface-container-highest flex flex-col gap-1.5 hover:shadow-xs transition-shadow"><div class="flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm font-semibold text-on-surface">European Commission Directorate-General for Energy</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/70 text-on-secondary-container font-label-caps text-[10px]"><span class="material-symbols-outlined text-[13px]">check_circle</span>Supports claim</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Official bilateral memorandum signed between North Sea transmission operators confirming €45B interconnect target schedule.</p><div class="flex justify-end pt-0.5"><a class="inline-flex items-center gap-1 font-label-caps text-label-caps text-primary hover:underline font-semibold" href="#"><span>View Source</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div></div><div class="p-3 rounded-xl bg-surface-container-lowest border border-surface-container-highest flex flex-col gap-1.5 hover:shadow-xs transition-shadow"><div class="flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm font-semibold text-on-surface">Bloomberg Energy Intelligence Desk</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-secondary-container/70 text-on-secondary-container font-label-caps text-[10px]"><span class="material-symbols-outlined text-[13px]">check_circle</span>Supports claim</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Cross-checks manufacturing contracts for HVDC subsea cabling matching reported 45GW grid capacity commitments.</p><div class="flex justify-end pt-0.5"><a class="inline-flex items-center gap-1 font-label-caps text-label-caps text-primary hover:underline font-semibold" href="#"><span>View Source</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div></div><div class="p-3 rounded-xl bg-surface-container-lowest border border-surface-container-highest flex flex-col gap-1.5 hover:shadow-xs transition-shadow"><div class="flex items-center justify-between gap-2"><span class="font-body-sm text-body-sm font-semibold text-on-surface">Independent Grid Reliability Forum</span><span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-surface-container-high text-on-surface-variant font-label-caps text-[10px]"><span class="material-symbols-outlined text-[13px]">info</span>Contextual Nuance</span></div><p class="font-body-sm text-body-sm text-on-surface-variant">Notes potential 14-month supply chain delay on specialized subsea converter stations not reflected in early wire drafts.</p><div class="flex justify-end pt-0.5"><a class="inline-flex items-center gap-1 font-label-caps text-label-caps text-primary hover:underline font-semibold" href="#"><span>View Source</span><span class="material-symbols-outlined text-[14px]">arrow_forward</span></a></div></div></div></div></div><div class="px-space-lg py-space-md bg-surface-container-low/70 border-t border-surface-container-highest/60 flex items-center justify-between gap-3"><button class="font-body-sm text-body-sm text-primary hover:text-on-primary-fixed-variant font-semibold underline underline-offset-4" onclick="openNewsDrawer('offshore-wind'); document.getElementById('factCheckResultModal').classList.add('hidden');" type="button">View Full Article</button><div class="flex items-center gap-2"><button class="px-4 py-2 rounded-xl bg-surface-container-high hover:bg-surface-container-highest text-on-surface font-body-sm text-body-sm font-medium transition-colors" onclick="document.getElementById('factCheckResultModal').classList.add('hidden')" type="button">Close</button><button class="px-4 py-2 rounded-xl bg-primary hover:bg-primary-container text-on-primary font-body-sm text-body-sm font-semibold shadow-xs transition-colors flex items-center gap-1.5" onclick="document.getElementById('factCheckResultModal').classList.add('hidden')" type="button"><span class="material-symbols-outlined text-[16px]">file_download</span><span>Export Report</span></button></div></div></div></div></body></html>

@@ -2,7 +2,7 @@
 import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, expect, it } from 'vitest'
 import i18n from '../../../i18n/config.js'
-import AccountSecurity from '../views/AccountSecurity.jsx'
+import AccountSecurity from '../views/components/AccountSecurity.jsx'
 
 afterEach(async () => {
   cleanup()

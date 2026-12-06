@@ -4,7 +4,7 @@ import { afterEach, expect, it, vi } from 'vitest'
 import { MemoryRouter } from 'react-router-dom'
 import i18n from '../../../i18n/config.js'
 import { demoNewsServices } from '../services/mockNewsService.js'
-import TrendingNewsPage from '../views/TrendingNewsPage.jsx'
+import TrendingNewsPage from '../views/pages/TrendingNewsPage.jsx'
 
 afterEach(() => {
   cleanup()

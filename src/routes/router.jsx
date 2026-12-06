@@ -12,34 +12,38 @@ import NotFoundPage from './NotFoundPage.jsx'
 const publicRoutes = [
   {
     path: '/',
-    lazy: async () => ({ Component: (await import('../features/landing/views/LandingPage.jsx')).default }),
+    lazy: async () => ({ Component: (await import('../features/landing/views/pages/LandingPage.jsx')).default }),
   },
   {
     path: '/login',
-    lazy: async () => ({ Component: (await import('../features/auth/views/LoginPage.jsx')).default }),
+    lazy: async () => ({ Component: (await import('../features/auth/views/pages/LoginPage.jsx')).default }),
   },
   {
     path: '/register',
-    lazy: async () => ({ Component: (await import('../features/auth/views/RegisterPage.jsx')).default }),
+    lazy: async () => ({ Component: (await import('../features/auth/views/pages/RegisterPage.jsx')).default }),
   },
 ]
 
 const profile = {
   path: '/profile',
-  lazy: async () => ({ Component: (await import('../features/profile/views/ProfilePage.jsx')).default }),
+  lazy: async () => ({ Component: (await import('../features/profile/views/pages/ProfilePage.jsx')).default }),
 }
 const explore = {
   path: explorePath,
-  lazy: async () => ({ Component: (await import('../features/explore/views/ExplorePlatformPage.jsx')).default }),
+  lazy: async () => ({
+    Component: (await import('../features/explore/views/pages/ExplorePlatformPage.jsx')).default,
+  }),
 }
 const articleDetails = {
   path: articleDetailsRoute,
-  lazy: async () => ({ Component: (await import('../features/articles/views/ArticleDetailsPage.jsx')).default }),
+  lazy: async () => ({
+    Component: (await import('../features/articles/views/pages/ArticleDetailsPage.jsx')).default,
+  }),
 }
 const journalistProfile = {
   path: journalistRoute,
   lazy: async () => ({
-    Component: (await import('../features/journalists/views/JournalistProfilePage.jsx')).default,
+    Component: (await import('../features/journalists/views/pages/JournalistProfilePage.jsx')).default,
   }),
 }
 
@@ -76,36 +80,42 @@ export const router = createBrowserRouter([
         path,
         handle: { fullWidth: true },
         lazy: async () => ({
-          Component: (await import('../features/articles/editor/views/ArticleWriterPage.jsx')).default,
+          Component: (await import('../features/articles/editor/views/pages/ArticleWriterPage.jsx')).default,
         }),
       })),
       {
         path: '/admin',
         lazy: async () => ({
-          Component: (await import('../features/admin/views/AdminDashboardPage.jsx')).default,
+          Component: (await import('../features/admin/views/pages/AdminDashboardPage.jsx')).default,
         }),
       },
       profile,
       explore,
       {
         path: '/dashboard',
-        lazy: async () => ({ Component: (await import('../features/dashboard/views/DashboardPage.jsx')).default }),
+        lazy: async () => ({
+          Component: (await import('../features/dashboard/views/pages/DashboardPage.jsx')).default,
+        }),
       },
       articleDetails,
       {
         path: '/my-articles',
-        lazy: async () => ({ Component: (await import('../features/articles/views/MyArticlesPage.jsx')).default }),
+        lazy: async () => ({
+          Component: (await import('../features/articles/views/pages/MyArticlesPage.jsx')).default,
+        }),
       },
       journalistProfile,
       {
         path: '/sources',
         lazy: async () => ({
-          Component: (await import('../features/sources/views/SourceManagementPage.jsx')).default,
+          Component: (await import('../features/sources/views/pages/SourceManagementPage.jsx')).default,
         }),
       },
       {
         path: '/trending',
-        lazy: async () => ({ Component: (await import('../features/news/views/TrendingNewsPage.jsx')).default }),
+        lazy: async () => ({
+          Component: (await import('../features/news/views/pages/TrendingNewsPage.jsx')).default,
+        }),
       },
     ],
   },

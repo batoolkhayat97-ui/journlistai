@@ -5,8 +5,8 @@ import { articlesSlice, mockArticlePublished } from '../../articles/models/artic
 import { renderToStaticMarkup } from 'react-dom/server'
 import { MemoryRouter, Route, Routes } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
-import JournalistProfilePage from '../views/JournalistProfilePage.jsx'
-import PublishedArticles from '../views/PublishedArticles.jsx'
+import JournalistProfilePage from '../views/pages/JournalistProfilePage.jsx'
+import PublishedArticles from '../views/components/PublishedArticles.jsx'
 
 function createArticleStore() {
   return configureStore({ reducer: { articles: articlesSlice.reducer, journalists: journalistsSlice.reducer } })

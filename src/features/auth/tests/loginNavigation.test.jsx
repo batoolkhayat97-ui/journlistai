@@ -2,8 +2,8 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { createMemoryRouter, RouterProvider } from 'react-router-dom'
 import { expect, it, vi } from 'vitest'
 import { router as routes } from '../../../routes/router.jsx'
-import LoginPage from '../views/LoginPage.jsx'
-import RegisterPage from '../views/RegisterPage.jsx'
+import LoginPage from '../views/pages/LoginPage.jsx'
+import RegisterPage from '../views/pages/RegisterPage.jsx'
 
 vi.mock('react-router-dom', async (importOriginal) => ({
   ...(await importOriginal()),

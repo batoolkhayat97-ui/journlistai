@@ -1,6 +1,6 @@
 import { renderToStaticMarkup } from 'react-dom/server'
 import { expect, it } from 'vitest'
-import ArticlePreview from '../views/ArticlePreview.jsx'
+import ArticlePreview from '../views/components/ArticlePreview.jsx'
 
 const article = { title: 'An editorial article', summary: 'The saved summary', category: 'policy' }
 const text = (value) => ({ type: 'text', text: value })

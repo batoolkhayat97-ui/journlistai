@@ -44,6 +44,7 @@
 ## Frontend Architecture
 
 - Organize substantial features around models, views, controllers, and services. Keep models independent of React rendering and controllers. Models own domain rules, schemas, selectors, and reducers.
+- In substantial features, put routed views in `views/pages/` and feature-specific UI in `views/components/`. Keep small features flat when nesting would add no useful distinction.
 - Keep views declarative. Controllers coordinate application workflows, model updates, navigation, and calls to services. Services own infrastructure and interactions with external systems.
 - Prefer focused hooks and plain functions. Introduce structure when it clarifies ownership. Put route builders under routes, shared identity and URL validation under utils, and source-policy rules in the sources model. Views should consume controller data when the controller already reads the relevant store state.
 - Use PascalCase for JSX components and their filenames, camelCase for JavaScript functions and domain modules, a use prefix for hooks, and lowercase directory names. Use .jsx for JSX and .js for plain JavaScript.

@@ -5,8 +5,6 @@ src/
   app/
     mockWorkspace.js
     store.js
-  assets/
-    .gitkeep
   components/
     layout/
       .gitkeep
@@ -47,12 +45,14 @@ src/
       tests/
         adminDashboard.test.jsx
       views/
-        AdminDashboardPage.jsx
-        AdminOverview.jsx
-        DeleteJournalistDialog.jsx
-        JournalistForm.jsx
-        JournalistFormDrawer.jsx
-        JournalistManagementTable.jsx
+        components/
+          AdminOverview.jsx
+          DeleteJournalistDialog.jsx
+          JournalistForm.jsx
+          JournalistFormDrawer.jsx
+          JournalistManagementTable.jsx
+        pages/
+          AdminDashboardPage.jsx
     articles/
       controllers/
         articleDetailsRoute.js
@@ -80,18 +80,20 @@ src/
           ArticleWriterPage.test.jsx
           mockWriterService.test.js
         views/
-          AIAssistantPanel.jsx
-          ArticleEditor.jsx
-          ArticleExportDialog.jsx
-          ArticleWriterPage.jsx
-          ChatMessage.jsx
-          CitationPanel.jsx
-          EditorHeader.jsx
-          EditorSourcesPanel.jsx
-          FormattingToolbar.jsx
-          ReferenceForm.jsx
-          SubjectivityLegend.jsx
-          TranscriptPanel.jsx
+          components/
+            AIAssistantPanel.jsx
+            ArticleEditor.jsx
+            ArticleExportDialog.jsx
+            ChatMessage.jsx
+            CitationPanel.jsx
+            EditorHeader.jsx
+            EditorSourcesPanel.jsx
+            FormattingToolbar.jsx
+            ReferenceForm.jsx
+            SubjectivityLegend.jsx
+            TranscriptPanel.jsx
+          pages/
+            ArticleWriterPage.jsx
       models/
         articleCategories.js
         articleSelectors.js
@@ -104,23 +106,25 @@ src/
         ArticlePreview.test.jsx
         articleWorkspace.test.jsx
       views/
-        ArticleAuthorCard.jsx
-        ArticleContentRenderer.jsx
-        ArticleDetailsHeader.jsx
-        ArticleDetailsLink.jsx
-        ArticleDetailsPage.jsx
-        ArticleFilterToolbar.jsx
-        ArticleOverview.jsx
-        ArticlePreview.jsx
-        ArticlePreviewContent.jsx
-        ArticleReferences.jsx
-        ArticleRowActions.jsx
-        ArticlesTable.jsx
-        ArticleStatusBadge.jsx
-        ArticleStatusTabs.jsx
-        MyArticlesPage.jsx
-        PublishArticleDialog.jsx
-        PublishedArticleCard.jsx
+        components/
+          ArticleAuthorCard.jsx
+          ArticleContentRenderer.jsx
+          ArticleDetailsHeader.jsx
+          ArticleDetailsLink.jsx
+          ArticleFilterToolbar.jsx
+          ArticleOverview.jsx
+          ArticlePreview.jsx
+          ArticlePreviewContent.jsx
+          ArticleReferences.jsx
+          ArticleRowActions.jsx
+          ArticlesTable.jsx
+          ArticleStatusBadge.jsx
+          ArticleStatusTabs.jsx
+          PublishArticleDialog.jsx
+          PublishedArticleCard.jsx
+        pages/
+          ArticleDetailsPage.jsx
+          MyArticlesPage.jsx
       widgets.js
     auth/
       controllers/
@@ -141,27 +145,31 @@ src/
         passwordStrength.test.js
         registrationSchema.test.js
       views/
-        LoginForm.jsx
-        LoginPage.jsx
-        LoginShowcase.jsx
-        OnboardingModuleCard.jsx
-        OnboardingShowcase.jsx
-        PasswordStrengthMeter.jsx
-        RegisterPage.jsx
-        RegistrationForm.jsx
+        components/
+          LoginForm.jsx
+          LoginShowcase.jsx
+          OnboardingModuleCard.jsx
+          OnboardingShowcase.jsx
+          PasswordStrengthMeter.jsx
+          RegistrationForm.jsx
+        pages/
+          LoginPage.jsx
+          RegisterPage.jsx
     dashboard/
       controllers/
         useDashboard.js
       tests/
         dashboard.test.jsx
       views/
-        dashboardActions.js
-        DashboardArticles.jsx
-        DashboardPage.jsx
-        DashboardSection.jsx
-        DashboardTrendingNews.jsx
-        QuickActionCard.jsx
-        WelcomeBanner.jsx
+        components/
+          dashboardActions.js
+          DashboardArticles.jsx
+          DashboardSection.jsx
+          DashboardTrendingNews.jsx
+          QuickActionCard.jsx
+          WelcomeBanner.jsx
+        pages/
+          DashboardPage.jsx
     explore/
       controllers/
         useExploreDirectory.js
@@ -171,12 +179,14 @@ src/
         exploreFilters.test.js
         ExplorePlatformPage.test.jsx
       views/
-        ExploreArticleResults.jsx
-        ExploreFilterToolbar.jsx
-        ExploreHeader.jsx
-        ExplorePlatformPage.jsx
-        ExploreTabs.jsx
-        JournalistDirectory.jsx
+        components/
+          ExploreArticleResults.jsx
+          ExploreFilterToolbar.jsx
+          ExploreHeader.jsx
+          ExploreTabs.jsx
+          JournalistDirectory.jsx
+        pages/
+          ExplorePlatformPage.jsx
     journalists/
       controllers/
         useJournalistProfile.js
@@ -188,22 +198,26 @@ src/
         JournalistProfilePage.test.jsx
         publishedArticleFilters.test.js
       views/
-        JournalistProfileHeader.jsx
-        JournalistProfilePage.jsx
-        PublishedArticles.jsx
+        components/
+          JournalistProfileHeader.jsx
+          PublishedArticles.jsx
+        pages/
+          JournalistProfilePage.jsx
     landing/
       tests/
         landingNavigation.test.jsx
       views/
-        CallToActionSection.jsx
-        EditorialControlSection.jsx
-        EditorialWorkflowPreview.jsx
-        FeaturesSection.jsx
-        HeroSection.jsx
-        HowItWorksSection.jsx
-        landingContent.js
-        LandingPage.jsx
-        PreviewRows.jsx
+        components/
+          CallToActionSection.jsx
+          EditorialControlSection.jsx
+          EditorialWorkflowPreview.jsx
+          FeaturesSection.jsx
+          HeroSection.jsx
+          HowItWorksSection.jsx
+          landingContent.js
+          PreviewRows.jsx
+        pages/
+          LandingPage.jsx
     news/
       controllers/
         useFactCheckEvidence.js
@@ -220,17 +234,19 @@ src/
         filterNews.test.js
         TrendingNewsPage.test.jsx
       views/
-        CategoryFilter.jsx
-        FactCheckModal.jsx
-        FeaturedNewsCard.jsx
-        IngestionMonitor.jsx
-        NewsCard.jsx
-        NewsCardParts.jsx
-        NewsDetailsDialog.jsx
-        NewsDialogs.jsx
-        NewsGrid.jsx
-        NewsToolbar.jsx
-        TrendingNewsPage.jsx
+        components/
+          CategoryFilter.jsx
+          FactCheckModal.jsx
+          FeaturedNewsCard.jsx
+          IngestionMonitor.jsx
+          NewsCard.jsx
+          NewsCardParts.jsx
+          NewsDetailsDialog.jsx
+          NewsDialogs.jsx
+          NewsGrid.jsx
+          NewsToolbar.jsx
+        pages/
+          TrendingNewsPage.jsx
       widgets.js
     profile/
       controllers/
@@ -248,13 +264,15 @@ src/
         profileSchemas.test.js
         profileSlice.test.js
       views/
-        AccountSecurity.jsx
-        FormActions.jsx
-        formLayout.js
-        ProfessionalInformation.jsx
-        ProfileInformation.jsx
-        ProfilePage.jsx
-        ProfilePhoto.jsx
+        components/
+          AccountSecurity.jsx
+          FormActions.jsx
+          formLayout.js
+          ProfessionalInformation.jsx
+          ProfileInformation.jsx
+          ProfilePhoto.jsx
+        pages/
+          ProfilePage.jsx
     sources/
       controllers/
         useSourceDirectory.js
@@ -271,16 +289,16 @@ src/
         SourceFormDrawer.test.jsx
         sources.test.js
       views/
-        DeleteSourceDialog.jsx
-        SourceFormDrawer.jsx
-        SourceManagementPage.jsx
-        SourcePagination.jsx
-        SourceStats.jsx
-        SourceTable.jsx
-        SourceTabs.jsx
-        SourceToolbar.jsx
-    .gitkeep
-  hooks/
+        components/
+          DeleteSourceDialog.jsx
+          SourceFormDrawer.jsx
+          SourcePagination.jsx
+          SourceStats.jsx
+          SourceTable.jsx
+          SourceTabs.jsx
+          SourceToolbar.jsx
+        pages/
+          SourceManagementPage.jsx
     .gitkeep
   i18n/
     locales/
@@ -312,9 +330,6 @@ src/
         validation.json
     config.js
     config.test.jsx
-  mocks/
-    .gitkeep
-  pages/
   routes/
     discoveryPaths.js
     NotFoundPage.jsx
@@ -323,8 +338,6 @@ src/
     router.jsx
     visitorRoutes.test.jsx
     writerPaths.js
-  services/
-    .gitkeep
   styles/
     index.css
   utils/

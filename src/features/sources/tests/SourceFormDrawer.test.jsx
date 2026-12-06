@@ -4,9 +4,9 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { cleanup, waitFor } from '@testing-library/react'
 import { configureStore } from '@reduxjs/toolkit'
 import { Provider } from 'react-redux'
-import SourceManagementPage from '../views/SourceManagementPage.jsx'
+import SourceManagementPage from '../views/pages/SourceManagementPage.jsx'
 import i18n from '../../../i18n/config.js'
-import SourceFormDrawer from '../views/SourceFormDrawer.jsx'
+import SourceFormDrawer from '../views/components/SourceFormDrawer.jsx'
 import { sourcesSlice } from '../models/sourcesSlice.js'
 
 beforeEach(() => {
