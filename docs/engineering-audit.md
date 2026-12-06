@@ -92,7 +92,7 @@ Across the substantial features, 13 route page modules moved to `views/pages/`, 
 
 The import review found every JavaScript and JSX module reachable from the application entry point or a test. No production modules were removed. The empty `src/pages` directory and the unused placeholder folders `src/assets`, `src/hooks`, `src/mocks`, and `src/services` were removed. The four placeholder files were zero-byte `.gitkeep` entries.
 
-The updated [source tree](source-tree.md) shows the new locations. The architecture and SOLID documents link to the relocated files.
+The updated [source tree](source-tree.md) shows the new locations. The architecture and SOLID documents link to the relocated files. ESLint, Prettier, Vitest, coverage, and the production build passed after relocation. A syntax-tree comparison of all 229 JavaScript and JSX files found no changes beyond module paths and formatting.
 
 ## Deferred browser verification
 

@@ -15,8 +15,8 @@ From the final Vitest V8 coverage run. Branch entries identify the branch line a
 | [src/components/ui/Pagination.jsx](../src/components/ui/Pagination.jsx) | 22, 36 | 22, 36 | — |
 | [src/features/admin/controllers/useJournalistDirectory.js](../src/features/admin/controllers/useJournalistDirectory.js) | — | — | 37.2, 49.1, 50.2 |
 | [src/features/admin/controllers/useJournalistForm.js](../src/features/admin/controllers/useJournalistForm.js) | 26, 27 | — | 25.1, 26.1, 26.2 |
-| [src/features/admin/views/pages/AdminDashboardPage.jsx](../src/features/admin/views/pages/AdminDashboardPage.jsx) | — | — | 45.1, 46.1, 48.1, 49.1 |
 | [src/features/admin/views/components/JournalistForm.jsx](../src/features/admin/views/components/JournalistForm.jsx) | — | — | 66.2 |
+| [src/features/admin/views/pages/AdminDashboardPage.jsx](../src/features/admin/views/pages/AdminDashboardPage.jsx) | — | — | 45.1, 46.1, 48.1, 49.1 |
 | [src/features/articles/controllers/useArticleWorkspace.js](../src/features/articles/controllers/useArticleWorkspace.js) | 29, 33, 34, 35 | 28, 32 | 33.1, 33.2, 33.1, 33.2 |
 | [src/features/articles/editor/controllers/suggestionSelection.js](../src/features/articles/editor/controllers/suggestionSelection.js) | 29 | — | 8.1, 28.1 |
 | [src/features/articles/editor/controllers/useArticleEditor.js](../src/features/articles/editor/controllers/useArticleEditor.js) | 64, 65, 66 | 62 | 64.1, 64.2 |
@@ -33,7 +33,6 @@ From the final Vitest V8 coverage run. Branch entries identify the branch line a
 | [src/features/articles/editor/views/components/AIAssistantPanel.jsx](../src/features/articles/editor/views/components/AIAssistantPanel.jsx) | 46, 74 | 46, 74 | 64.2, 65.2 |
 | [src/features/articles/editor/views/components/ArticleEditor.jsx](../src/features/articles/editor/views/components/ArticleEditor.jsx) | 41 | 41 | 11.2 |
 | [src/features/articles/editor/views/components/ArticleExportDialog.jsx](../src/features/articles/editor/views/components/ArticleExportDialog.jsx) | 22, 23 | 22, 23 | 16.2 |
-| [src/features/articles/editor/views/pages/ArticleWriterPage.jsx](../src/features/articles/editor/views/pages/ArticleWriterPage.jsx) | 80, 95, 130 | 80, 95, 130 | 173.2 |
 | [src/features/articles/editor/views/components/ChatMessage.jsx](../src/features/articles/editor/views/components/ChatMessage.jsx) | — | — | 16.1, 18.1 |
 | [src/features/articles/editor/views/components/CitationPanel.jsx](../src/features/articles/editor/views/components/CitationPanel.jsx) | — | — | 32.3, 45.2 |
 | [src/features/articles/editor/views/components/EditorHeader.jsx](../src/features/articles/editor/views/components/EditorHeader.jsx) | 77 | 77 | — |
@@ -42,17 +41,18 @@ From the final Vitest V8 coverage run. Branch entries identify the branch line a
 | [src/features/articles/editor/views/components/ReferenceForm.jsx](../src/features/articles/editor/views/components/ReferenceForm.jsx) | 28, 29, 30, 31 | 27, 28 | 29.1, 29.2, 59.2, 67.2 |
 | [src/features/articles/editor/views/components/SubjectivityLegend.jsx](../src/features/articles/editor/views/components/SubjectivityLegend.jsx) | — | — | 15.2, 18.2, 23.1, 26.2 |
 | [src/features/articles/editor/views/components/TranscriptPanel.jsx](../src/features/articles/editor/views/components/TranscriptPanel.jsx) | 59 | 59 | 43.2 |
+| [src/features/articles/editor/views/pages/ArticleWriterPage.jsx](../src/features/articles/editor/views/pages/ArticleWriterPage.jsx) | 80, 95, 130 | 80, 95, 130 | 173.2 |
 | [src/features/articles/models/articleWorkspace.js](../src/features/articles/models/articleWorkspace.js) | 12 | — | 8.2, 56.2 |
 | [src/features/articles/views/components/ArticleContentRenderer.jsx](../src/features/articles/views/components/ArticleContentRenderer.jsx) | — | — | 33.2, 34.2 |
 | [src/features/articles/views/components/ArticleDetailsHeader.jsx](../src/features/articles/views/components/ArticleDetailsHeader.jsx) | — | — | 28.2, 29.2 |
-| [src/features/articles/views/pages/ArticleDetailsPage.jsx](../src/features/articles/views/pages/ArticleDetailsPage.jsx) | 18 | 18 | 14.1, 17.2 |
 | [src/features/articles/views/components/ArticleFilterToolbar.jsx](../src/features/articles/views/components/ArticleFilterToolbar.jsx) | 39, 57, 69 | 39, 57, 69 | — |
 | [src/features/articles/views/components/ArticlePreview.jsx](../src/features/articles/views/components/ArticlePreview.jsx) | — | — | 18.2 |
 | [src/features/articles/views/components/ArticleReferences.jsx](../src/features/articles/views/components/ArticleReferences.jsx) | — | — | 31.2 |
 | [src/features/articles/views/components/ArticleRowActions.jsx](../src/features/articles/views/components/ArticleRowActions.jsx) | 42 | 42 | 34.2 |
 | [src/features/articles/views/components/ArticlesTable.jsx](../src/features/articles/views/components/ArticlesTable.jsx) | 25 | — | 24.1 |
-| [src/features/articles/views/pages/MyArticlesPage.jsx](../src/features/articles/views/pages/MyArticlesPage.jsx) | 59, 61, 79, 93, 94, 96 | 59, 61, 79, 93, 94, 96 | 81.2, 95.2 |
 | [src/features/articles/views/components/PublishedArticleCard.jsx](../src/features/articles/views/components/PublishedArticleCard.jsx) | 33 | 33 | 49.2, 52.2 |
+| [src/features/articles/views/pages/ArticleDetailsPage.jsx](../src/features/articles/views/pages/ArticleDetailsPage.jsx) | 18 | 18 | 14.1, 17.2 |
+| [src/features/articles/views/pages/MyArticlesPage.jsx](../src/features/articles/views/pages/MyArticlesPage.jsx) | 59, 61, 79, 93, 94, 96 | 59, 61, 79, 93, 94, 96 | 81.2, 95.2 |
 | [src/features/auth/controllers/useFormSubmission.js](../src/features/auth/controllers/useFormSubmission.js) | — | — | 21.1, 25.2 |
 | [src/features/dashboard/views/components/DashboardArticles.jsx](../src/features/dashboard/views/components/DashboardArticles.jsx) | — | — | 25.2 |
 | [src/features/dashboard/views/components/DashboardTrendingNews.jsx](../src/features/dashboard/views/components/DashboardTrendingNews.jsx) | 30 | 30 | — |
@@ -83,8 +83,8 @@ From the final Vitest V8 coverage run. Branch entries identify the branch line a
 | [src/features/sources/controllers/useSourceForm.js](../src/features/sources/controllers/useSourceForm.js) | — | — | 18.2 |
 | [src/features/sources/services/sourceExport.js](../src/features/sources/services/sourceExport.js) | 35, 36 | 34 | — |
 | [src/features/sources/views/components/SourceFormDrawer.jsx](../src/features/sources/views/components/SourceFormDrawer.jsx) | 29 | 29 | 35.1, 59.2, 88.1, 97.2 |
-| [src/features/sources/views/pages/SourceManagementPage.jsx](../src/features/sources/views/pages/SourceManagementPage.jsx) | — | — | 81.2, 97.2, 110.1, 110.2, 113.1, 113.2, 116.1, 116.2, 120.1, 120.2, 121.1, 121.2, 123.1, 123.2, 124.1, 124.2 |
 | [src/features/sources/views/components/SourceTabs.jsx](../src/features/sources/views/components/SourceTabs.jsx) | 43 | 43 | 15.2 |
 | [src/features/sources/views/components/SourceToolbar.jsx](../src/features/sources/views/components/SourceToolbar.jsx) | 34, 45, 63 | 34, 45, 63 | 44.2 |
+| [src/features/sources/views/pages/SourceManagementPage.jsx](../src/features/sources/views/pages/SourceManagementPage.jsx) | — | — | 81.2, 97.2, 110.1, 110.2, 113.1, 113.2, 116.1, 116.2, 120.1, 120.2, 121.1, 121.2, 123.1, 123.2, 124.1, 124.2 |
 | [src/main.jsx](../src/main.jsx) | 10 | — | — |
 | [src/routes/writerPaths.js](../src/routes/writerPaths.js) | — | — | 2.2 |
